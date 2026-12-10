@@ -413,7 +413,7 @@ function doGet(e) {
 
     <script>
         const DEFAULT_GDRIVE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwZ3FI7HMtlKlTqfxJLDu5Jmt2vPbwikQHFf5Rn0JfC3L6r6GlrE8lcZ1dW-UwUZ17O/exec';
-        const DEFAULT_GSHEET_URL_OR_ID = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTu3sNNA1qLy4AYdS-xj2U9st5hoBlqSdYUHtKftK7pwM5s8ANmB6q-PlyksGpv-Q/pub?output=csv';
+        const DEFAULT_GSHEET_URL_OR_ID = 'https://docs.google.com/spreadsheets/d/1KxvNHz9vSdkt2gE2uDtUh5glNd5KdeYVaojFpEtrKPA/edit';
         const DEFAULT_GSHEET_TAB_NAME = 'COS_Onboarding_DB';
         const DEFAULT_PUBLISHED_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTu3sNNA1qLy4AYdS-xj2U9st5hoBlqSdYUHtKftK7pwM5s8ANmB6q-PlyksGpv-Q/pub?output=csv';
         const CONFIG_STORAGE_KEY = 'wifey_cos_gdrive_config_v1';
@@ -486,7 +486,7 @@ function doGet(e) {
             }
             if (gdriveConfig.webhookUrl) {
                 badge.className = 'no-print bg-emerald-900/90 hover:bg-emerald-800 text-emerald-200 border border-emerald-400/50 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer';
-                label.textContent = gdriveConfig.spreadsheetUrlOrId ? 'GDrive + Sheet: Ready' : 'GDrive: Ready';
+                label.textContent = gdriveConfig.spreadsheetUrlOrId ? 'GDrive + Sheet: Connected' : 'GDrive: Connected';
             } else {
                 badge.className = 'no-print bg-blue-950/90 hover:bg-blue-900 text-amber-200 border border-amber-400/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer';
                 label.textContent = 'GDrive / Sheet: Setup';
@@ -498,11 +498,13 @@ function doGet(e) {
                 const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
+                    const savedSheet = (parsed.spreadsheetUrlOrId || '').trim();
+                    const isLegacyPublishedCsv = savedSheet.includes('/pub?') || savedSheet.includes('output=csv');
                     gdriveConfig = {
                         ...gdriveConfig,
                         ...parsed,
                         webhookUrl: (parsed.webhookUrl || DEFAULT_GDRIVE_WEBHOOK_URL || '').trim(),
-                        spreadsheetUrlOrId: (parsed.spreadsheetUrlOrId || DEFAULT_GSHEET_URL_OR_ID || '').trim(),
+                        spreadsheetUrlOrId: (!savedSheet || isLegacyPublishedCsv ? DEFAULT_GSHEET_URL_OR_ID : savedSheet),
                         sheetTabName: (parsed.sheetTabName || DEFAULT_GSHEET_TAB_NAME || 'COS_Onboarding_DB').trim(),
                         publishedCsvUrl: (parsed.publishedCsvUrl || DEFAULT_PUBLISHED_CSV_URL || '').trim()
                     };
