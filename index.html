@@ -4,105 +4,74 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DSWD FO Caraga • COS Onboarding Process Tracker</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif']
-                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
                     colors: {
-                        'dswd-navy': '#0B1F44',
-                        'dswd-blue': '#0038A8',
-                        'dswd-red': '#CE1126',
-                        'dswd-yellow': '#FCD116'
+                        dswd: {
+                            blue: '#0038A8',
+                            dark: '#002266',
+                            red: '#CE1126',
+                            yellow: '#FCD116',
+                            light: '#F0F4FA'
+                        }
                     }
                 }
             }
         };
     </script>
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f1f5f9;
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #f1f5f9;
-            border-radius: 9999px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         @media print {
-            .no-print {
-                display: none !important;
-            }
-            body {
-                background: #ffffff !important;
-            }
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; }
         }
     </style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
-    <!-- TOP NAVIGATION HEADER -->
-    <header class="bg-dswd-navy text-white border-b-4 border-dswd-red shadow-md sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-            <!-- Brand & Title -->
-            <div class="flex items-start sm:items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-white text-dswd-blue flex items-center justify-center shadow-sm shrink-0 border-2 border-dswd-yellow">
-                    <i class="fa-solid fa-hands-holding-child text-xl"></i>
+    <!-- Top Navigation Bar -->
+    <header class="bg-dswd-blue text-white shadow-md border-b-4 border-dswd-red sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-white text-dswd-blue w-10 h-10 rounded-xl flex items-center justify-center font-extrabold shadow">
+                    <i class="fa-solid fa-users-gear text-lg"></i>
                 </div>
-                <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <h1 class="font-black text-base sm:text-lg tracking-tight text-white">DSWD FO CARAGA</h1>
-                        <span class="bg-dswd-red text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">RAO 00003 S. 2025</span>
-                        <span id="cloud-sync-badge" class="bg-cyan-950/90 text-cyan-200 border border-cyan-400/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5">
-                            <i class="fa-solid fa-cloud-arrow-up text-cyan-300"></i>
-                            <span>Online Cloud • Ready</span>
-                        </span>
-                        <button type="button" onclick="openDriveSettingsModal()" id="gdrive-status-badge" class="no-print bg-blue-950/90 hover:bg-blue-900 text-amber-200 border border-amber-400/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer" title="Configure Google Drive Storage">
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight">DSWD FO CARAGA</h1>
+                        <span class="bg-dswd-red text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">COS Tracker</span>
+                        <button type="button" onclick="openDriveSettingsModal()" id="gdrive-status-badge" class="no-print bg-blue-950/90 hover:bg-blue-900 text-amber-200 border border-amber-400/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer">
                             <i class="fa-brands fa-google-drive text-dswd-yellow"></i>
-                            <span>GDrive: Setup</span>
+                            <span id="gdrive-status-text">GDrive / Sheet: Setup</span>
                         </button>
                     </div>
-                    <p class="text-[11px] sm:text-xs text-blue-200 font-medium mt-0.5">
-                        COS Employee Onboarding Process Tracker Console • HRPPMS
-                    </p>
+                    <p class="text-xs text-blue-100">COS Employee Onboarding Process &amp; Master Database</p>
                 </div>
             </div>
 
-            <!-- Action Toolbar -->
-            <div class="no-print flex flex-wrap items-center gap-2">
-                <button type="button" onclick="openDatabaseModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-bold text-xs transition flex items-center gap-1.5 shadow-sm">
-                    <i class="fa-solid fa-database text-cyan-300"></i>
+            <div class="no-print flex items-center gap-2 flex-wrap">
+                <button type="button" onclick="openDatabaseModal()" class="bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl border border-blue-700 flex items-center gap-1.5 transition cursor-pointer">
+                    <i class="fa-solid fa-database"></i>
                     <span>COS Database</span>
                 </button>
-                <button type="button" onclick="openChecklistEditorModal()" class="px-3.5 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white border border-indigo-600 font-bold text-xs transition flex items-center gap-1.5 shadow-sm">
-                    <i class="fa-solid fa-list-check text-dswd-yellow"></i>
-                    <span>Edit Checklist</span>
+                <button type="button" onclick="syncToGoogleDrive(false)" class="bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition cursor-pointer">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span>Sync Now</span>
                 </button>
-                <button type="button" onclick="printTrackerView()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs transition flex items-center gap-1.5 shadow-sm">
+                <button type="button" onclick="window.print()" class="bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl border border-white/20 flex items-center gap-1.5 transition cursor-pointer">
                     <i class="fa-solid fa-print"></i>
-                    <span>Print</span>
+                    <span class="hidden sm:inline">Print</span>
                 </button>
-                <button type="button" onclick="openAddModal()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs transition flex items-center gap-1.5 shadow-md">
+                <button type="button" onclick="openAddModal()" class="bg-emerald-500 hover:bg-emerald-400 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow flex items-center gap-1.5 transition cursor-pointer">
                     <i class="fa-solid fa-user-plus"></i>
                     <span>Add COS Hire</span>
                 </button>
@@ -110,525 +79,254 @@
         </div>
     </header>
 
-    <!-- MAIN CONTENT -->
-    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-1">
+    <!-- Main Container -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
 
-        <!-- Guidelines Banner -->
-        <section class="bg-white rounded-2xl border-l-4 border-dswd-blue shadow-sm p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-            <div class="flex items-start gap-3">
-                <div class="w-8 h-8 rounded-full bg-blue-50 text-dswd-blue flex items-center justify-center shrink-0 mt-0.5">
-                    <i class="fa-solid fa-circle-info"></i>
-                </div>
-                <div>
-                    <h2 class="text-xs sm:text-sm font-extrabold text-slate-900">Internal Guidelines on COS Onboarding (HRPPMS)</h2>
-                    <p class="text-[11px] sm:text-xs text-slate-600 mt-0.5 leading-relaxed">
-                        Compliant with CSC-COA-DBM JC 1 s. 2017, DSWD AO 15 & AO 18 s. 2023, COA Cir 2012-001. Tracks 3 phases from deliberation receipt to 201 transmittal & 1st-month salary.
-                    </p>
-                </div>
+        <!-- Summary Cards -->
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                <p class="text-xs font-bold uppercase text-slate-500">Total COS Hires</p>
+                <p id="stat-total" class="text-2xl sm:text-3xl font-extrabold text-dswd-blue mt-1">0</p>
+                <p class="text-xs text-slate-400 mt-1">Active onboarding records</p>
             </div>
-            <div class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-[11px] font-bold text-slate-700 flex items-center gap-2 shrink-0">
-                <i class="fa-solid fa-shield-heart text-dswd-blue"></i>
-                <span>Matapat • Mahusay • Maagap • Mapagkalinga</span>
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                <p class="text-xs font-bold uppercase text-slate-500">Phase 1: Prep</p>
+                <p id="stat-p1" class="text-2xl sm:text-3xl font-extrabold text-sky-600 mt-1">0</p>
+                <p class="text-xs text-slate-400 mt-1">Pre-1st day &amp; contracts</p>
             </div>
-        </section>
-
-        <!-- 6 DASHBOARD METRIC CARDS -->
-        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
-            <div onclick="setFilter('all')" class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm hover:border-dswd-blue cursor-pointer transition">
-                <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                    <span>Total COS Hires</span>
-                    <i class="fa-solid fa-users text-indigo-600 text-sm"></i>
-                </div>
-                <div id="stat-total" class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">0</div>
-                <div class="text-[11px] text-slate-500 mt-1">Active onboarding roster</div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                <p class="text-xs font-bold uppercase text-slate-500">Phase 2 &amp; 3</p>
+                <p id="stat-p23" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</p>
+                <p class="text-xs text-slate-400 mt-1">Induction, 201 &amp; payroll</p>
             </div>
-
-            <div onclick="setFilter('prep')" class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm hover:border-dswd-blue cursor-pointer transition">
-                <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                    <span>Phase 1: Prep</span>
-                    <i class="fa-solid fa-file-signature text-dswd-blue text-sm"></i>
-                </div>
-                <div id="stat-prep" class="text-2xl sm:text-3xl font-black text-dswd-blue mt-2">0</div>
-                <div class="text-[11px] text-slate-500 mt-1">Pre-1st Day & Contracts</div>
-            </div>
-
-            <div onclick="setFilter('induct')" class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm hover:border-amber-500 cursor-pointer transition">
-                <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                    <span>Phase 2: Induction</span>
-                    <i class="fa-solid fa-id-card text-amber-500 text-sm"></i>
-                </div>
-                <div id="stat-induct" class="text-2xl sm:text-3xl font-black text-amber-600 mt-2">0</div>
-                <div class="text-[11px] text-slate-500 mt-1">1st Week & Assumption</div>
-            </div>
-
-            <div onclick="setFilter('conclude')" class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm hover:border-emerald-500 cursor-pointer transition">
-                <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                    <span>Phase 3: Conclusion</span>
-                    <i class="fa-solid fa-award text-emerald-600 text-sm"></i>
-                </div>
-                <div id="stat-conclude" class="text-2xl sm:text-3xl font-black text-emerald-600 mt-2">0</div>
-                <div class="text-[11px] text-slate-500 mt-1">CCEF, 201 & Payroll</div>
-            </div>
-
-            <div onclick="setFilter('completed')" class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm hover:border-teal-600 cursor-pointer transition">
-                <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                    <span>Completed</span>
-                    <i class="fa-solid fa-circle-check text-teal-600 text-sm"></i>
-                </div>
-                <div id="stat-completed" class="text-2xl sm:text-3xl font-black text-teal-600 mt-2">0</div>
-                <div class="text-[11px] text-slate-500 mt-1">100% steps finished</div>
-            </div>
-
-            <div onclick="setFilter('overdue')" class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm hover:border-dswd-red cursor-pointer transition">
-                <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                    <span>Action / Overdue</span>
-                    <i class="fa-solid fa-triangle-exclamation text-dswd-red text-sm"></i>
-                </div>
-                <div id="stat-overdue" class="text-2xl sm:text-3xl font-black text-dswd-red mt-2">0</div>
-                <div class="text-[11px] text-slate-500 mt-1">Exceeded target timeline</div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                <p class="text-xs font-bold uppercase text-slate-500">Completed</p>
+                <p id="stat-done" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0</p>
+                <p class="text-xs text-slate-400 mt-1">All onboarding steps done</p>
             </div>
         </section>
 
-        <!-- FILTER & SEARCH BAR -->
-        <section class="no-print bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" data-filter="all" onclick="setFilter('all')" class="filter-btn px-3.5 py-1.5 rounded-xl bg-dswd-blue text-white font-bold text-xs transition shadow-2xs">
-                    All Staff
-                </button>
-                <button type="button" data-filter="prep" onclick="setFilter('prep')" class="filter-btn px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs transition">
-                    Phase 1 (Preparation)
-                </button>
-                <button type="button" data-filter="induct" onclick="setFilter('induct')" class="filter-btn px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs transition">
-                    Phase 2 (Induction)
-                </button>
-                <button type="button" data-filter="conclude" onclick="setFilter('conclude')" class="filter-btn px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs transition">
-                    Phase 3 (Conclusion)
-                </button>
-                <button type="button" data-filter="completed" onclick="setFilter('completed')" class="filter-btn px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs transition">
-                    <i class="fa-solid fa-square-check text-emerald-600 mr-1"></i>Completed
-                </button>
-                <button type="button" data-filter="overdue" onclick="setFilter('overdue')" class="filter-btn px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs transition">
-                    <i class="fa-solid fa-triangle-exclamation text-amber-500 mr-1"></i>Overdue Targets
-                </button>
-                <button type="button" data-filter="declined" onclick="setFilter('declined')" class="filter-btn px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs transition">
-                    <i class="fa-solid fa-ban text-rose-600 mr-1"></i>Declined / Replacement
-                </button>
+        <!-- Search & Filter Bar -->
+        <section class="no-print bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+            <div class="flex flex-wrap gap-2" id="filter-buttons">
+                <button type="button" data-filter="all" onclick="setFilter('all')" class="filter-btn bg-dswd-blue text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">All COS</button>
+                <button type="button" data-filter="prep" onclick="setFilter('prep')" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">Phase 1: Prep</button>
+                <button type="button" data-filter="active" onclick="setFilter('active')" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">Phase 2–3</button>
+                <button type="button" data-filter="done" onclick="setFilter('done')" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">Completed</button>
             </div>
-
-            <div class="relative w-full lg:w-72">
+            <div class="relative w-full sm:w-80">
                 <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                <input type="text" id="search-input" onkeyup="renderPersonnelList()" placeholder="Search name, position, division..." class="w-full pl-9 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                <input type="text" id="search-input" oninput="renderPersonnelList()" placeholder="Search name, position, division..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
             </div>
         </section>
 
-        <!-- PERSONNEL ONBOARDING CARDS CONTAINER -->
+        <!-- COS Cards Container -->
         <section id="personnel-list" class="space-y-4"></section>
 
-        <!-- EMPTY STATE -->
-        <section id="empty-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center space-y-3">
-            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto text-xl">
-                <i class="fa-solid fa-folder-open"></i>
-            </div>
-            <h3 class="font-extrabold text-sm text-slate-800">No COS Onboarding Records Found</h3>
-            <p class="text-xs text-slate-500 max-w-md mx-auto">
-                Click <strong>Add COS Hire</strong> to encode a newly selected COS employee, or change your active filter/search query.
-            </p>
-            <button type="button" onclick="openAddModal()" class="px-4 py-2 rounded-xl bg-dswd-blue hover:bg-blue-900 text-white font-bold text-xs transition">
-                <i class="fa-solid fa-user-plus mr-1.5"></i>Add COS Hire
-            </button>
-        </section>
+        <div id="empty-state" class="hidden bg-white rounded-2xl p-10 text-center border border-slate-200 shadow-sm">
+            <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
+            <h3 class="text-base font-bold text-slate-700">No COS onboarding records found</h3>
+            <p class="text-sm text-slate-500 mt-1">Click <strong>Add COS Hire</strong> to create a new record or adjust your filter/search.</p>
+        </div>
     </main>
 
-    <!-- TOAST NOTIFICATIONS CONTAINER -->
-    <div id="toast-container" class="no-print fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
-
-    <!-- ========================================================= -->
-    <!-- MODAL 1: ADD / EDIT COS HIRE                              -->
-    <!-- ========================================================= -->
-    <div id="cos-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden flex flex-col max-h-[92vh]">
-            <div class="px-6 py-4 bg-dswd-navy text-white flex items-center justify-between border-b-2 border-dswd-red">
-                <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-user-plus text-dswd-yellow text-lg"></i>
-                    <div>
-                        <h3 id="modal-title" class="font-bold text-sm sm:text-base">Add Newly Hired COS Worker</h3>
-                        <p class="text-[11px] text-blue-200">Encode approved deliberation details & assign onboarding counterparts</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeModal()" class="text-slate-300 hover:text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-800 transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+    <!-- Add / Edit COS Modal -->
+    <div id="cos-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+            <div class="bg-dswd-blue text-white px-5 py-4 flex items-center justify-between">
+                <h2 id="cos-modal-title" class="font-bold text-base">Add COS Hire</h2>
+                <button type="button" onclick="closeCosModal()" class="text-blue-100 hover:text-white text-lg cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             </div>
-
-            <form id="cos-form" onsubmit="savePersonnel(event)" class="p-6 overflow-y-auto space-y-4 text-xs custom-scrollbar">
-                <input type="hidden" id="cos-id">
+            <form id="cos-form" onsubmit="handleCosSubmit(event)" class="p-5 space-y-4 overflow-y-auto custom-scrollbar text-sm">
+                <input type="hidden" id="cos-edit-id">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block font-bold text-slate-700 mb-1">Full Name (Surname, First Name M.I.) *</label>
+                        <label class="block font-bold text-slate-700 mb-1">Full Name *</label>
                         <input type="text" id="cos-name" required placeholder="e.g. Dela Cruz, Juan A." class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-700 mb-1">Position Title *</label>
+                        <label class="block font-bold text-slate-700 mb-1">Position / Designation *</label>
                         <input type="text" id="cos-position" required placeholder="e.g. Social Welfare Officer II" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
                     </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block font-bold text-slate-700 mb-1">Division / Section / Program *</label>
-                        <input type="text" id="cos-division" required placeholder="e.g. Promotive Services Division" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                        <label class="block font-bold text-slate-700 mb-1">Division / Office</label>
+                        <input type="text" id="cos-division" placeholder="e.g. Promotive Services Division" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-700 mb-1">Area of Assignment *</label>
-                        <input type="text" id="cos-area" required placeholder="e.g. Field Office Caraga / SWAD Agusan" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                        <label class="block font-bold text-slate-700 mb-1">Assignment Area</label>
+                        <input type="text" id="cos-area" placeholder="e.g. Field Office Caraga / Agusan del Norte" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
                     </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                        <label class="block font-bold text-slate-700 mb-1">Hiring Category</label>
+                        <label class="block font-bold text-slate-700 mb-1">Category</label>
                         <select id="cos-category" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none bg-white">
                             <option value="New Entrant">New Entrant</option>
-                            <option value="Rehired">Rehired / Returnee</option>
-                            <option value="Promoted / Reclassified">Promoted / Reclassified</option>
+                            <option value="Re-hire / Renewal">Re-hire / Renewal</option>
+                            <option value="Transfer">Transfer</option>
                         </select>
                     </div>
                     <div>
                         <label class="block font-bold text-slate-700 mb-1">Deployment Type</label>
-                        <select id="cos-assignment-type" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none bg-white">
+                        <select id="cos-assignment" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none bg-white">
                             <option value="FO-based">FO-based</option>
-                            <option value="Field-based">Field-based</option>
+                            <option value="Field / SWADT">Field / SWADT</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-700 mb-1">Onboarding Coordinator *</label>
-                        <input type="text" id="cos-coordinator" required placeholder="e.g. Sheena-Mae V. Mate" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Immediate Supervisor *</label>
-                        <input type="text" id="cos-supervisor" required placeholder="e.g. Archie D. Turtur" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Assigned Peer Buddy *</label>
-                        <input type="text" id="cos-buddy" required placeholder="e.g. Emelyn L. Mintal" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Assumption Date (or Target Start)</label>
+                        <label class="block font-bold text-slate-700 mb-1">Assumption Date</label>
                         <input type="date" id="cos-assumption" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
                     </div>
                 </div>
-
-                <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-2">
-                    <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold hover:bg-slate-100 transition">
-                        Cancel
-                    </button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-dswd-blue hover:bg-blue-900 text-white font-bold shadow-sm transition">
-                        Save COS Record
-                    </button>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Coordinator</label>
+                        <input type="text" id="cos-coordinator" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Supervisor</label>
+                        <input type="text" id="cos-supervisor" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Peer Buddy</label>
+                        <input type="text" id="cos-buddy" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                </div>
+                <div class="pt-2 flex justify-end gap-2 border-t border-slate-100">
+                    <button type="button" onclick="closeCosModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 cursor-pointer">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-dswd-blue hover:bg-dswd-dark text-white font-bold cursor-pointer">Save Record</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- MODAL 2: ANNEX A 19-ITEM REQUIREMENTS CHECKLIST           -->
-    <!-- ========================================================= -->
-    <div id="req-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl overflow-hidden flex flex-col max-h-[92vh]">
-            <div class="px-6 py-4 bg-dswd-navy text-white flex items-center justify-between border-b-2 border-dswd-red">
+    <!-- Master COS Database Modal -->
+    <div id="db-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-6xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="bg-dswd-blue text-white px-5 py-4 flex items-center justify-between">
                 <div>
-                    <h3 class="font-bold text-sm sm:text-base flex items-center gap-2">
-                        <i class="fa-solid fa-file-circle-check text-dswd-yellow"></i>
-                        <span>Pre-Employment Requirements Checklist (Annex A — 2026)</span>
-                    </h3>
-                    <p id="req-modal-subtitle" class="text-[11px] text-blue-200 mt-0.5">Applicant Name & Position</p>
+                    <h2 class="font-bold text-base">COS Onboarding Master Database</h2>
+                    <p class="text-xs text-blue-100">Synced with Google Drive &amp; Google Sheets</p>
                 </div>
-                <button type="button" onclick="closeRequirementsModal()" class="text-slate-300 hover:text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-800 transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+                <button type="button" onclick="closeDatabaseModal()" class="text-blue-100 hover:text-white text-lg cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             </div>
-
-            <div class="px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span id="req-summary-text" class="font-extrabold text-slate-800">0 of 19 Submitted</span>
-                    <span id="req-completeness-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-300 font-extrabold text-[11px]">INCOMPLETE</span>
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                    <button type="button" onclick="bulkSetRequirements('setA')" class="px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-200 text-dswd-blue font-bold text-[11px] transition">Check Set A</button>
-                    <button type="button" onclick="bulkSetRequirements('setB')" class="px-2.5 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold text-[11px] transition">Check Set B</button>
-                    <button type="button" onclick="bulkSetRequirements('all')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition">Complete All (19/19)</button>
-                    <button type="button" onclick="bulkSetRequirements('none')" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-[11px] transition">Reset</button>
-                </div>
-            </div>
-
-            <div class="p-6 overflow-y-auto space-y-5 custom-scrollbar">
-                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-950">
-                    <strong>Submission Direction:</strong> File documents IN ORDER inside a <strong>LONG, EXPANDED GREEN FOLDER</strong> labeled <code>SURNAME, FIRST NAME, M.I.</code> (Arial Black, Bold, Size 26 with borderline). Submit within 5 working days from receipt.
-                </div>
-
-                <div class="space-y-2.5">
-                    <h4 class="font-black text-xs uppercase tracking-wider text-dswd-blue">Set A — Core Pre-Employment Documents (#1 to #16)</h4>
-                    <div id="req-set-a-list" class="space-y-2"></div>
-                </div>
-
-                <div class="space-y-2.5">
-                    <h4 class="font-black text-xs uppercase tracking-wider text-indigo-800">Set B — Payroll, Tax & Welfare Forms (#17 to #19)</h4>
-                    <div id="req-set-b-list" class="space-y-2"></div>
-                </div>
-            </div>
-
-            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end">
-                <button type="button" onclick="closeRequirementsModal()" class="px-5 py-2 rounded-xl bg-dswd-blue hover:bg-blue-900 text-white font-bold text-xs transition">
-                    Done
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- MODAL 3: TEMPLATES & LETTERS GENERATOR                    -->
-    <!-- ========================================================= -->
-    <div id="templates-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden flex flex-col max-h-[92vh]">
-            <div class="px-6 py-4 bg-dswd-navy text-white flex items-center justify-between border-b-2 border-dswd-red">
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-envelope-open-text text-dswd-yellow text-lg"></i>
-                    <div>
-                        <h3 class="font-bold text-sm sm:text-base">Onboarding Email & Endorsement Templates</h3>
-                        <p class="text-[11px] text-blue-200">Auto-filled with COS personnel details and RAO 00003 S. 2025 deadlines</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeTemplatesModal()" class="text-slate-300 hover:text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-800 transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="p-6 space-y-4 overflow-y-auto custom-scrollbar">
-                <div class="flex flex-wrap gap-1.5">
-                    <button type="button" data-tpl="jo_email" onclick="selectTemplate('jo_email')" class="tpl-tab px-3 py-1.5 rounded-xl bg-dswd-blue text-white font-bold text-[11px] transition">
-                        Job Offer & Annex A/B Email
+            <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="exportCsv()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-file-csv"></i><span>Export CSV</span>
                     </button>
-                    <button type="button" data-tpl="counterparts" onclick="selectTemplate('counterparts')" class="tpl-tab px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-[11px] transition">
-                        7 Counterparts Notice
+                    <button type="button" onclick="exportJsonBackup()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-download"></i><span>Backup JSON</span>
                     </button>
-                    <button type="button" data-tpl="annex_i" onclick="selectTemplate('annex_i')" class="tpl-tab px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-[11px] transition">
-                        Annex I Agreement Note
-                    </button>
-                    <button type="button" data-tpl="pas_transmittal" onclick="selectTemplate('pas_transmittal')" class="tpl-tab px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-[11px] transition">
-                        PAS 201 & Payroll Summary
-                    </button>
-                </div>
-
-                <textarea id="template-output" rows="12" class="w-full p-3.5 rounded-xl border border-slate-300 bg-slate-50 font-mono text-xs text-slate-800 focus:ring-2 focus:ring-dswd-blue focus:outline-none"></textarea>
-            </div>
-
-            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
-                <button type="button" onclick="copyTemplateText()" class="px-4 py-2 rounded-xl bg-dswd-blue hover:bg-blue-900 text-white font-bold text-xs flex items-center gap-1.5 transition">
-                    <i class="fa-solid fa-copy"></i>
-                    <span>Copy Template</span>
-                </button>
-                <button type="button" onclick="closeTemplatesModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-100 transition">
-                    Close
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- MODAL 4: COORDINATOR CHECKLIST EDITOR                     -->
-    <!-- ========================================================= -->
-    <div id="checklist-editor-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh]">
-            <div class="px-6 py-4 bg-dswd-navy text-white flex items-center justify-between border-b-2 border-dswd-red">
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-list-check text-dswd-yellow text-lg"></i>
-                    <div>
-                        <h3 class="font-bold text-sm sm:text-base">Coordinator Checklist Customizer</h3>
-                        <p class="text-[11px] text-blue-200">Edit task descriptions, responsible roles, annex tags, or add/remove steps</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeChecklistEditorModal()" class="text-slate-300 hover:text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-800 transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="p-6 overflow-y-auto space-y-5 text-xs custom-scrollbar">
-                <!-- Add New Custom Step -->
-                <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-3">
-                    <div class="font-extrabold text-dswd-blue uppercase tracking-wider text-[11px]">
-                        <i class="fa-solid fa-plus-circle mr-1"></i>Add New Custom Checklist Step
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
-                        <select id="new-task-target" class="md:col-span-4 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"></select>
-                        <input type="text" id="new-task-label" placeholder="New step description..." class="md:col-span-4 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
-                        <input type="text" id="new-task-role" value="Onboarding Coordinator" placeholder="Responsible Role" class="md:col-span-2 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
-                        <div class="md:col-span-2 flex gap-1.5">
-                            <input type="text" id="new-task-annex" placeholder="Annex/Tag" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs">
-                            <button type="button" onclick="addCustomChecklistTask()" class="px-3 py-2 rounded-xl bg-dswd-blue hover:bg-blue-900 text-white font-bold shrink-0">
-                                Add
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Existing Stages & Tasks -->
-                <div id="checklist-editor-groups" class="space-y-4"></div>
-            </div>
-
-            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                <button type="button" onclick="resetDefaultChecklist()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs transition">
-                    Reset to Default RAO 00003 S. 2025
-                </button>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="closeChecklistEditorModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-100 transition">
-                        Cancel
-                    </button>
-                    <button type="button" onclick="saveChecklistChanges()" class="px-5 py-2 rounded-xl bg-dswd-blue hover:bg-blue-900 text-white font-bold text-xs shadow-sm transition">
-                        Save Checklist
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- MODAL 5: COS ONBOARDING MASTER DATABASE                   -->
-    <!-- ========================================================= -->
-    <div id="db-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-6xl overflow-hidden flex flex-col max-h-[92vh]">
-            <div class="px-6 py-4 bg-dswd-navy text-white flex items-center justify-between border-b-2 border-dswd-red">
-                <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-database text-cyan-300 text-lg"></i>
-                    <div>
-                        <h3 class="font-bold text-sm sm:text-base">COS Onboarding Master Database</h3>
-                        <p class="text-[11px] text-blue-200">Centralized table of all COS hires, CSV/JSON export & restore, and Google Drive sync</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeDatabaseModal()" class="text-slate-300 hover:text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-800 transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="px-6 py-3.5 bg-slate-50 border-b border-slate-200 space-y-2.5">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span id="db-record-count" class="px-3 py-1.5 rounded-xl bg-dswd-blue text-white font-extrabold text-[11px]">0 Records in Database</span>
-                    <span id="db-session-user" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 font-mono text-[10px]">Workspace ID: Ready</span>
-                    <span id="db-gdrive-indicator" class="px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-semibold text-[10px]">GDrive: Not Connected</span>
-                    <input type="text" id="db-search-input" onkeyup="renderDatabaseTable()" placeholder="Filter database by name, division, position, area..." class="px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs w-full sm:w-72 focus:ring-2 focus:ring-dswd-blue focus:outline-none">
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="openDriveSettingsModal()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-[11px] transition flex items-center gap-1.5 shadow-2xs">
-                        <i class="fa-brands fa-google-drive"></i>
-                        <span>Google Drive</span>
-                    </button>
-                    <button type="button" onclick="syncToGoogleDrive(true)" class="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-[11px] transition flex items-center gap-1.5 shadow-2xs">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                        <span>Save to Drive</span>
-                    </button>
-                    <button type="button" onclick="loadFromGoogleDrive(true)" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-[11px] transition flex items-center gap-1.5 shadow-2xs">
-                        <i class="fa-solid fa-cloud-arrow-down"></i>
-                        <span>Load from Drive</span>
-                    </button>
-                    <button type="button" onclick="openAddModal()" class="px-3.5 py-1.5 rounded-xl bg-dswd-blue hover:bg-blue-900 text-white font-bold text-[11px] transition flex items-center gap-1.5 shadow-2xs">
-                        <i class="fa-solid fa-plus"></i>
-                        <span>Add Entry</span>
-                    </button>
-                    <button type="button" onclick="exportDatabaseCSV()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition flex items-center gap-1.5 shadow-2xs">
-                        <i class="fa-solid fa-file-csv"></i>
-                        <span>Export CSV</span>
-                    </button>
-                    <button type="button" onclick="exportDatabaseJSON()" class="px-3.5 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-bold text-[11px] transition flex items-center gap-1.5 shadow-2xs">
-                        <i class="fa-solid fa-download"></i>
-                        <span>Backup JSON</span>
-                    </button>
-                    <label class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-[11px] transition flex items-center gap-1.5 cursor-pointer">
-                        <i class="fa-solid fa-upload"></i>
-                        <span>Restore JSON</span>
-                        <input type="file" accept=".json" onchange="importDatabaseJSON(event)" class="hidden">
+                    <label class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-upload"></i><span>Restore JSON</span>
+                        <input type="file" accept=".json" onchange="importJsonBackup(event)" class="hidden">
                     </label>
-                    <button type="button" onclick="printDatabaseReport()" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-[11px] transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-print"></i>
-                        <span>Print List</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="loadFromGoogleDrive(false)" class="bg-sky-600 hover:bg-sky-500 text-white font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-cloud-arrow-down"></i><span>Load from Drive</span>
+                    </button>
+                    <button type="button" onclick="syncToGoogleDrive(false)" class="bg-dswd-blue hover:bg-dswd-dark text-white font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-cloud-arrow-up"></i><span>Save to Drive &amp; Sheet</span>
                     </button>
                 </div>
             </div>
-
-            <div class="flex-1 overflow-auto custom-scrollbar">
+            <div class="p-4 overflow-auto custom-scrollbar flex-1">
                 <table class="w-full text-left border-collapse text-xs">
-                    <thead class="bg-slate-100 text-slate-600 uppercase text-[10px] font-extrabold sticky top-0 border-b border-slate-200">
-                        <tr>
-                            <th class="px-3 py-3">Record ID</th>
-                            <th class="px-3 py-3">Name</th>
-                            <th class="px-3 py-3">Position</th>
-                            <th class="px-3 py-3">Division & Area</th>
-                            <th class="px-3 py-3">Category / Type</th>
-                            <th class="px-3 py-3">Assumption</th>
-                            <th class="px-3 py-3">Progress & Annex A</th>
-                            <th class="px-3 py-3 text-right">Actions</th>
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-600 uppercase border-b border-slate-200">
+                            <th class="p-2.5">Name</th>
+                            <th class="p-2.5">Position</th>
+                            <th class="p-2.5">Division / Area</th>
+                            <th class="p-2.5">Assumption</th>
+                            <th class="p-2.5">Steps</th>
+                            <th class="p-2.5 text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody id="db-table-body" class="divide-y divide-slate-200 bg-white"></tbody>
+                    <tbody id="db-table-body" class="divide-y divide-slate-100"></tbody>
                 </table>
             </div>
         </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- MODAL 6: GOOGLE DRIVE STORAGE CONFIGURATION               -->
-    <!-- ========================================================= -->
-    <div id="gdrive-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden flex flex-col max-h-[92vh]">
-            <div class="px-6 py-4 bg-dswd-navy text-white flex items-center justify-between border-b-2 border-dswd-red">
-                <div class="flex items-center space-x-2">
-                    <i class="fa-brands fa-google-drive text-dswd-yellow text-lg"></i>
+    <!-- Google Drive & Google Sheets Configuration Modal -->
+    <div id="gdrive-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+            <div class="bg-dswd-blue text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-brands fa-google-drive text-dswd-yellow text-xl"></i>
                     <div>
-                        <h3 class="font-bold text-sm sm:text-base">Google Drive Storage Configuration</h3>
-                        <p class="text-[11px] text-blue-200">Save and load your COS records & checklist as a JSON file inside your Google Drive</p>
+                        <h2 class="font-bold text-base">Google Drive &amp; Google Sheets Configuration</h2>
+                        <p class="text-xs text-blue-100">Save COS records automatically to your Google Drive &amp; existing Google Sheet</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeDriveSettingsModal()" class="text-slate-300 hover:text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-800 transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+                <button type="button" onclick="closeDriveSettingsModal()" class="text-blue-100 hover:text-white text-lg cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             </div>
-
-            <div class="p-6 overflow-y-auto space-y-4 text-xs custom-scrollbar">
-                <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-950 space-y-1.5">
-                    <div class="font-extrabold text-[11px] uppercase tracking-wider text-dswd-blue">
-                        <i class="fa-solid fa-circle-info mr-1"></i>How Google Drive Storage Works
-                    </div>
-                    <p class="text-[11px] leading-relaxed">
-                        Connect your <strong>Google Apps Script Web App URL</strong> so your tracker saves a JSON database file directly to your <strong>Google Drive</strong> folder. You can save anytime, load anytime, and enable auto-save on changes.
-                    </p>
-                </div>
-
+            <div class="p-5 space-y-4 overflow-y-auto custom-scrollbar text-sm">
                 <div>
-                    <label class="block font-bold text-slate-700 mb-1">Google Apps Script Web App URL *</label>
-                    <input type="url" id="gdrive-webhook-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium">
+                    <label class="block font-bold text-slate-700 mb-1">Google Apps Script Web App URL</label>
+                    <input type="url" id="gdrive-webhook-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-mono text-xs">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block font-bold text-slate-700 mb-1">Google Drive File Name</label>
-                        <input type="text" id="gdrive-file-name" value="DSWD_COS_Tracker_DB.json" placeholder="DSWD_COS_Tracker_DB.json" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium">
+                        <input type="text" id="gdrive-file-name" value="DSWD_COS_Tracker_DB.json" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
                     </div>
                     <div>
                         <label class="block font-bold text-slate-700 mb-1">Google Drive Folder Name (Optional)</label>
-                        <input type="text" id="gdrive-folder-name" placeholder="e.g. DSWD COS Onboarding" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium">
+                        <input type="text" id="gdrive-folder-name" value="DSWD COS Onboarding" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
                     </div>
                 </div>
 
-                <label class="flex items-center space-x-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Existing Google Sheet URL or ID (Optional)</label>
+                        <input type="text" id="gsheet-id-or-url" placeholder="https://docs.google.com/spreadsheets/d/..." class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Google Sheet Tab Name</label>
+                        <input type="text" id="gsheet-tab-name" value="COS_Onboarding_DB" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                </div>
+
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
                     <input type="checkbox" id="gdrive-auto-sync" checked class="h-4 w-4 rounded border-slate-300 text-dswd-blue focus:ring-dswd-blue">
                     <div>
-                        <span class="font-bold text-slate-800 block">Auto-save to Google Drive whenever records or checklist change</span>
-                        <span class="text-[11px] text-slate-500">Automatically pushes updates to your Google Drive file in the background.</span>
+                        <div class="font-bold text-slate-700 text-xs">Auto-save to Google Drive &amp; Google Sheet whenever records change</div>
+                        <div class="text-[11px] text-slate-500">Automatically syncs updates after adding, editing, deleting, or checking steps.</div>
                     </div>
                 </label>
 
-                <details class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50/70">
-                    <summary class="px-4 py-2.5 font-bold text-slate-800 cursor-pointer hover:bg-slate-100 select-none">
-                        <i class="fa-solid fa-code mr-1.5 text-dswd-blue"></i>View Google Apps Script Code (Paste in script.google.com & Deploy as Web App)
-                    </summary>
-                    <div class="p-3 border-t border-slate-200 bg-white space-y-2">
-                        <p class="text-[11px] text-slate-600">
-                            In Google Apps Script: <strong>Deploy &gt; New deployment &gt; Web app</strong>, set <strong>Execute as: Me</strong> and <strong>Who has access: Anyone</strong>, then paste the generated Web App URL above.
-                        </p>
-                        <textarea id="apps-script-snippet" readonly rows="10" class="w-full p-2.5 font-mono text-[10px] bg-slate-900 text-emerald-200 rounded-lg border border-slate-700 custom-scrollbar">function doPost(e) {
+                <details class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                    <summary class="font-bold text-xs text-dswd-blue cursor-pointer">View Google Apps Script Code (Paste in script.google.com &amp; Deploy as Web App)</summary>
+                    <p class="text-[11px] text-slate-600 mt-2 mb-2">
+                        In Google Apps Script: <strong>Deploy &gt; New deployment &gt; Web app</strong>, set <strong>Execute as: Me</strong> and <strong>Who has access: Anyone</strong>, then paste the Web App URL above.
+                    </p>
+                    <textarea id="apps-script-snippet" readonly rows="10" class="w-full p-2.5 font-mono text-[10px] bg-slate-900 text-emerald-200 rounded-lg border border-slate-700 custom-scrollbar">function extractSpreadsheetId(input) {
+  if (!input) return '';
+  const match = String(input).match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+  return match ? match[1] : String(input).trim();
+}
+
+function writeRowsToSheet(spreadsheetId, tabName, rows) {
+  if (!spreadsheetId || !Array.isArray(rows)) return;
+  const ss = SpreadsheetApp.openById(spreadsheetId);
+  const sheetTitle = (tabName || 'COS_Onboarding_DB').trim();
+  let sheet = ss.getSheetByName(sheetTitle);
+  if (!sheet) {
+    sheet = ss.insertSheet(sheetTitle);
+  }
+  sheet.clearContents();
+  if (rows.length > 0) {
+    sheet.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
+  }
+}
+
+function doPost(e) {
   try {
     const payload = JSON.parse(e.postData.contents);
     const fileName = payload.fileName || 'DSWD_COS_Tracker_DB.json';
@@ -650,8 +348,13 @@
       file = folder.createFile(fileName, contentStr, MimeType.PLAIN_TEXT);
     }
 
+    const sheetId = extractSpreadsheetId(payload.spreadsheetId || payload.spreadsheetUrl || '');
+    if (sheetId && Array.isArray(payload.sheetRows)) {
+      writeRowsToSheet(sheetId, payload.sheetTabName, payload.sheetRows);
+    }
+
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, fileId: file.getId(), fileName: file.getName(), updatedAt: new Date().toISOString() }))
+      .createTextOutput(JSON.stringify({ ok: true, updatedAt: new Date().toISOString() }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
@@ -675,10 +378,9 @@ function doGet(e) {
         .createTextOutput(JSON.stringify({ ok: true, found: false, data: null }))
         .setMimeType(ContentService.MimeType.JSON);
     }
-    const file = files.next();
-    const parsed = JSON.parse(file.getBlob().getDataAsString('UTF-8'));
+    const parsed = JSON.parse(files.next().getBlob().getDataAsString('UTF-8'));
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, found: true, fileId: file.getId(), data: parsed }))
+      .createTextOutput(JSON.stringify({ ok: true, found: true, data: parsed }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
@@ -686,276 +388,407 @@ function doGet(e) {
       .setMimeType(ContentService.MimeType.JSON);
   }
 }</textarea>
-                    </div>
                 </details>
             </div>
-
-            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <button type="button" onclick="saveDriveSettingsAndSync()" class="px-4 py-2 bg-dswd-blue hover:bg-blue-900 text-white font-bold rounded-xl shadow-sm transition">
-                    Save & Sync to Google Drive
-                </button>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="loadFromGoogleDrive(true)" class="px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl shadow-sm transition">
-                        Load from Drive
-                    </button>
-                    <button type="button" onclick="closeDriveSettingsModal()" class="px-4 py-2 border border-slate-300 text-slate-600 font-bold rounded-xl hover:bg-slate-100 transition">
-                        Close
-                    </button>
+            <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap justify-between gap-2">
+                <button type="button" onclick="loadFromGoogleDrive(false)" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">Load from Drive</button>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeDriveSettingsModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100 cursor-pointer">Close</button>
+                    <button type="button" onclick="saveDriveSettingsAndSync()" class="px-5 py-2 rounded-xl bg-dswd-blue hover:bg-dswd-dark text-white text-xs font-bold cursor-pointer">Save &amp; Sync Now</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-[60] bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-700 max-w-sm"></div>
 
-        // Default RAO No. 00003 S. 2025 Onboarding Process Stages & Tasks
-        const DEFAULT_RAO_STAGES = [
-            {
-                id: 'prep',
-                title: 'Phase 1: Preparation (Before First Day)',
-                subtitle: '3 working days upon deliberation receipt • JO acceptance & 7-day kit/orientation/contract/endorsements',
-                badge: 'Pre-1st Day',
-                badgeClass: 'bg-blue-100 text-dswd-blue',
-                openByDefault: true,
-                subsections: [
-                    {
-                        id: 'prep_3d_init',
-                        label: 'Within 3 Working Days Upon Receipt of Approved Deliberation',
-                        tasks: [
-                            { id: 't1', label: '1. Encode newly hired COS details into Onboarding Database', role: 'Onboarding Coordinator', annex: 'Database' },
-                            { id: 't2', label: '2. Send official Job Offer & Orientation email via onboarding.focrg@dswd.gov.ph (with Annex A & B)', role: 'Onboarding Coordinator', annex: 'Annex A & B' },
-                            { id: 't3', label: '3. Track Job Offer Acceptance / Follow-up within 3 calendar days (or handle withdrawal & HRMPSC replacement)', role: 'Onboarding Coordinator', annex: 'Annex B' }
-                        ]
-                    },
-                    {
-                        id: 'prep_3d_jo',
-                        label: 'Within 3 Working Days Upon Receipt of Job Offer Acceptance',
-                        tasks: [
-                            { id: 't4', label: '4. Prepare & post Notice of Newly Hired on MyPORTAL, IRIS, and Bulletin Board', role: 'Onboarding Coordinator', annex: 'MyPORTAL/IRIS' },
-                            { id: 't5', label: '5. Notify Division Chief, Immediate Supervisor, and Peer Buddy re: Job Offer acceptance', role: 'Onboarding Coordinator', annex: 'Email Notice' },
-                            { id: 't6', label: '6. Endorse via email to 7 counterparts (RICTMS, HRWS, LDS, PAS, Admin, PMS Focal, Supervisor/Buddy)', role: 'Onboarding Coordinator', annex: 'Counterparts' }
-                        ]
-                    },
-                    {
-                        id: 'prep_7d_kit',
-                        label: 'Within 7 Working Days Upon Acceptance of Job Offer',
-                        tasks: [
-                            { id: 't7', label: '7. Prepare Onboarding Kit (Annex B Job Offer, Annex C Welcome Letter, Annex D HR Guide, Annex E Cert of Assumption, Annex F Intro Letter, Annex G Eval Link)', role: 'Onboarding Coordinator', annex: 'Annex B–G' },
-                            { id: 't8', label: '8. Prepare Contract of Employment / MOA for newly hired COS worker', role: 'Hiring-In-Charge', annex: 'Contract' },
-                            { id: 't9', label: '9. Conduct HR Orientation (VMG, Org Chart, AO 15 s. 2023, PMS, Decorum, Code of Conduct, SWEAP/DEMPCC/ADSWI)', role: 'Onboarding Coordinator', annex: 'Orientation' },
-                            { id: 't10', label: '10. Validate submitted requirements (Issue Annex H Acknowledgement Receipt if complete, or Annex I Agreement Form if incomplete — max 7 working days extension)', role: 'Onboarding Staff', annex: 'Annex H / I' },
-                            { id: 't11', label: '11. Administer Contract signing & route received contracts for signatures by the following working day (complete within 7 working days)', role: 'Onboarding Coordinator', annex: 'Contract Routing' },
-                            { id: 't12', label: '12. Physically endorse to PAS for MyPORTAL registration, ARTA & DSWD ID creation, and Biometrics (FO-based) within the day', role: 'Onboarding Coordinator', annex: 'PAS / IDs' },
-                            { id: 't13', label: '13. Endorse to LDS for DSWD DIVA enrollment (complete courses within 10 working days) & LDI (Values/Ethics/In-house)', role: 'Onboarding Coordinator', annex: 'LDS / DIVA' }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: 'induct',
-                title: 'Phase 2: Induction (First Week)',
-                subtitle: 'Assumption to duty, ODSU endorsement, PC/IPCR target setting, and Peer Buddy integration',
-                badge: '1st Week',
-                badgeClass: 'bg-amber-100 text-amber-900',
-                openByDefault: false,
-                subsections: [
-                    {
-                        id: 'induct_1st_wk',
-                        label: 'On Day of Assumption & First Week',
-                        tasks: [
-                            { id: 't14', label: '14. Endorse to ODSU & introduce to Division Chief, Immediate Supervisor, and Peer Buddy (FO) / Submit countersigned Cert of Assumption (Field-based)', role: 'Coord / Supervisor / Buddy', annex: 'Annex E' },
-                            { id: 't15', label: '15. Immediate Supervisor signs Certificate of Assumption, discusses Office/Division/Individual PC targets (due within 5 working days), and provides manuals/policies', role: 'Immediate Supervisor', annex: 'PC / IPCR' },
-                            { id: 't16', label: '16. Peer Buddy conducts office/area tour, assists socialization, supports onboarding schedule, and coordinates performance monitoring', role: 'Peer Buddy', annex: 'Peer Support' }
-                        ]
-                    }
-                ]
-            },
-            {
-                id: 'conclude',
-                title: 'Phase 3: Conclusion (Post-Assumption Milestones)',
-                subtitle: '5 working days for CCEF & Evaluation • 15 working days for PAS Payroll & 201 File endorsement • 1st–2nd month Welcome Banner',
-                badge: '5d / 15d / Banner',
-                badgeClass: 'bg-emerald-100 text-emerald-900',
-                openByDefault: false,
-                subsections: [
-                    {
-                        id: 'conclude_5d',
-                        label: 'Within 5 Working Days Upon Assumption to Duty',
-                        tasks: [
-                            { id: 't17', label: '17. Upload signed Contractor Commitment and Evaluation Form (CCEF — Commitment Phase) & Approved Rating Guide', role: 'Newly Hired / PMS Focal', annex: 'CCEF' },
-                            { id: 't18', label: '18. Accomplish Onboarding / Program Evaluation Form via provided link (GC / Email)', role: 'Newly Hired Staff', annex: 'Annex G' }
-                        ]
-                    },
-                    {
-                        id: 'conclude_15d_banner',
-                        label: 'Within 15 Working Days (PAS) & 1st–2nd Month (HRWS)',
-                        tasks: [
-                            { id: 't19', label: '19. Endorse newly hired to PAS for Payroll Inclusion (initial salary ~1 month upon complete requirements)', role: 'Onboarding Staff', annex: 'PAS Payroll' },
-                            { id: 't20', label: '20. Transmit complete requirements & signed/notarized contract to PAS for 201 File record-keeping (ensure signed receiving copy)', role: 'Onboarding Staff', annex: '201 File' },
-                            { id: 't21', label: '21. Issue monthly Welcome Banner (Monday Convocation, FB Page, MyPORTAL, email blast)', role: 'HRWS', annex: 'Welcome Banner' }
-                        ]
-                    }
-                ]
-            }
+    <script>
+        // Optional hardcoded defaults so every device connects automatically once set
+        const DEFAULT_GDRIVE_WEBHOOK_URL = '';
+        const DEFAULT_GSHEET_URL_OR_ID = '';
+        const DEFAULT_GSHEET_TAB_NAME = 'COS_Onboarding_DB';
+        const CONFIG_STORAGE_KEY = 'dswd_cos_gdrive_config_v1';
+
+        const ONBOARDING_STEPS = [
+            { id: 'p1_1', phase: 1, label: 'Receive deliberation & COS approval documents' },
+            { id: 'p1_2', phase: 1, label: 'Prepare Contract of Service / Job Order & Annex A check' },
+            { id: 'p2_1', phase: 2, label: 'Conduct Day 1 orientation & assign supervisor/buddy' },
+            { id: 'p2_2', phase: 2, label: 'Issue workstation access, ID & DTR/attendance setup' },
+            { id: 'p3_1', phase: 3, label: 'Transmit complete 201 file & CCEF documents' },
+            { id: 'p3_2', phase: 3, label: 'Verify first-month payroll & deliverables clearance' }
         ];
 
-        // 19-Item Pre-Employment Requirements Checklist (Annex A — 2026)
-        const ANNEX_A_REQUIREMENTS = [
-            { id: 'req_1', code: 'Set A #1', name: 'Contract of Employment (2 original copies)', note: 'Facilitated at the office upon submission of complete requirements.' },
-            { id: 'req_2', code: 'Set A #2', name: 'Form 212 Personal Data Sheet or PDS (revised 2026)', note: 'Print back-to-back; have checked by Onboarding Coordinator during HR Orientation before notarizing. Include passport-size photo.' },
-            { id: 'req_3', code: 'Set A #3', name: 'Work Experience Sheet (WES) (1 Original Copy)', note: 'Attached with PDS.' },
-            { id: 'req_4', code: 'Set A #4', name: 'Transcript of Record & Diploma (1 Copy each, if applicable)', note: 'Authenticated or original/certified true copy as required.' },
-            { id: 'req_5', code: 'Set A #5', name: 'Photocopy of CSE / RA 1080 Valid License (If Applicable)', note: 'Submit if applicable to position.' },
-            { id: 'req_6', code: 'Set A #6', name: 'Medical Certificate (CSC Form 211, 1 Original Copy) + 4 Lab Results', note: 'Must include Original Medical Certificate + Original Chest X-Ray, Drug Test, Blood Type, and Hepa B Test results.' },
-            { id: 'req_7', code: 'Set A #7', name: 'PSA Birth Certificate (1 Colored Photocopy)', note: 'Clear colored photocopy.' },
-            { id: 'req_8', code: 'Set A #8', name: 'PSA Marriage Certificate (1 Colored Photocopy, if applicable)', note: 'Applicable if married.' },
-            { id: 'req_9', code: 'Set A #9', name: 'NBI Clearance (1 Original Copy)', note: 'If HIT, submit official receipt (OR) of NBI payment (1 photocopy).' },
-            { id: 'req_10', code: 'Set A #10', name: 'Police Clearance (1 Original Copy)', note: 'Valid original copy.' },
-            { id: 'req_11', code: 'Set A #11', name: 'PhilHealth Member\'s Data Record (MDR) or Current Quarter O.R.', note: 'Photocopy of MDR or official receipt.' },
-            { id: 'req_12', code: 'Set A #12', name: 'Pag-IBIG ID or Member\'s Data Form (MDF)', note: 'Photocopy of ID or MDF.' },
-            { id: 'req_13', code: 'Set A #13', name: 'SSS ID or SSS Form E-1', note: 'Photocopy of SSS ID or E-1.' },
-            { id: 'req_14', code: 'Set A #14', name: 'Clearance Certificate from Previous Employer (If Applicable)', note: 'Present original copy for verification.' },
-            { id: 'req_15', code: 'Set A #15', name: 'Registered Social Worker ID / Certificate of Renewal (If Applicable)', note: 'Authenticated copy; applicable for Registered Social Workers only.' },
-            { id: 'req_16', code: 'Set A #16', name: '1 Blue Clearbook (Long)', note: 'Long blue clearbook.' },
-            { id: 'req_17', code: 'Set B #17', name: 'BIR Certification: BIR Form 1901 (1 photocopy) & Annex A1 (1 Original)', note: 'If no existing BIR, register at Butuan RDO after obtaining signed Job Offer at HRPPMS; if existing, update/transfer RDO.' },
-            { id: 'req_18', code: 'Set B #18', name: 'LBP Certification: LBP Payroll/Savings ATM Card (Photocopy)', note: 'Processed at LandBank Butuan City Branch; obtain endorsement/certification from HRPPMS if no LBP account yet.' },
-            { id: 'req_19', code: 'Set B #19', name: 'SWEAP Membership Form', note: 'Provided during HR Orientation; coordinate with HR Welfare for details.' }
-        ];
-
-        const initialPersonnel = [
+        let personnelList = [
             {
-                id: 'dswd-cos-2026-001',
+                id: 'cos_sample_1',
                 name: 'Dela Cruz, Juan A.',
                 position: 'Social Welfare Officer II',
                 division: 'Promotive Services Division',
                 area: 'Field Office Caraga',
                 category: 'New Entrant',
                 assignmentType: 'FO-based',
+                assumptionDate: '2026-03-02',
                 coordinator: 'Sheena-Mae V. Mate',
                 supervisor: 'Archie D. Turtur',
                 buddy: 'Emelyn L. Mintal',
-                assumptionDate: '2026-03-16',
-                joStatus: 'accepted',
-                declineReason: '',
-                tasks: {
-                    t1: true, t2: true, t3: true, t4: true, t5: true, t6: true,
-                    t7: true, t8: true, t9: true, t10: true, t11: true, t12: true, t13: true
-                },
-                requirements: {}
-            },
-            {
-                id: 'dswd-cos-2026-002',
-                name: 'Santos, Maria Clara B.',
-                position: 'Administrative Assistant II',
-                division: 'Policy and Plans Division',
-                area: 'Field Office Caraga',
-                category: 'Rehired',
-                assignmentType: 'FO-based',
-                coordinator: 'Sheena-Mae V. Mate',
-                supervisor: 'Ramon C. Reyes',
-                buddy: 'Liza M. Gomez',
-                assumptionDate: '2026-03-02',
-                joStatus: 'accepted',
-                declineReason: '',
-                tasks: {
-                    t1: true, t2: true, t3: true, t4: true, t5: true, t6: true,
-                    t7: true, t8: true, t9: true, t10: true, t11: true, t12: true, t13: true,
-                    t14: true, t15: true, t16: true
-                },
-                requirements: {
-                    req_1: true, req_2: true, req_3: true, req_4: true, req_5: true,
-                    req_6: true, req_7: true, req_8: true, req_9: true, req_10: true,
-                    req_11: true, req_12: true, req_13: true, req_14: true, req_15: true,
-                    req_16: true, req_17: true, req_18: true, req_19: true
-                }
+                tasks: { p1_1: true, p1_2: true, p2_1: true }
             }
         ];
 
-        let RAO_STAGES = JSON.parse(JSON.stringify(DEFAULT_RAO_STAGES));
-
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        const GDRIVE_CONFIG_DOC_ID = 'gdrive_storage_config';
-
-        let firebaseApp = null;
-        let auth = null;
-        let db = null;
-        let currentUser = null;
-        let isCloudReady = false;
-        let unsubscribeRecords = null;
-        let unsubscribeStages = null;
-        let unsubscribeDriveConfig = null;
-
-        let personnelList = [];
         let currentFilter = 'all';
-        let editingRecordId = null;
-        let activeReqPersonId = null;
-        let activeTemplatePersonId = null;
-        let currentTemplateType = 'jo_email';
-        let openStagesByPerson = {};
+        let isSyncing = false;
 
         let gdriveConfig = {
-            webhookUrl: '',
+            webhookUrl: DEFAULT_GDRIVE_WEBHOOK_URL,
             fileName: 'DSWD_COS_Tracker_DB.json',
             folderName: 'DSWD COS Onboarding',
+            spreadsheetUrlOrId: DEFAULT_GSHEET_URL_OR_ID,
+            sheetTabName: DEFAULT_GSHEET_TAB_NAME,
             autoSync: true,
             lastSyncedAt: ''
         };
-        let isSyncingDrive = false;
 
-        // Google Drive Sync Helpers
-        function updateDriveStatusUI(stateText = '') {
-            const badge = document.getElementById('gdrive-status-badge');
-            const indicator = document.getElementById('db-gdrive-indicator');
-            const hasUrl = !!(gdriveConfig.webhookUrl && gdriveConfig.webhookUrl.trim());
-
-            if (badge) {
-                if (stateText) {
-                    badge.innerHTML = `<i class="fa-brands fa-google-drive text-dswd-yellow"></i><span>${escapeHtml(stateText)}</span>`;
-                } else if (hasUrl) {
-                    badge.innerHTML = `<i class="fa-brands fa-google-drive text-emerald-300"></i><span>GDrive: Connected</span>`;
-                } else {
-                    badge.innerHTML = `<i class="fa-brands fa-google-drive text-dswd-yellow"></i><span>GDrive: Setup</span>`;
-                }
-            }
-
-            if (indicator) {
-                if (!hasUrl) {
-                    indicator.className = 'px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-semibold text-[10px]';
-                    indicator.innerText = 'GDrive: Not Connected';
-                } else {
-                    indicator.className = 'px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold text-[10px]';
-                    const syncNote = gdriveConfig.lastSyncedAt
-                        ? `Last Sync: ${new Date(gdriveConfig.lastSyncedAt).toLocaleTimeString()}`
-                        : `File: ${gdriveConfig.fileName || 'DSWD_COS_Tracker_DB.json'}`;
-                    indicator.innerText = `GDrive Connected • ${syncNote}`;
-                }
-            }
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.className = 'fixed bottom-5 right-5 z-[60] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border max-w-sm ' + (
+                type === 'error' ? 'bg-rose-700 border-rose-500' :
+                type === 'success' ? 'bg-emerald-700 border-emerald-500' :
+                'bg-slate-900 border-slate-700'
+            );
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
         }
 
-        function getDriveConfigDocRef() {
-            if (!db || !currentUser) return null;
-            return doc(db, 'artifacts', appId, 'users', currentUser.uid, 'cos_onboarding_config', GDRIVE_CONFIG_DOC_ID);
-        }
-
-        async function saveDriveConfigToCloud() {
-            if (!isCloudReady || !currentUser) return;
+        function loadSavedConfig() {
             try {
-                await setDoc(getDriveConfigDocRef(), {
-                    ...gdriveConfig,
-                    updatedAt: new Date().toISOString()
-                });
+                const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    gdriveConfig = {
+                        ...gdriveConfig,
+                        ...parsed,
+                        webhookUrl: (parsed.webhookUrl || DEFAULT_GDRIVE_WEBHOOK_URL || '').trim(),
+                        spreadsheetUrlOrId: (parsed.spreadsheetUrlOrId || DEFAULT_GSHEET_URL_OR_ID || '').trim(),
+                        sheetTabName: (parsed.sheetTabName || DEFAULT_GSHEET_TAB_NAME || 'COS_Onboarding_DB').trim()
+                    };
+                }
             } catch (err) {
-                console.error('Failed saving Google Drive config online:', err);
+                console.error('Failed to load saved config:', err);
             }
+            updateDriveStatusUI();
+        }
+
+        function persistConfigLocally() {
+            try {
+                localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(gdriveConfig));
+            } catch (err) {
+                console.error('Failed to persist config:', err);
+            }
+        }
+
+        function updateDriveStatusUI() {
+            const badge = document.getElementById('gdrive-status-badge');
+            const label = document.getElementById('gdrive-status-text');
+            if (!badge || !label) return;
+            if (gdriveConfig.webhookUrl) {
+                badge.className = 'no-print bg-emerald-900/90 hover:bg-emerald-800 text-emerald-200 border border-emerald-400/50 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer';
+                label.textContent = gdriveConfig.spreadsheetUrlOrId ? 'GDrive + Sheet: Connected' : 'GDrive: Connected';
+            } else {
+                badge.className = 'no-print bg-blue-950/90 hover:bg-blue-900 text-amber-200 border border-amber-400/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer';
+                label.textContent = 'GDrive / Sheet: Setup';
+            }
+        }
+
+        function getCompletedCount(person) {
+            const t = person.tasks || {};
+            return ONBOARDING_STEPS.filter(step => Boolean(t[step.id])).length;
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const active = btn.dataset.filter === filter;
+                btn.className = 'filter-btn text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer ' +
+                    (active ? 'bg-dswd-blue text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700');
+            });
+            renderPersonnelList();
+        }
+
+        function updateStats() {
+            const total = personnelList.length;
+            let p1 = 0, p23 = 0, done = 0;
+            personnelList.forEach(p => {
+                const c = getCompletedCount(p);
+                if (c >= ONBOARDING_STEPS.length) done++;
+                else if (c <= 2) p1++;
+                else p23++;
+            });
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-p1').textContent = p1;
+            document.getElementById('stat-p23').textContent = p23;
+            document.getElementById('stat-done').textContent = done;
+        }
+
+        function renderPersonnelList() {
+            updateStats();
+            const container = document.getElementById('personnel-list');
+            const emptyState = document.getElementById('empty-state');
+            const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+
+            const filtered = personnelList.filter(p => {
+                const c = getCompletedCount(p);
+                if (currentFilter === 'prep' && !(c < ONBOARDING_STEPS.length && c <= 2)) return false;
+                if (currentFilter === 'active' && !(c < ONBOARDING_STEPS.length && c > 2)) return false;
+                if (currentFilter === 'done' && c < ONBOARDING_STEPS.length) return false;
+                if (!q) return true;
+                return [p.name, p.position, p.division, p.area, p.coordinator, p.supervisor]
+                    .filter(Boolean)
+                    .some(v => String(v).toLowerCase().includes(q));
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            container.innerHTML = filtered.map(p => {
+                const completed = getCompletedCount(p);
+                const pct = Math.round((completed / ONBOARDING_STEPS.length) * 100);
+                return `
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                        <div class="flex flex-wrap items-start justify-between gap-3">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(p.name)}</h3>
+                                    <span class="bg-blue-50 text-dswd-blue text-xs font-bold px-2.5 py-0.5 rounded-full">${escapeHtml(p.position || 'COS Personnel')}</span>
+                                    <span class="bg-slate-100 text-slate-600 text-xs font-semibold px-2.5 py-0.5 rounded-full">${escapeHtml(p.category || 'New Entrant')}</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-1">
+                                    <strong>Division:</strong> ${escapeHtml(p.division || '—')} •
+                                    <strong>Area:</strong> ${escapeHtml(p.area || '—')} •
+                                    <strong>Assumption:</strong> ${escapeHtml(p.assumptionDate || '—')}
+                                </p>
+                                <p class="text-xs text-slate-500 mt-0.5">
+                                    <strong>Coord:</strong> ${escapeHtml(p.coordinator || '—')} •
+                                    <strong>Sup:</strong> ${escapeHtml(p.supervisor || '—')} •
+                                    <strong>Buddy:</strong> ${escapeHtml(p.buddy || '—')}
+                                </p>
+                            </div>
+                            <div class="no-print flex items-center gap-2">
+                                <button type="button" onclick="openEditModal('${p.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                                    <i class="fa-solid fa-pen mr-1"></i>Edit
+                                </button>
+                                <button type="button" onclick="deletePersonnel('${p.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer">
+                                    <i class="fa-solid fa-trash mr-1"></i>Delete
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span class="text-slate-600">Onboarding Progress</span>
+                                <span class="text-dswd-blue">${completed}/${ONBOARDING_STEPS.length} (${pct}%)</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-dswd-blue transition-all" style="width:${pct}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1">
+                            ${ONBOARDING_STEPS.map(step => {
+                                const checked = Boolean(p.tasks && p.tasks[step.id]);
+                                return `
+                                    <label class="flex items-center gap-2.5 p-2 rounded-xl border ${checked ? 'bg-emerald-50/60 border-emerald-200' : 'bg-slate-50 border-slate-200'} text-xs cursor-pointer">
+                                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTask('${p.id}', '${step.id}')" class="h-4 w-4 rounded text-dswd-blue focus:ring-dswd-blue">
+                                        <span class="${checked ? 'line-through text-slate-500' : 'text-slate-700 font-medium'}">P${step.phase}: ${escapeHtml(step.label)}</span>
+                                    </label>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
+
+        function openAddModal() {
+            document.getElementById('cos-modal-title').textContent = 'Add COS Hire';
+            document.getElementById('cos-form').reset();
+            document.getElementById('cos-edit-id').value = '';
+            document.getElementById('cos-modal').classList.remove('hidden');
+        }
+
+        function openEditModal(id) {
+            const p = personnelList.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('cos-modal-title').textContent = 'Edit COS Hire';
+            document.getElementById('cos-edit-id').value = p.id;
+            document.getElementById('cos-name').value = p.name || '';
+            document.getElementById('cos-position').value = p.position || '';
+            document.getElementById('cos-division').value = p.division || '';
+            document.getElementById('cos-area').value = p.area || '';
+            document.getElementById('cos-category').value = p.category || 'New Entrant';
+            document.getElementById('cos-assignment').value = p.assignmentType || 'FO-based';
+            document.getElementById('cos-assumption').value = p.assumptionDate || '';
+            document.getElementById('cos-coordinator').value = p.coordinator || '';
+            document.getElementById('cos-supervisor').value = p.supervisor || '';
+            document.getElementById('cos-buddy').value = p.buddy || '';
+            document.getElementById('cos-modal').classList.remove('hidden');
+        }
+
+        function closeCosModal() {
+            document.getElementById('cos-modal').classList.add('hidden');
+        }
+
+        async function handleCosSubmit(e) {
+            e.preventDefault();
+            try {
+                const editId = document.getElementById('cos-edit-id').value.trim();
+                const recordData = {
+                    name: document.getElementById('cos-name').value.trim(),
+                    position: document.getElementById('cos-position').value.trim(),
+                    division: document.getElementById('cos-division').value.trim(),
+                    area: document.getElementById('cos-area').value.trim(),
+                    category: document.getElementById('cos-category').value,
+                    assignmentType: document.getElementById('cos-assignment').value,
+                    assumptionDate: document.getElementById('cos-assumption').value,
+                    coordinator: document.getElementById('cos-coordinator').value.trim(),
+                    supervisor: document.getElementById('cos-supervisor').value.trim(),
+                    buddy: document.getElementById('cos-buddy').value.trim()
+                };
+
+                if (editId) {
+                    personnelList = personnelList.map(item => item.id === editId ? { ...item, ...recordData } : item);
+                    showToast('COS record updated.', 'success');
+                } else {
+                    personnelList.unshift({
+                        id: 'cos_' + Date.now(),
+                        ...recordData,
+                        tasks: {}
+                    });
+                    showToast('New COS hire added.', 'success');
+                }
+
+                closeCosModal();
+                renderPersonnelList();
+                renderDatabaseTable();
+                if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
+                    await syncToGoogleDrive(true);
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Error saving COS record.', 'error');
+            }
+        }
+
+        async function deletePersonnel(id) {
+            try {
+                personnelList = personnelList.filter(item => item.id !== id);
+                renderPersonnelList();
+                renderDatabaseTable();
+                showToast('COS record deleted.', 'info');
+                if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
+                    await syncToGoogleDrive(true);
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Error deleting COS record.', 'error');
+            }
+        }
+
+        async function toggleTask(personId, stepId) {
+            try {
+                personnelList = personnelList.map(item => {
+                    if (item.id !== personId) return item;
+                    const tasks = { ...(item.tasks || {}) };
+                    tasks[stepId] = !tasks[stepId];
+                    return { ...item, tasks };
+                });
+                renderPersonnelList();
+                renderDatabaseTable();
+                if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
+                    await syncToGoogleDrive(true);
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Error updating step.', 'error');
+            }
+        }
+
+        function openDatabaseModal() {
+            renderDatabaseTable();
+            document.getElementById('db-modal').classList.remove('hidden');
+        }
+
+        function closeDatabaseModal() {
+            document.getElementById('db-modal').classList.add('hidden');
+        }
+
+        function renderDatabaseTable() {
+            const tbody = document.getElementById('db-table-body');
+            if (!tbody) return;
+            if (personnelList.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-slate-400">No records in database.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = personnelList.map(p => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-2.5 font-bold text-slate-800">${escapeHtml(p.name)}</td>
+                    <td class="p-2.5 text-slate-600">${escapeHtml(p.position || '—')}</td>
+                    <td class="p-2.5 text-slate-600">${escapeHtml(p.division || '—')} (${escapeHtml(p.area || '—')})</td>
+                    <td class="p-2.5 text-slate-600">${escapeHtml(p.assumptionDate || '—')}</td>
+                    <td class="p-2.5 font-semibold text-dswd-blue">${getCompletedCount(p)}/${ONBOARDING_STEPS.length}</td>
+                    <td class="p-2.5 text-right whitespace-nowrap">
+                        <button type="button" onclick="closeDatabaseModal(); openEditModal('${p.id}')" class="text-dswd-blue hover:underline font-bold mr-2 cursor-pointer">Edit</button>
+                        <button type="button" onclick="deletePersonnel('${p.id}')" class="text-rose-600 hover:underline font-bold cursor-pointer">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function buildSheetRowsFromPersonnel(list) {
+            const headers = [
+                'Record ID', 'Full Name', 'Position', 'Division', 'Area',
+                'Category', 'Deployment Type', 'Coordinator', 'Supervisor',
+                'Peer Buddy', 'Assumption Date', 'Completed Steps', 'Updated At'
+            ];
+            const rows = (Array.isArray(list) ? list : []).map(p => [
+                p.id || '',
+                p.name || '',
+                p.position || '',
+                p.division || '',
+                p.area || '',
+                p.category || '',
+                p.assignmentType || '',
+                p.coordinator || '',
+                p.supervisor || '',
+                p.buddy || '',
+                p.assumptionDate || '',
+                `${getCompletedCount(p)}/${ONBOARDING_STEPS.length}`,
+                new Date().toISOString()
+            ]);
+            return [headers, ...rows];
         }
 
         function openDriveSettingsModal() {
             document.getElementById('gdrive-webhook-url').value = gdriveConfig.webhookUrl || '';
             document.getElementById('gdrive-file-name').value = gdriveConfig.fileName || 'DSWD_COS_Tracker_DB.json';
-            document.getElementById('gdrive-folder-name').value = gdriveConfig.folderName || '';
+            document.getElementById('gdrive-folder-name').value = gdriveConfig.folderName || 'DSWD COS Onboarding';
+            document.getElementById('gsheet-id-or-url').value = gdriveConfig.spreadsheetUrlOrId || '';
+            document.getElementById('gsheet-tab-name').value = gdriveConfig.sheetTabName || 'COS_Onboarding_DB';
             document.getElementById('gdrive-auto-sync').checked = gdriveConfig.autoSync !== false;
             document.getElementById('gdrive-modal').classList.remove('hidden');
         }
@@ -968,1300 +801,145 @@ function doGet(e) {
             gdriveConfig = {
                 ...gdriveConfig,
                 webhookUrl: (document.getElementById('gdrive-webhook-url').value || '').trim(),
-                fileName: (document.getElementById('gdrive-file-name').value || 'DSWD_COS_Tracker_DB.json').trim(),
+                fileName: (document.getElementById('gdrive-file-name').value || '').trim() || 'DSWD_COS_Tracker_DB.json',
                 folderName: (document.getElementById('gdrive-folder-name').value || '').trim(),
-                autoSync: !!document.getElementById('gdrive-auto-sync').checked
+                spreadsheetUrlOrId: (document.getElementById('gsheet-id-or-url').value || '').trim(),
+                sheetTabName: (document.getElementById('gsheet-tab-name').value || '').trim() || 'COS_Onboarding_DB',
+                autoSync: Boolean(document.getElementById('gdrive-auto-sync').checked)
             };
+            persistConfigLocally();
             updateDriveStatusUI();
-            await saveDriveConfigToCloud();
-
-            if (!gdriveConfig.webhookUrl) {
-                showToast('Please enter your Google Apps Script Web App URL.', 'bg-dswd-red');
-                return;
-            }
             closeDriveSettingsModal();
-            await syncToGoogleDrive(true);
+            if (gdriveConfig.webhookUrl) {
+                await syncToGoogleDrive(false);
+            } else {
+                showToast('Configuration saved.', 'info');
+            }
         }
 
-        async function syncToGoogleDrive(notifyUser = false) {
+        async function syncToGoogleDrive(silent = false) {
             if (!gdriveConfig.webhookUrl) {
-                if (notifyUser) {
-                    openDriveSettingsModal();
-                    showToast('Connect your Google Drive Web App URL first.', 'bg-dswd-red');
-                }
+                if (!silent) openDriveSettingsModal();
                 return;
             }
-            if (isSyncingDrive) return;
-            isSyncingDrive = true;
-            updateDriveStatusUI('GDrive: Saving...');
-
+            if (isSyncing) return;
+            isSyncing = true;
             try {
-                const payload = {
-                    fileName: gdriveConfig.fileName || 'DSWD_COS_Tracker_DB.json',
-                    folderName: gdriveConfig.folderName || '',
-                    data: {
-                        exportedAt: new Date().toISOString(),
-                        app: 'DSWD FO Caraga COS Onboarding Tracker',
-                        stages: RAO_STAGES,
-                        records: personnelList
-                    }
-                };
-
-                const response = await fetch(gdriveConfig.webhookUrl, {
+                const res = await fetch(gdriveConfig.webhookUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify(payload)
-                });
-                const result = await response.json();
-                if (!result || result.ok === false) {
-                    throw new Error((result && result.error) || 'Google Drive upload failed');
-                }
-
-                gdriveConfig.lastSyncedAt = new Date().toISOString();
-                updateDriveStatusUI('GDrive: Saved');
-                await saveDriveConfigToCloud();
-                if (notifyUser) {
-                    showToast(`Saved to Google Drive (${gdriveConfig.fileName})!`);
-                }
-            } catch (err) {
-                console.error('Google Drive save error:', err);
-                updateDriveStatusUI('GDrive: Error');
-                if (notifyUser) {
-                    showToast('Failed to save to Google Drive. Check Web App URL & permissions.', 'bg-dswd-red');
-                }
-            } finally {
-                isSyncingDrive = false;
-            }
-        }
-
-        async function loadFromGoogleDrive(notifyUser = false) {
-            if (!gdriveConfig.webhookUrl) {
-                if (notifyUser) {
-                    openDriveSettingsModal();
-                    showToast('Connect your Google Drive Web App URL first.', 'bg-dswd-red');
-                }
-                return;
-            }
-            if (isSyncingDrive) return;
-            isSyncingDrive = true;
-            updateDriveStatusUI('GDrive: Loading...');
-
-            try {
-                const urlObj = new URL(gdriveConfig.webhookUrl);
-                urlObj.searchParams.set('fileName', gdriveConfig.fileName || 'DSWD_COS_Tracker_DB.json');
-                urlObj.searchParams.set('folderName', gdriveConfig.folderName || '');
-
-                const response = await fetch(urlObj.toString(), { method: 'GET' });
-                const result = await response.json();
-                if (!result || result.ok === false) {
-                    throw new Error((result && result.error) || 'Google Drive read failed');
-                }
-
-                if (!result.found || !result.data) {
-                    updateDriveStatusUI('GDrive: Ready');
-                    if (notifyUser) {
-                        showToast('No existing file in Google Drive yet. Click Save to Drive to create it.');
-                    }
-                    return;
-                }
-
-                const loadedRecords = Array.isArray(result.data)
-                    ? result.data
-                    : (Array.isArray(result.data.records) ? result.data.records : []);
-
-                if (Array.isArray(result.data.stages) && result.data.stages.length > 0) {
-                    RAO_STAGES = result.data.stages;
-                    await saveChecklistStagesToCloud();
-                }
-
-                const normalized = loadedRecords.map((rec) => ({
-                    ...rec,
-                    id: rec.id || ('dswd-cos-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6))
-                }));
-                personnelList = normalized;
-
-                for (const rec of normalized) {
-                    await persistRecordToCloud(rec);
-                }
-
-                gdriveConfig.lastSyncedAt = new Date().toISOString();
-                updateDriveStatusUI('GDrive: Synced');
-                await saveDriveConfigToCloud();
-                renderPersonnelList();
-                renderDatabaseTable();
-                if (notifyUser) {
-                    showToast(`Loaded ${normalized.length} record(s) from Google Drive!`);
-                }
-            } catch (err) {
-                console.error('Google Drive load error:', err);
-                updateDriveStatusUI('GDrive: Error');
-                if (notifyUser) {
-                    showToast('Failed to load from Google Drive. Check Web App deployment access.', 'bg-dswd-red');
-                }
-            } finally {
-                isSyncingDrive = false;
-            }
-        }
-
-        function triggerAutoDriveSync() {
-            if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
-                syncToGoogleDrive(false);
-            }
-        }
-
-        // Online Cloud Persistence Helpers
-        function setCloudStatus(text, tone = 'syncing') {
-            const badge = document.getElementById('cloud-sync-badge');
-            if (!badge) return;
-            const iconMap = {
-                online: '<i class="fa-solid fa-cloud-check text-emerald-300"></i>',
-                syncing: '<i class="fa-solid fa-cloud-arrow-up text-cyan-300"></i>',
-                offline: '<i class="fa-solid fa-cloud-exclamation text-rose-300"></i>'
-            };
-            const styleMap = {
-                online: 'bg-emerald-950/90 text-emerald-200 border border-emerald-400/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5',
-                syncing: 'bg-cyan-950/90 text-cyan-200 border border-cyan-400/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5',
-                offline: 'bg-rose-950/90 text-rose-200 border border-rose-400/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5'
-            };
-            badge.className = styleMap[tone] || styleMap.syncing;
-            badge.innerHTML = `${iconMap[tone] || iconMap.syncing}<span>${escapeHtml(text)}</span>`;
-        }
-
-        function setWorkspaceLabel(text) {
-            const label = document.getElementById('db-session-user');
-            if (label) label.innerText = text;
-        }
-
-        function getRecordDocRef(recordId) {
-            return doc(db, 'artifacts', appId, 'users', currentUser.uid, 'cos_onboarding_records', recordId);
-        }
-
-        function getStagesDocRef() {
-            return doc(db, 'artifacts', appId, 'users', currentUser.uid, 'cos_onboarding_config', 'custom_stages');
-        }
-
-        async function persistRecordToCloud(record) {
-            if (!isCloudReady || !currentUser || !record || !record.id) {
-                triggerAutoDriveSync();
-                return;
-            }
-            setCloudStatus('Online Cloud • Saving...', 'syncing');
-            try {
-                await setDoc(getRecordDocRef(record.id), {
-                    ...record,
-                    updatedAt: new Date().toISOString()
-                });
-                setCloudStatus('Online Cloud • Saved', 'online');
-                triggerAutoDriveSync();
-            } catch (err) {
-                console.error('Failed saving record to cloud:', err);
-                setCloudStatus('Online Cloud • Save Error', 'offline');
-            }
-        }
-
-        async function deleteRecordFromCloud(recordId) {
-            if (!isCloudReady || !currentUser || !recordId) {
-                triggerAutoDriveSync();
-                return;
-            }
-            setCloudStatus('Online Cloud • Deleting...', 'syncing');
-            try {
-                await deleteDoc(getRecordDocRef(recordId));
-                setCloudStatus('Online Cloud • Saved', 'online');
-                triggerAutoDriveSync();
-            } catch (err) {
-                console.error('Failed deleting record from cloud:', err);
-                setCloudStatus('Online Cloud • Save Error', 'offline');
-            }
-        }
-
-        async function saveChecklistStagesToCloud() {
-            if (!isCloudReady || !currentUser) {
-                triggerAutoDriveSync();
-                return;
-            }
-            setCloudStatus('Online Cloud • Saving...', 'syncing');
-            try {
-                await setDoc(getStagesDocRef(), {
-                    stages: RAO_STAGES,
-                    updatedAt: new Date().toISOString()
-                });
-                setCloudStatus('Online Cloud • Saved', 'online');
-                triggerAutoDriveSync();
-            } catch (err) {
-                console.error('Failed saving checklist stages to cloud:', err);
-                setCloudStatus('Online Cloud • Save Error', 'offline');
-            }
-        }
-
-        function bindRealtimeCloudListeners() {
-            if (!db || !currentUser) return;
-            if (unsubscribeRecords) unsubscribeRecords();
-            if (unsubscribeStages) unsubscribeStages();
-            if (unsubscribeDriveConfig) unsubscribeDriveConfig();
-
-            const recordsColRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'cos_onboarding_records');
-            unsubscribeRecords = onSnapshot(
-                recordsColRef,
-                (snapshot) => {
-                    const cloudRecords = [];
-                    snapshot.forEach((docSnap) => {
-                        cloudRecords.push({ id: docSnap.id, ...docSnap.data() });
-                    });
-                    if (cloudRecords.length > 0) {
-                        personnelList = cloudRecords;
-                    }
-                    setCloudStatus('Online Cloud • Live', 'online');
-                    renderPersonnelList();
-                    const dbModal = document.getElementById('db-modal');
-                    if (dbModal && !dbModal.classList.contains('hidden')) {
-                        renderDatabaseTable();
-                    }
-                },
-                (error) => {
-                    console.error('Cloud records listener error:', error);
-                    setCloudStatus('Online Cloud • Listener Error', 'offline');
-                }
-            );
-
-            unsubscribeStages = onSnapshot(
-                getStagesDocRef(),
-                (docSnap) => {
-                    if (docSnap.exists() && Array.isArray(docSnap.data().stages) && docSnap.data().stages.length > 0) {
-                        RAO_STAGES = docSnap.data().stages;
-                        renderPersonnelList();
-                        const editorModal = document.getElementById('checklist-editor-modal');
-                        if (editorModal && !editorModal.classList.contains('hidden')) {
-                            populateNewTaskTargetSelect();
-                            renderChecklistEditorGroups();
+                    body: JSON.stringify({
+                        action: 'save',
+                        fileName: gdriveConfig.fileName,
+                        folderName: gdriveConfig.folderName,
+                        spreadsheetUrl: gdriveConfig.spreadsheetUrlOrId,
+                        sheetTabName: gdriveConfig.sheetTabName,
+                        sheetRows: buildSheetRowsFromPersonnel(personnelList),
+                        data: {
+                            savedAt: new Date().toISOString(),
+                            personnel: personnelList
                         }
-                    }
-                },
-                (error) => {
-                    console.error('Cloud checklist listener error:', error);
-                }
-            );
-
-            unsubscribeDriveConfig = onSnapshot(
-                getDriveConfigDocRef(),
-                (docSnap) => {
-                    if (docSnap.exists()) {
-                        gdriveConfig = { ...gdriveConfig, ...docSnap.data() };
-                        updateDriveStatusUI();
-                    }
-                },
-                (error) => {
-                    console.error('Google Drive config listener error:', error);
-                }
-            );
-        }
-
-        async function initOnlineDatabase() {
-            setCloudStatus('Online Cloud • Connecting...', 'syncing');
-            setWorkspaceLabel('Workspace ID: Connecting...');
-
-            try {
-                const rawConfig = typeof __firebase_config !== 'undefined' && __firebase_config
-                    ? (typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config)
-                    : null;
-
-                if (!rawConfig || !rawConfig.apiKey) {
-                    setCloudStatus('Online • Google Drive Mode', 'online');
-                    setWorkspaceLabel('Workspace ID: Google Drive Ready');
-                    return;
-                }
-
-                firebaseApp = initializeApp(rawConfig);
-                auth = getAuth(firebaseApp);
-                db = getFirestore(firebaseApp);
-
-                onAuthStateChanged(auth, async (user) => {
-                    if (user) {
-                        currentUser = user;
-                        isCloudReady = true;
-                        setWorkspaceLabel(`Workspace ID: ${user.uid.slice(0, 10)}...`);
-                        setCloudStatus('Online Cloud • Connected', 'online');
-                        bindRealtimeCloudListeners();
-                    }
+                    })
                 });
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
+                const result = await res.json();
+                if (!result || result.ok === false) {
+                    throw new Error(result?.error || 'Sync failed');
+                }
+                gdriveConfig.lastSyncedAt = new Date().toISOString();
+                persistConfigLocally();
+                if (!silent) {
+                    showToast(gdriveConfig.spreadsheetUrlOrId ? 'Synced to Google Drive & Google Sheet!' : 'Synced to Google Drive!', 'success');
                 }
             } catch (err) {
-                console.error('Online database initialization error:', err);
-                setCloudStatus('Online • Google Drive Mode', 'online');
-                setWorkspaceLabel('Workspace ID: Google Drive Ready');
-            }
-        }
-
-        // Core Utilities & Metrics
-        function getAllChecklistTasks() {
-            const list = [];
-            (RAO_STAGES || []).forEach((stage) => {
-                (stage.subsections || []).forEach((sub) => {
-                    (sub.tasks || []).forEach((task) => {
-                        list.push({
-                            ...task,
-                            stageId: stage.id,
-                            stageTitle: stage.title,
-                            subId: sub.id,
-                            subLabel: sub.label
-                        });
-                    });
-                });
-            });
-            return list;
-        }
-
-        function escapeHtml(value) {
-            return String(value ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        function showToast(message, bgClass = 'bg-slate-900') {
-            const container = document.getElementById('toast-container');
-            if (!container) return;
-            const toast = document.createElement('div');
-            toast.className = `${bgClass} text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-white/15 flex items-center gap-2 transition-all duration-300`;
-            toast.innerHTML = `<i class="fa-solid fa-bell text-dswd-yellow"></i><span>${escapeHtml(message)}</span>`;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
-        }
-
-        function addWorkingDays(dateStr, daysToAdd) {
-            if (!dateStr) return null;
-            const parts = dateStr.split('-').map(Number);
-            if (parts.length !== 3 || parts.some(isNaN)) return null;
-            const date = new Date(parts[0], parts[1] - 1, parts[2]);
-            let added = 0;
-            while (added < daysToAdd) {
-                date.setDate(date.getDate() + 1);
-                const day = date.getDay();
-                if (day !== 0 && day !== 6) {
-                    added++;
+                console.error('Sync error:', err);
+                if (!silent) {
+                    showToast('Sync error: ' + (err.message || 'Check Apps Script URL'), 'error');
                 }
-            }
-            return date;
-        }
-
-        function formatShortDate(dateObj) {
-            if (!(dateObj instanceof Date) || isNaN(dateObj.getTime())) return '—';
-            return dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-        }
-
-        function isDateOverdue(dateObj) {
-            if (!(dateObj instanceof Date) || isNaN(dateObj.getTime())) return false;
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            const target = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
-            return target < today;
-        }
-
-        function computeRecordMetrics(person) {
-            const allTasks = getAllChecklistTasks();
-            const tasksMap = person.tasks || {};
-            const completedCount = allTasks.filter((t) => !!tasksMap[t.id]).length;
-            const totalCount = allTasks.length || 1;
-            const percent = Math.round((completedCount / totalCount) * 100);
-
-            const prepTasks = allTasks.filter((t) => t.stageId === 'prep');
-            const inductTasks = allTasks.filter((t) => t.stageId === 'induct');
-            const concludeTasks = allTasks.filter((t) => t.stageId === 'conclude');
-
-            const prepDone = prepTasks.every((t) => !!tasksMap[t.id]);
-            const inductDone = inductTasks.every((t) => !!tasksMap[t.id]);
-            const concludeDone = concludeTasks.every((t) => !!tasksMap[t.id]);
-
-            let currentPhase = 'prep';
-            if (completedCount === totalCount && totalCount > 0) {
-                currentPhase = 'completed';
-            } else if (!prepDone) {
-                currentPhase = 'prep';
-            } else if (!inductDone) {
-                currentPhase = 'induct';
-            } else {
-                currentPhase = 'conclude';
-            }
-
-            const fiveDayDue = addWorkingDays(person.assumptionDate, 5);
-            const fifteenDayDue = addWorkingDays(person.assumptionDate, 15);
-
-            const fiveDayOverdue = !concludeDone && isDateOverdue(fiveDayDue);
-            const fifteenDayOverdue = !(tasksMap['t19'] && tasksMap['t20']) && isDateOverdue(fifteenDayDue);
-            const isDeclined = person.joStatus === 'declined';
-
-            const reqsMap = person.requirements || {};
-            const submittedReqCount = ANNEX_A_REQUIREMENTS.filter((r) => !!reqsMap[r.id]).length;
-            const totalReqCount = ANNEX_A_REQUIREMENTS.length;
-            const missingReqCount = totalReqCount - submittedReqCount;
-
-            return {
-                completedCount,
-                totalCount,
-                percent,
-                currentPhase,
-                fiveDayDue,
-                fifteenDayDue,
-                fiveDayOverdue,
-                fifteenDayOverdue,
-                hasOverdue: fiveDayOverdue || fifteenDayOverdue,
-                isDeclined,
-                submittedReqCount,
-                totalReqCount,
-                missingReqCount
-            };
-        }
-
-        function updateDashboardStats() {
-            const totalEl = document.getElementById('stat-total');
-            const prepEl = document.getElementById('stat-prep');
-            const inductEl = document.getElementById('stat-induct');
-            const concludeEl = document.getElementById('stat-conclude');
-            const completedEl = document.getElementById('stat-completed');
-            const overdueEl = document.getElementById('stat-overdue');
-
-            let prepCount = 0;
-            let inductCount = 0;
-            let concludeCount = 0;
-            let completedCount = 0;
-            let overdueCount = 0;
-
-            personnelList.forEach((person) => {
-                const m = computeRecordMetrics(person);
-                if (m.currentPhase === 'completed') completedCount++;
-                else if (m.currentPhase === 'prep') prepCount++;
-                else if (m.currentPhase === 'induct') inductCount++;
-                else if (m.currentPhase === 'conclude') concludeCount++;
-                if (m.hasOverdue) overdueCount++;
-            });
-
-            if (totalEl) totalEl.innerText = personnelList.length;
-            if (prepEl) prepEl.innerText = prepCount;
-            if (inductEl) inductEl.innerText = inductCount;
-            if (concludeEl) concludeEl.innerText = concludeCount;
-            if (completedEl) completedEl.innerText = completedCount;
-            if (overdueEl) overdueEl.innerText = overdueCount;
-        }
-
-        function setFilter(filterKey) {
-            currentFilter = filterKey;
-            document.querySelectorAll('.filter-btn').forEach((btn) => {
-                if (btn.dataset.filter === filterKey) {
-                    btn.className = 'filter-btn px-3.5 py-1.5 rounded-xl bg-dswd-blue text-white font-bold text-xs transition shadow-2xs';
-                } else {
-                    btn.className = 'filter-btn px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-xs transition';
-                }
-            });
-            renderPersonnelList();
-        }
-
-        function captureOpenStages() {
-            document.querySelectorAll('details[data-person-id][data-stage-id]').forEach((el) => {
-                const pId = el.getAttribute('data-person-id');
-                const sId = el.getAttribute('data-stage-id');
-                if (!openStagesByPerson[pId]) openStagesByPerson[pId] = {};
-                openStagesByPerson[pId][sId] = el.open;
-            });
-        }
-
-        async function toggleTask(personId, taskId, checked) {
-            captureOpenStages();
-            const person = personnelList.find((p) => p.id === personId);
-            if (!person) return;
-            if (!person.tasks) person.tasks = {};
-            person.tasks[taskId] = !!checked;
-            renderPersonnelList();
-            const dbModal = document.getElementById('db-modal');
-            if (dbModal && !dbModal.classList.contains('hidden')) {
-                renderDatabaseTable();
-            }
-            await persistRecordToCloud(person);
-        }
-
-        async function setJoDecision(personId, decision) {
-            captureOpenStages();
-            const person = personnelList.find((p) => p.id === personId);
-            if (!person) return;
-            person.joStatus = decision;
-            if (!person.tasks) person.tasks = {};
-            if (decision === 'accepted') {
-                person.tasks['t3'] = true;
-            }
-            renderPersonnelList();
-            const dbModal = document.getElementById('db-modal');
-            if (dbModal && !dbModal.classList.contains('hidden')) {
-                renderDatabaseTable();
-            }
-            await persistRecordToCloud(person);
-        }
-
-        async function updateDeclineReason(personId, reason) {
-            const person = personnelList.find((p) => p.id === personId);
-            if (!person) return;
-            person.declineReason = reason;
-            await persistRecordToCloud(person);
-        }
-
-        function renderPersonnelList() {
-            captureOpenStages();
-            updateDashboardStats();
-
-            const container = document.getElementById('personnel-list');
-            const emptyState = document.getElementById('empty-state');
-            const searchInput = document.getElementById('search-input');
-            const queryText = (searchInput ? searchInput.value : '').trim().toLowerCase();
-
-            const filtered = personnelList.filter((person) => {
-                const m = computeRecordMetrics(person);
-                let matchesFilter = true;
-                if (currentFilter === 'prep') matchesFilter = m.currentPhase === 'prep';
-                else if (currentFilter === 'induct') matchesFilter = m.currentPhase === 'induct';
-                else if (currentFilter === 'conclude') matchesFilter = m.currentPhase === 'conclude';
-                else if (currentFilter === 'completed') matchesFilter = m.currentPhase === 'completed';
-                else if (currentFilter === 'overdue') matchesFilter = m.hasOverdue;
-                else if (currentFilter === 'declined') matchesFilter = m.isDeclined;
-
-                if (!matchesFilter) return false;
-                if (!queryText) return true;
-
-                const hay = [
-                    person.name,
-                    person.position,
-                    person.division,
-                    person.area,
-                    person.coordinator,
-                    person.supervisor,
-                    person.buddy,
-                    person.category
-                ].join(' ').toLowerCase();
-                return hay.includes(queryText);
-            });
-
-            if (filtered.length === 0) {
-                if (container) container.innerHTML = '';
-                if (emptyState) emptyState.classList.remove('hidden');
-                return;
-            }
-            if (emptyState) emptyState.classList.add('hidden');
-            if (!container) return;
-
-            container.innerHTML = filtered.map((person) => {
-                const m = computeRecordMetrics(person);
-                const joStatus = person.joStatus || (person.tasks && person.tasks['t3'] ? 'accepted' : 'pending');
-                const openMap = openStagesByPerson[person.id] || {};
-
-                const stagesHtml = RAO_STAGES.map((stage) => {
-                    const isOpen = Object.prototype.hasOwnProperty.call(openMap, stage.id)
-                        ? openMap[stage.id]
-                        : !!stage.openByDefault;
-
-                    const stageTasks = (stage.subsections || []).flatMap((s) => s.tasks || []);
-                    const stageDoneCount = stageTasks.filter((t) => !!(person.tasks && person.tasks[t.id])).length;
-
-                    const subsectionsHtml = (stage.subsections || []).map((sub) => {
-                        const tasksHtml = (sub.tasks || []).map((task) => {
-                            const isChecked = !!(person.tasks && person.tasks[task.id]);
-
-                            let joConditionBlock = '';
-                            if (task.id === 't3') {
-                                joConditionBlock = `
-                                    <div class="mt-2.5 pt-2.5 border-t border-slate-200/80 flex flex-col gap-2" onclick="event.stopPropagation()">
-                                        <div class="flex flex-wrap items-center gap-1.5">
-                                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mr-1">Job Offer Status:</span>
-                                            <button type="button" onclick="setJoDecision('${escapeHtml(person.id)}', 'accepted')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition border ${joStatus === 'accepted' ? 'bg-emerald-600 text-white border-emerald-700 shadow-2xs' : 'bg-white text-slate-700 border-slate-300 hover:bg-emerald-50'}">
-                                                <i class="fa-solid fa-check mr-1"></i>Accepted
-                                            </button>
-                                            <button type="button" onclick="setJoDecision('${escapeHtml(person.id)}', 'declined')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition border ${joStatus === 'declined' ? 'bg-rose-600 text-white border-rose-700 shadow-2xs' : 'bg-white text-slate-700 border-slate-300 hover:bg-rose-50'}">
-                                                <i class="fa-solid fa-xmark mr-1"></i>Declined
-                                            </button>
-                                            <button type="button" onclick="setJoDecision('${escapeHtml(person.id)}', 'pending')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition border ${joStatus === 'pending' ? 'bg-amber-500 text-slate-950 border-amber-600 shadow-2xs' : 'bg-white text-slate-700 border-slate-300 hover:bg-amber-50'}">
-                                                <i class="fa-solid fa-clock mr-1"></i>Pending (3d Follow-up)
-                                            </button>
-                                        </div>
-                                        ${joStatus === 'declined' ? `
-                                            <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-950 space-y-1.5">
-                                                <div class="text-[11px] font-extrabold flex items-center gap-1.5">
-                                                    <i class="fa-solid fa-triangle-exclamation text-rose-600"></i>
-                                                    <span>Job Offer Declined — Flagged for Hiring-in-Charge & HRMPSC Replacement</span>
-                                                </div>
-                                                <input type="text" value="${escapeHtml(person.declineReason || '')}" onchange="updateDeclineReason('${escapeHtml(person.id)}', this.value)" placeholder="Enter reason / withdrawal notes for Hiring-in-Charge & HRMPSC..." class="w-full px-2.5 py-1.5 bg-white border border-rose-300 rounded-lg text-[11px] text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-400">
-                                            </div>
-                                        ` : ''}
-                                    </div>
-                                `;
-                            }
-
-                            return `
-                                <div class="p-3 rounded-xl border ${isChecked ? 'bg-emerald-50/50 border-emerald-200/80' : 'bg-white border-slate-200'} transition">
-                                    <label class="flex items-start gap-3 cursor-pointer">
-                                        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleTask('${escapeHtml(person.id)}', '${escapeHtml(task.id)}', this.checked)" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-dswd-blue focus:ring-dswd-blue shrink-0">
-                                        <div class="flex-1 min-w-0">
-                                            <div class="text-xs font-semibold ${isChecked ? 'line-through text-slate-400' : 'text-slate-800'} leading-snug">
-                                                ${escapeHtml(task.label)}
-                                            </div>
-                                            <div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px]">
-                                                <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold">
-                                                    <i class="fa-solid fa-user-check mr-1 text-dswd-blue"></i>${escapeHtml(task.role)}
-                                                </span>
-                                                ${task.annex ? `<span class="px-2 py-0.5 rounded-md bg-blue-50 text-dswd-blue border border-blue-200 font-bold">${escapeHtml(task.annex)}</span>` : ''}
-                                            </div>
-                                        </div>
-                                    </label>
-                                    ${joConditionBlock}
-                                </div>
-                            `;
-                        }).join('');
-
-                        return `
-                            <div class="space-y-2">
-                                <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wider px-1">${escapeHtml(sub.label)}</div>
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${tasksHtml}</div>
-                            </div>
-                        `;
-                    }).join('');
-
-                    return `
-                        <details data-person-id="${escapeHtml(person.id)}" data-stage-id="${escapeHtml(stage.id)}" ${isOpen ? 'open' : ''} class="border border-slate-200 rounded-xl bg-slate-50/60 overflow-hidden">
-                            <summary class="px-4 py-3 bg-white hover:bg-slate-50 cursor-pointer flex items-center justify-between gap-2 select-none border-b border-slate-100">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${escapeHtml(stage.badgeClass)}">${escapeHtml(stage.badge)}</span>
-                                    <span class="font-bold text-xs sm:text-sm text-slate-900">${escapeHtml(stage.title)}</span>
-                                    <span class="text-[11px] text-slate-500 hidden sm:inline">• ${escapeHtml(stage.subtitle)}</span>
-                                </div>
-                                <span class="text-xs font-extrabold text-dswd-blue shrink-0">${stageDoneCount}/${stageTasks.length}</span>
-                            </summary>
-                            <div class="p-4 space-y-4">${subsectionsHtml}</div>
-                        </details>
-                    `;
-                }).join('');
-
-                return `
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
-                        <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                            <div class="space-y-1.5">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(person.name)}</h3>
-                                    <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-dswd-blue border border-blue-200 text-[11px] font-bold">${escapeHtml(person.position)}</span>
-                                    <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-semibold">${escapeHtml(person.category || 'New Entrant')}</span>
-                                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 text-[11px] font-semibold">${escapeHtml(person.assignmentType || 'FO-based')}</span>
-                                    ${m.currentPhase === 'completed' ? `<span class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900 border border-teal-300 text-[11px] font-extrabold"><i class="fa-solid fa-circle-check mr-1"></i>Completed</span>` : ''}
-                                    ${m.isDeclined ? `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-300 text-[11px] font-extrabold"><i class="fa-solid fa-ban mr-1"></i>Declined / Replacement</span>` : ''}
-                                    ${m.hasOverdue ? `<span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-300 text-[11px] font-extrabold"><i class="fa-solid fa-clock mr-1"></i>Target Overdue</span>` : ''}
-                                </div>
-                                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
-                                    <span><i class="fa-solid fa-building mr-1 text-dswd-blue"></i>${escapeHtml(person.division)} (${escapeHtml(person.area)})</span>
-                                    <span><i class="fa-solid fa-user-tie mr-1 text-slate-400"></i>Coord: <strong>${escapeHtml(person.coordinator)}</strong></span>
-                                    <span><i class="fa-solid fa-user-shield mr-1 text-slate-400"></i>Sup: <strong>${escapeHtml(person.supervisor)}</strong></span>
-                                    <span><i class="fa-solid fa-user-group mr-1 text-slate-400"></i>Buddy: <strong>${escapeHtml(person.buddy)}</strong></span>
-                                </div>
-                                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500 pt-0.5">
-                                    <span>Assumption: <strong class="text-slate-800">${escapeHtml(person.assumptionDate || 'Not set')}</strong></span>
-                                    <span>5d CCEF/Eval Target: <strong class="${m.fiveDayOverdue ? 'text-red-600' : 'text-slate-700'}">${formatShortDate(m.fiveDayDue)}</strong></span>
-                                    <span>15d PAS/201 Target: <strong class="${m.fifteenDayOverdue ? 'text-red-600' : 'text-slate-700'}">${formatShortDate(m.fifteenDayDue)}</strong></span>
-                                </div>
-                            </div>
-
-                            <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-2.5 shrink-0">
-                                <div class="w-full sm:w-48">
-                                    <div class="flex items-center justify-between text-[11px] font-extrabold mb-1">
-                                        <span class="text-slate-600">Progress</span>
-                                        <span class="text-dswd-blue">${m.completedCount}/${m.totalCount} (${m.percent}%)</span>
-                                    </div>
-                                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
-                                        <div class="h-full bg-dswd-blue rounded-full transition-all duration-300" style="width: ${m.percent}%"></div>
-                                    </div>
-                                </div>
-
-                                <div class="no-print flex flex-wrap items-center gap-1.5">
-                                    <button type="button" onclick="openRequirementsModal('${escapeHtml(person.id)}')" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-bold text-[11px] transition flex items-center gap-1">
-                                        <i class="fa-solid fa-list-check text-amber-700"></i>
-                                        <span>Annex A: ${m.submittedReqCount}/${m.totalReqCount}</span>
-                                        <span class="text-rose-700 font-extrabold">(${m.missingReqCount} Missing)</span>
-                                    </button>
-                                    <button type="button" onclick="openEditModal('${escapeHtml(person.id)}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] transition flex items-center gap-1">
-                                        <i class="fa-solid fa-pen-to-square"></i>
-                                        <span>Edit</span>
-                                    </button>
-                                    <button type="button" onclick="openTemplatesModal('${escapeHtml(person.id)}')" class="px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-dswd-blue border border-blue-200 font-bold text-[11px] transition flex items-center gap-1">
-                                        <i class="fa-solid fa-file-lines"></i>
-                                        <span>Templates</span>
-                                    </button>
-                                    <button type="button" onclick="deletePersonnelRecord('${escapeHtml(person.id)}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-[11px] transition flex items-center gap-1" title="Delete Record">
-                                        <i class="fa-solid fa-trash"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="p-4 sm:p-5 space-y-3 bg-slate-50/40">
-                            ${stagesHtml}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // Add / Edit COS Modal
-        function openAddModal() {
-            editingRecordId = null;
-            document.getElementById('modal-title').innerText = 'Add Newly Hired COS Worker';
-            document.getElementById('cos-form').reset();
-            document.getElementById('cos-id').value = '';
-            document.getElementById('cos-category').value = 'New Entrant';
-            document.getElementById('cos-assignment-type').value = 'FO-based';
-            document.getElementById('cos-modal').classList.remove('hidden');
-        }
-
-        function openEditModal(id) {
-            const person = personnelList.find((p) => p.id === id);
-            if (!person) return;
-            editingRecordId = person.id;
-            document.getElementById('modal-title').innerText = 'Edit COS Worker Record';
-            document.getElementById('cos-id').value = person.id;
-            document.getElementById('cos-name').value = person.name || '';
-            document.getElementById('cos-position').value = person.position || '';
-            document.getElementById('cos-division').value = person.division || '';
-            document.getElementById('cos-area').value = person.area || '';
-            document.getElementById('cos-category').value = person.category || 'New Entrant';
-            document.getElementById('cos-assignment-type').value = person.assignmentType || 'FO-based';
-            document.getElementById('cos-coordinator').value = person.coordinator || '';
-            document.getElementById('cos-supervisor').value = person.supervisor || '';
-            document.getElementById('cos-buddy').value = person.buddy || '';
-            document.getElementById('cos-assumption').value = person.assumptionDate || '';
-            document.getElementById('cos-modal').classList.remove('hidden');
-        }
-
-        function closeModal() {
-            document.getElementById('cos-modal').classList.add('hidden');
-            editingRecordId = null;
-        }
-
-        async function savePersonnel(event) {
-            event.preventDefault();
-            const idVal = document.getElementById('cos-id').value.trim();
-            const recordId = idVal || ('dswd-cos-' + Date.now());
-            const existing = personnelList.find((p) => p.id === recordId);
-
-            const updatedRecord = {
-                id: recordId,
-                name: document.getElementById('cos-name').value.trim(),
-                position: document.getElementById('cos-position').value.trim(),
-                division: document.getElementById('cos-division').value.trim(),
-                area: document.getElementById('cos-area').value.trim(),
-                category: document.getElementById('cos-category').value,
-                assignmentType: document.getElementById('cos-assignment-type').value,
-                coordinator: document.getElementById('cos-coordinator').value.trim(),
-                supervisor: document.getElementById('cos-supervisor').value.trim(),
-                buddy: document.getElementById('cos-buddy').value.trim(),
-                assumptionDate: document.getElementById('cos-assumption').value,
-                joStatus: existing ? (existing.joStatus || 'pending') : 'pending',
-                declineReason: existing ? (existing.declineReason || '') : '',
-                tasks: existing ? { ...(existing.tasks || {}) } : {},
-                requirements: existing ? { ...(existing.requirements || {}) } : {}
-            };
-
-            if (existing) {
-                personnelList = personnelList.map((p) => (p.id === recordId ? updatedRecord : p));
-            } else {
-                personnelList.unshift(updatedRecord);
-            }
-
-            closeModal();
-            renderPersonnelList();
-            const dbModal = document.getElementById('db-modal');
-            if (dbModal && !dbModal.classList.contains('hidden')) {
-                renderDatabaseTable();
-            }
-            await persistRecordToCloud(updatedRecord);
-            showToast(existing ? 'COS record updated!' : 'New COS worker added!');
-        }
-
-        async function deletePersonnelRecord(id) {
-            const target = personnelList.find((p) => p.id === id);
-            if (!target) return;
-            personnelList = personnelList.filter((p) => p.id !== id);
-            renderPersonnelList();
-            const dbModal = document.getElementById('db-modal');
-            if (dbModal && !dbModal.classList.contains('hidden')) {
-                renderDatabaseTable();
-            }
-            await deleteRecordFromCloud(id);
-            showToast(`Removed ${target.name} from COS tracker.`);
-        }
-
-        // Annex A Requirements Modal
-        function openRequirementsModal(personId) {
-            activeReqPersonId = personId;
-            const person = personnelList.find((p) => p.id === personId);
-            if (!person) return;
-            document.getElementById('req-modal-subtitle').innerText = `${person.name} • ${person.position} (${person.division})`;
-            renderRequirementsChecklist();
-            document.getElementById('req-modal').classList.remove('hidden');
-        }
-
-        function closeRequirementsModal() {
-            document.getElementById('req-modal').classList.add('hidden');
-            activeReqPersonId = null;
-        }
-
-        function renderRequirementsChecklist() {
-            const person = personnelList.find((p) => p.id === activeReqPersonId);
-            if (!person) return;
-            const reqMap = person.requirements || {};
-            const setA = ANNEX_A_REQUIREMENTS.filter((r) => r.code.startsWith('Set A'));
-            const setB = ANNEX_A_REQUIREMENTS.filter((r) => r.code.startsWith('Set B'));
-
-            const submittedCount = ANNEX_A_REQUIREMENTS.filter((r) => !!reqMap[r.id]).length;
-            const missingCount = ANNEX_A_REQUIREMENTS.length - submittedCount;
-
-            document.getElementById('req-summary-text').innerText =
-                `${submittedCount} of ${ANNEX_A_REQUIREMENTS.length} Requirements Submitted (${missingCount} Missing)`;
-
-            const statusBadge = document.getElementById('req-completeness-badge');
-            if (missingCount === 0) {
-                statusBadge.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 font-extrabold text-[11px]';
-                statusBadge.innerText = 'COMPLETE — Ready for Annex H (Acknowledgement Receipt)';
-            } else {
-                statusBadge.className = 'px-3 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-300 font-extrabold text-[11px]';
-                statusBadge.innerText = `INCOMPLETE (${missingCount} Missing) — Annex I Agreement Form if Partial`;
-            }
-
-            const renderGroup = (items) => items.map((item) => {
-                const checked = !!reqMap[item.id];
-                return `
-                    <label class="flex items-start gap-3 p-3 rounded-xl border ${checked ? 'bg-emerald-50/60 border-emerald-200' : 'bg-white border-slate-200'} cursor-pointer hover:border-dswd-blue transition">
-                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRequirementItem('${escapeHtml(item.id)}', this.checked)" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-dswd-blue focus:ring-dswd-blue shrink-0">
-                        <div class="flex-1 min-w-0">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-extrabold text-[10px]">${escapeHtml(item.code)}</span>
-                                <span class="font-bold text-xs ${checked ? 'text-slate-900' : 'text-slate-800'}">${escapeHtml(item.name)}</span>
-                            </div>
-                            <p class="text-[11px] text-slate-500 mt-1 leading-snug">${escapeHtml(item.note)}</p>
-                        </div>
-                    </label>
-                `;
-            }).join('');
-
-            document.getElementById('req-set-a-list').innerHTML = renderGroup(setA);
-            document.getElementById('req-set-b-list').innerHTML = renderGroup(setB);
-        }
-
-        async function toggleRequirementItem(reqId, checked) {
-            const person = personnelList.find((p) => p.id === activeReqPersonId);
-            if (!person) return;
-            if (!person.requirements) person.requirements = {};
-            person.requirements[reqId] = !!checked;
-            renderRequirementsChecklist();
-            renderPersonnelList();
-            await persistRecordToCloud(person);
-        }
-
-        async function bulkSetRequirements(mode) {
-            const person = personnelList.find((p) => p.id === activeReqPersonId);
-            if (!person) return;
-            if (!person.requirements) person.requirements = {};
-
-            ANNEX_A_REQUIREMENTS.forEach((item) => {
-                if (mode === 'all') person.requirements[item.id] = true;
-                else if (mode === 'none') person.requirements[item.id] = false;
-                else if (mode === 'setA' && item.code.startsWith('Set A')) person.requirements[item.id] = true;
-                else if (mode === 'setB' && item.code.startsWith('Set B')) person.requirements[item.id] = true;
-            });
-
-            renderRequirementsChecklist();
-            renderPersonnelList();
-            await persistRecordToCloud(person);
-        }
-
-        // Templates Modal
-        function openTemplatesModal(personId) {
-            activeTemplatePersonId = personId;
-            currentTemplateType = 'jo_email';
-            document.querySelectorAll('.tpl-tab').forEach((btn) => {
-                if (btn.dataset.tpl === 'jo_email') {
-                    btn.className = 'tpl-tab px-3 py-1.5 rounded-xl bg-dswd-blue text-white font-bold text-[11px] transition';
-                } else {
-                    btn.className = 'tpl-tab px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-[11px] transition';
-                }
-            });
-            refreshTemplateOutput();
-            document.getElementById('templates-modal').classList.remove('hidden');
-        }
-
-        function closeTemplatesModal() {
-            document.getElementById('templates-modal').classList.add('hidden');
-            activeTemplatePersonId = null;
-        }
-
-        function selectTemplate(tplType) {
-            currentTemplateType = tplType;
-            document.querySelectorAll('.tpl-tab').forEach((btn) => {
-                if (btn.dataset.tpl === tplType) {
-                    btn.className = 'tpl-tab px-3 py-1.5 rounded-xl bg-dswd-blue text-white font-bold text-[11px] transition';
-                } else {
-                    btn.className = 'tpl-tab px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-[11px] transition';
-                }
-            });
-            refreshTemplateOutput();
-        }
-
-        function refreshTemplateOutput() {
-            const person = personnelList.find((p) => p.id === activeTemplatePersonId);
-            if (!person) return;
-            const m = computeRecordMetrics(person);
-            const fiveDueStr = formatShortDate(m.fiveDayDue);
-            const fifteenDueStr = formatShortDate(m.fifteenDayDue);
-
-            let text = '';
-            if (currentTemplateType === 'jo_email') {
-                text = `Subject: COS Job Offer & Onboarding Schedule — ${person.name} (${person.position})\n\nDear ${person.name},\n\nCongratulations on your selection as ${person.position} under Contract of Service (COS) at DSWD Field Office Caraga (${person.division} — ${person.area}).\n\nPlease review the attached Pre-Employment Requirements (Annex A) and Job Offer (Annex B). Kindly confirm acceptance of the job offer within three (3) calendar days and coordinate with your Onboarding Coordinator (${person.coordinator}) for your HR Orientation and assumption schedule (${person.assumptionDate || 'TBA'}).\n\nSincerely,\nOnboarding Coordinator (onboarding.focrg@dswd.gov.ph)`;
-            } else if (currentTemplateType === 'counterparts') {
-                text = `Subject: COS Onboarding Counterpart Notification — ${person.name} (${person.position})\n\nGood day Counterparts,\n\nPlease be informed that ${person.name} has been selected for ${person.position} under ${person.division} (${person.area}), with tentative/confirmed assumption on ${person.assumptionDate || 'TBA'}.\n\n- Immediate Supervisor: ${person.supervisor}\n- Peer Buddy: ${person.buddy}\n- Onboarding Coordinator: ${person.coordinator}\n\nKindly facilitate counterpart onboarding tasks (RICTMS, HRWS, LDS/DIVA, PAS, Admin, PMS Focal, and ODSU) per RAO No. 00003 Series of 2025.`;
-            } else if (currentTemplateType === 'annex_i') {
-                text = `ANNEX I — AGREEMENT FORM (PARTIAL SUBMISSION OF REQUIREMENTS)\n\nName of COS Worker: ${person.name}\nPosition / Division: ${person.position} / ${person.division}\nSubmitted Requirements: ${m.submittedReqCount} / ${m.totalReqCount} (${m.missingReqCount} item/s pending)\n\nThe undersigned acknowledges pending pre-employment requirements (maximum 7 working days extension for eligible items per guidelines) and understands that delays in submitting complete requirements and signed contract may affect payroll inclusion and initial salary release.`;
-            } else {
-                text = `PAS ENDORSEMENT & TRANSMITTAL SUMMARY\n\nEmployee Name: ${person.name}\nPosition: ${person.position}\nDivision / Area: ${person.division} / ${person.area}\nDate of Assumption: ${person.assumptionDate || 'TBA'}\n5-Day CCEF & Evaluation Target: ${fiveDueStr}\n15-Day PAS Payroll & 201 File Target: ${fifteenDueStr}\nAnnex A Completeness: ${m.submittedReqCount}/${m.totalReqCount} submitted\n\nEndorsed by: ${person.coordinator}`;
-            }
-
-            document.getElementById('template-output').value = text;
-        }
-
-        function copyTemplateText() {
-            const el = document.getElementById('template-output');
-            if (!el) return;
-            el.select();
-            document.execCommand('copy');
-            showToast('Template copied to clipboard!');
-        }
-
-        // Checklist Editor Modal
-        function openChecklistEditorModal() {
-            populateNewTaskTargetSelect();
-            renderChecklistEditorGroups();
-            document.getElementById('checklist-editor-modal').classList.remove('hidden');
-        }
-
-        function closeChecklistEditorModal() {
-            document.getElementById('checklist-editor-modal').classList.add('hidden');
-        }
-
-        function populateNewTaskTargetSelect() {
-            const select = document.getElementById('new-task-target');
-            if (!select) return;
-            const options = [];
-            RAO_STAGES.forEach((stage) => {
-                (stage.subsections || []).forEach((sub) => {
-                    options.push(`<option value="${escapeHtml(stage.id)}::${escapeHtml(sub.id)}">${escapeHtml(stage.title)} — ${escapeHtml(sub.label)}</option>`);
-                });
-            });
-            select.innerHTML = options.join('');
-        }
-
-        function renderChecklistEditorGroups() {
-            const container = document.getElementById('checklist-editor-groups');
-            if (!container) return;
-
-            container.innerHTML = RAO_STAGES.map((stage) => {
-                const subsHtml = (stage.subsections || []).map((sub) => {
-                    const tasksRows = (sub.tasks || []).map((task) => `
-                        <div class="p-2.5 rounded-xl bg-white border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
-                            <input type="text" data-edit-field="label" data-stage-id="${escapeHtml(stage.id)}" data-sub-id="${escapeHtml(sub.id)}" data-task-id="${escapeHtml(task.id)}" value="${escapeHtml(task.label)}" class="md:col-span-6 px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs">
-                            <input type="text" data-edit-field="role" data-stage-id="${escapeHtml(stage.id)}" data-sub-id="${escapeHtml(sub.id)}" data-task-id="${escapeHtml(task.id)}" value="${escapeHtml(task.role)}" placeholder="Role" class="md:col-span-3 px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs">
-                            <div class="md:col-span-3 flex items-center gap-1.5">
-                                <input type="text" data-edit-field="annex" data-stage-id="${escapeHtml(stage.id)}" data-sub-id="${escapeHtml(sub.id)}" data-task-id="${escapeHtml(task.id)}" value="${escapeHtml(task.annex || '')}" placeholder="Annex" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs">
-                                <button type="button" onclick="deleteChecklistTask('${escapeHtml(stage.id)}', '${escapeHtml(sub.id)}', '${escapeHtml(task.id)}')" class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs" title="Delete Task">
-                                    <i class="fa-solid fa-trash"></i>
-                                </button>
-                            </div>
-                        </div>
-                    `).join('');
-
-                    return `
-                        <div class="space-y-2">
-                            <div class="text-[11px] font-bold text-slate-600">${escapeHtml(sub.label)}</div>
-                            <div class="space-y-2">${tasksRows}</div>
-                        </div>
-                    `;
-                }).join('');
-
-                return `
-                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-                        <div class="font-extrabold text-xs text-dswd-blue uppercase tracking-wider">${escapeHtml(stage.title)}</div>
-                        ${subsHtml}
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function syncEditorInputsIntoStages() {
-            document.querySelectorAll('[data-edit-field]').forEach((input) => {
-                const field = input.getAttribute('data-edit-field');
-                const stageId = input.getAttribute('data-stage-id');
-                const subId = input.getAttribute('data-sub-id');
-                const taskId = input.getAttribute('data-task-id');
-
-                const stage = RAO_STAGES.find((s) => s.id === stageId);
-                const sub = stage && (stage.subsections || []).find((sb) => sb.id === subId);
-                const task = sub && (sub.tasks || []).find((t) => t.id === taskId);
-                if (task) {
-                    task[field] = input.value;
-                }
-            });
-        }
-
-        function addCustomChecklistTask() {
-            syncEditorInputsIntoStages();
-            const targetVal = document.getElementById('new-task-target').value || '';
-            const label = (document.getElementById('new-task-label').value || '').trim();
-            const role = (document.getElementById('new-task-role').value || '').trim() || 'Onboarding Coordinator';
-            const annex = (document.getElementById('new-task-annex').value || '').trim();
-
-            if (!label) {
-                showToast('Please enter a checklist step description.', 'bg-dswd-red');
-                return;
-            }
-
-            const [stageId, subId] = targetVal.split('::');
-            const stage = RAO_STAGES.find((s) => s.id === stageId) || RAO_STAGES[0];
-            const sub = (stage.subsections || []).find((sb) => sb.id === subId) || stage.subsections[0];
-            sub.tasks.push({
-                id: 'custom_' + Date.now(),
-                label,
-                role,
-                annex
-            });
-
-            document.getElementById('new-task-label').value = '';
-            document.getElementById('new-task-annex').value = '';
-            renderChecklistEditorGroups();
-            showToast('New checklist step added!');
-        }
-
-        function deleteChecklistTask(stageId, subId, taskId) {
-            syncEditorInputsIntoStages();
-            const stage = RAO_STAGES.find((s) => s.id === stageId);
-            const sub = stage && (stage.subsections || []).find((sb) => sb.id === subId);
-            if (!sub) return;
-            sub.tasks = (sub.tasks || []).filter((t) => t.id !== taskId);
-            renderChecklistEditorGroups();
-        }
-
-        async function saveChecklistChanges() {
-            syncEditorInputsIntoStages();
-            closeChecklistEditorModal();
-            renderPersonnelList();
-            await saveChecklistStagesToCloud();
-            showToast('Checklist changes saved!');
-        }
-
-        async function resetDefaultChecklist() {
-            RAO_STAGES = JSON.parse(JSON.stringify(DEFAULT_RAO_STAGES));
-            populateNewTaskTargetSelect();
-            renderChecklistEditorGroups();
-            renderPersonnelList();
-            await saveChecklistStagesToCloud();
-            showToast('Reset to default RAO No. 00003 S. 2025 checklist.');
-        }
-
-        // Master Database Modal, Export CSV, JSON Backup/Restore, and Print
-        function openDatabaseModal() {
-            renderDatabaseTable();
-            document.getElementById('db-modal').classList.remove('hidden');
-        }
-
-        function closeDatabaseModal() {
-            document.getElementById('db-modal').classList.add('hidden');
-        }
-
-        function renderDatabaseTable() {
-            const tbody = document.getElementById('db-table-body');
-            const countEl = document.getElementById('db-record-count');
-            const q = ((document.getElementById('db-search-input') && document.getElementById('db-search-input').value) || '').trim().toLowerCase();
-
-            const rows = personnelList.filter((p) => {
-                if (!q) return true;
-                return [p.id, p.name, p.position, p.division, p.area, p.category, p.assignmentType]
-                    .join(' ')
-                    .toLowerCase()
-                    .includes(q);
-            });
-
-            if (countEl) {
-                countEl.innerText = `${personnelList.length} Record${personnelList.length === 1 ? '' : 's'} in Database`;
-            }
-
-            if (!tbody) return;
-            if (rows.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-8 text-center text-slate-400 font-medium">No matching COS records found.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = rows.map((p) => {
-                const m = computeRecordMetrics(p);
-                return `
-                    <tr class="hover:bg-slate-50/90 transition">
-                        <td class="px-3 py-2.5 font-mono text-[11px] text-slate-500">${escapeHtml(p.id)}</td>
-                        <td class="px-3 py-2.5 font-bold text-slate-900">${escapeHtml(p.name)}</td>
-                        <td class="px-3 py-2.5 text-slate-700">${escapeHtml(p.position)}</td>
-                        <td class="px-3 py-2.5 text-slate-700">${escapeHtml(p.division)} • <span class="text-slate-500">${escapeHtml(p.area)}</span></td>
-                        <td class="px-3 py-2.5 text-slate-600">${escapeHtml(p.category || 'New Entrant')} (${escapeHtml(p.assignmentType || 'FO-based')})</td>
-                        <td class="px-3 py-2.5 text-slate-700">${escapeHtml(p.assumptionDate || '—')}</td>
-                        <td class="px-3 py-2.5 font-bold text-dswd-blue">${m.completedCount}/${m.totalCount} (${m.percent}%) • Req ${m.submittedReqCount}/${m.totalReqCount}</td>
-                        <td class="px-3 py-2.5 text-right whitespace-nowrap">
-                            <button type="button" onclick="closeDatabaseModal(); openEditModal('${escapeHtml(p.id)}');" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] mr-1">Edit</button>
-                            <button type="button" onclick="deletePersonnelRecord('${escapeHtml(p.id)}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px]">Delete</button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function exportDatabaseCSV() {
-            const headers = ['ID', 'Name', 'Position', 'Division', 'Area', 'Category', 'Assignment Type', 'Coordinator', 'Supervisor', 'Peer Buddy', 'Assumption Date', 'JO Status', 'Completed Tasks', 'Total Tasks', 'Progress %', 'Annex A Submitted'];
-            const lines = [headers.join(',')];
-
-            personnelList.forEach((p) => {
-                const m = computeRecordMetrics(p);
-                const row = [
-                    p.id,
-                    p.name,
-                    p.position,
-                    p.division,
-                    p.area,
-                    p.category || 'New Entrant',
-                    p.assignmentType || 'FO-based',
-                    p.coordinator,
-                    p.supervisor,
-                    p.buddy,
-                    p.assumptionDate || '',
-                    p.joStatus || 'pending',
-                    m.completedCount,
-                    m.totalCount,
-                    m.percent + '%',
-                    `${m.submittedReqCount}/${m.totalReqCount}`
-                ].map((val) => `"${String(val ?? '').replace(/"/g, '""')}"`);
-                lines.push(row.join(','));
-            });
-
-            const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `DSWD_COS_Tracker_${new Date().toISOString().slice(0, 10)}.csv`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('Exported COS database to CSV!');
-        }
-
-        function exportDatabaseJSON() {
-            const payload = {
-                exportedAt: new Date().toISOString(),
-                app: 'DSWD FO Caraga COS Onboarding Tracker',
-                stages: RAO_STAGES,
-                records: personnelList
-            };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `DSWD_COS_Backup_${new Date().toISOString().slice(0, 10)}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('Downloaded JSON database backup!');
-        }
-
-        async function importDatabaseJSON(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            try {
-                const text = await file.text();
-                const parsed = JSON.parse(text);
-                const records = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.records) ? parsed.records : []);
-                if (Array.isArray(parsed.stages) && parsed.stages.length > 0) {
-                    RAO_STAGES = parsed.stages;
-                    await saveChecklistStagesToCloud();
-                }
-                for (const rec of records) {
-                    const recId = rec.id || ('dswd-cos-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6));
-                    const cleanRec = { ...rec, id: recId };
-                    const idx = personnelList.findIndex((item) => item.id === recId);
-                    if (idx >= 0) personnelList[idx] = cleanRec;
-                    else personnelList.push(cleanRec);
-                    await persistRecordToCloud(cleanRec);
-                }
-                renderPersonnelList();
-                renderDatabaseTable();
-                showToast(`Imported ${records.length} COS record(s)!`);
-            } catch (err) {
-                console.error('JSON import error:', err);
-                showToast('Invalid JSON backup file.', 'bg-dswd-red');
             } finally {
-                event.target.value = '';
+                isSyncing = false;
             }
         }
 
-        function printTrackerView() {
-            window.print();
+        async function loadFromGoogleDrive(silent = false) {
+            if (!gdriveConfig.webhookUrl) {
+                if (!silent) openDriveSettingsModal();
+                return;
+            }
+            try {
+                const params = new URLSearchParams({
+                    fileName: gdriveConfig.fileName || 'DSWD_COS_Tracker_DB.json',
+                    folderName: gdriveConfig.folderName || ''
+                });
+                const res = await fetch(`${gdriveConfig.webhookUrl}?${params.toString()}`);
+                const result = await res.json();
+                if (result && result.ok && result.found && result.data && Array.isArray(result.data.personnel)) {
+                    personnelList = result.data.personnel;
+                    renderPersonnelList();
+                    renderDatabaseTable();
+                    if (!silent) showToast('Loaded records from Google Drive.', 'success');
+                } else if (!silent) {
+                    showToast('No saved Drive file found yet.', 'info');
+                }
+            } catch (err) {
+                console.error('Load error:', err);
+                if (!silent) showToast('Failed to load from Google Drive.', 'error');
+            }
         }
 
-        function printDatabaseReport() {
-            window.print();
+        function exportCsv() {
+            const rows = buildSheetRowsFromPersonnel(personnelList);
+            const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+            downloadFile(csv, 'dswd_cos_onboarding_db.csv', 'text/csv;charset=utf-8;');
+            showToast('CSV exported.', 'success');
         }
 
-        // Expose functions to global window for inline HTML handlers
-        window.setFilter = setFilter;
-        window.toggleTask = toggleTask;
-        window.setJoDecision = setJoDecision;
-        window.updateDeclineReason = updateDeclineReason;
-        window.openAddModal = openAddModal;
-        window.openEditModal = openEditModal;
-        window.closeModal = closeModal;
-        window.savePersonnel = savePersonnel;
-        window.deletePersonnelRecord = deletePersonnelRecord;
-        window.openRequirementsModal = openRequirementsModal;
-        window.closeRequirementsModal = closeRequirementsModal;
-        window.toggleRequirementItem = toggleRequirementItem;
-        window.bulkSetRequirements = bulkSetRequirements;
-        window.openTemplatesModal = openTemplatesModal;
-        window.closeTemplatesModal = closeTemplatesModal;
-        window.selectTemplate = selectTemplate;
-        window.copyTemplateText = copyTemplateText;
-        window.openChecklistEditorModal = openChecklistEditorModal;
-        window.closeChecklistEditorModal = closeChecklistEditorModal;
-        window.addCustomChecklistTask = addCustomChecklistTask;
-        window.deleteChecklistTask = deleteChecklistTask;
-        window.saveChecklistChanges = saveChecklistChanges;
-        window.resetDefaultChecklist = resetDefaultChecklist;
-        window.openDatabaseModal = openDatabaseModal;
-        window.closeDatabaseModal = closeDatabaseModal;
-        window.renderDatabaseTable = renderDatabaseTable;
-        window.exportDatabaseCSV = exportDatabaseCSV;
-        window.exportDatabaseJSON = exportDatabaseJSON;
-        window.importDatabaseJSON = importDatabaseJSON;
-        window.printTrackerView = printTrackerView;
-        window.printDatabaseReport = printDatabaseReport;
-        window.openDriveSettingsModal = openDriveSettingsModal;
-        window.closeDriveSettingsModal = closeDriveSettingsModal;
-        window.saveDriveSettingsAndSync = saveDriveSettingsAndSync;
-        window.syncToGoogleDrive = syncToGoogleDrive;
-        window.loadFromGoogleDrive = loadFromGoogleDrive;
+        function exportJsonBackup() {
+            const json = JSON.stringify({ exportedAt: new Date().toISOString(), personnel: personnelList }, null, 2);
+            downloadFile(json, 'dswd_cos_tracker_backup.json', 'application/json');
+            showToast('JSON backup downloaded.', 'success');
+        }
 
-        window.onload = function () {
-            personnelList = JSON.parse(JSON.stringify(initialPersonnel));
-            updateDriveStatusUI();
+        function importJsonBackup(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || '{}'));
+                    if (!Array.isArray(parsed.personnel)) throw new Error('Invalid backup file');
+                    personnelList = parsed.personnel;
+                    renderPersonnelList();
+                    renderDatabaseTable();
+                    showToast('Backup restored.', 'success');
+                    if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
+                        await syncToGoogleDrive(true);
+                    }
+                } catch (err) {
+                    showToast('Invalid JSON backup file.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function downloadFile(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            loadSavedConfig();
             renderPersonnelList();
-            initOnlineDatabase();
-        };
+            renderDatabaseTable();
+            if (gdriveConfig.webhookUrl) {
+                await loadFromGoogleDrive(true);
+            }
+        });
     </script>
 </body>
 </html>
