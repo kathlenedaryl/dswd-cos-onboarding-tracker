@@ -53,6 +53,10 @@
                 </div>
             </div>
             <div class="flex items-center space-x-3">
+                <button onclick="openDatabaseModal()" class="bg-indigo-950/90 hover:bg-indigo-900 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl transition flex items-center space-x-2 shadow-md border border-indigo-400/30">
+                    <i class="fa-solid fa-database text-cyan-300"></i>
+                    <span class="hidden sm:inline">COS Database</span>
+                </button>
                 <button onclick="openChecklistEditorModal()" class="bg-blue-900/80 hover:bg-blue-950 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl transition flex items-center space-x-2 shadow-md border border-blue-400/30">
                     <i class="fa-solid fa-list-check text-dswd-yellow"></i>
                     <span class="hidden sm:inline">Edit Checklist</span>
@@ -419,6 +423,79 @@
                 <span class="text-slate-500 font-medium">Changes apply immediately across all COS hire cards and save to your browser.</span>
                 <button type="button" onclick="closeChecklistEditorModal()" class="px-5 py-2 bg-dswd-blue hover:bg-blue-900 text-white font-bold rounded-xl shadow-sm transition">
                     Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- COS MASTER DATABASE MODAL -->
+    <div id="database-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-6xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="px-6 py-4 bg-dswd-navy text-white flex items-center justify-between border-b-2 border-dswd-red">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-database text-cyan-300"></i>
+                    <div>
+                        <h3 class="font-bold text-sm sm:text-base">COS Onboarding Master Database</h3>
+                        <p class="text-[11px] text-blue-200">Every COS entry is stored in your local browser database (`dswd_cos_raos_data`) • Export CSV or JSON backup anytime</p>
+                    </div>
+                </div>
+                <button onclick="closeDatabaseModal()" class="text-slate-300 hover:text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-800 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-4 text-xs custom-scrollbar flex-1">
+                <!-- Database Actions & Quick Stats -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="db-record-count" class="px-3 py-1.5 rounded-xl bg-dswd-blue text-white font-extrabold text-[11px]">0 Records in DB</span>
+                        <input type="text" id="db-search-input" onkeyup="renderDatabaseTable()" placeholder="Filter database by name, division, position, area..." class="px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs w-full sm:w-72 focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="exportDatabaseCSV()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition flex items-center gap-1.5 shadow-2xs">
+                            <i class="fa-solid fa-file-csv"></i>
+                            <span>Export CSV (Excel)</span>
+                        </button>
+                        <button type="button" onclick="exportDatabaseJSON()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-[11px] transition flex items-center gap-1.5 shadow-2xs">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Backup JSON</span>
+                        </button>
+                        <label class="px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-dswd-blue border border-blue-200 font-bold text-[11px] transition flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-upload"></i>
+                            <span>Restore JSON</span>
+                            <input type="file" id="import-json-input" accept=".json,application/json" onchange="importDatabaseJSON(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Master Database Table -->
+                <div class="border border-slate-200 rounded-2xl overflow-x-auto bg-white shadow-2xs">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-[11px] uppercase tracking-wider">
+                                <th class="py-3 px-3 font-extrabold">Record ID</th>
+                                <th class="py-3 px-3 font-extrabold">Full Name</th>
+                                <th class="py-3 px-3 font-extrabold">Position</th>
+                                <th class="py-3 px-3 font-extrabold">Division / Area</th>
+                                <th class="py-3 px-3 font-extrabold">Category & Type</th>
+                                <th class="py-3 px-3 font-extrabold">Assumption Date</th>
+                                <th class="py-3 px-3 font-extrabold">Annex A</th>
+                                <th class="py-3 px-3 font-extrabold">Phase / Progress</th>
+                                <th class="py-3 px-3 font-extrabold text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="database-table-body" class="divide-y divide-slate-100">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3 text-xs">
+                <span class="text-slate-500 font-medium">Tip: Use "Export CSV (Excel)" to open or archive your COS database in Excel anytime.</span>
+                <button type="button" onclick="closeDatabaseModal()" class="px-5 py-2 bg-dswd-blue hover:bg-blue-900 text-white font-bold rounded-xl shadow-sm transition">
+                    Close Database
                 </button>
             </div>
         </div>
@@ -1365,8 +1442,190 @@
                 personnelList = personnelList.filter(item => item.id !== id);
                 saveData();
                 renderPersonnelList();
-                showToast('Record deleted.', 'dswd-red');
+                renderDatabaseTable();
+                showToast('Record deleted from database.', 'dswd-red');
             }
+        }
+
+        // COS MASTER DATABASE FUNCTIONS
+        function openDatabaseModal() {
+            document.getElementById('db-search-input').value = '';
+            renderDatabaseTable();
+            document.getElementById('database-modal').classList.remove('hidden');
+        }
+
+        function closeDatabaseModal() {
+            document.getElementById('database-modal').classList.add('hidden');
+        }
+
+        function renderDatabaseTable() {
+            const tbody = document.getElementById('database-table-body');
+            const countEl = document.getElementById('db-record-count');
+            const search = (document.getElementById('db-search-input')?.value || '').toLowerCase().trim();
+            if (!tbody) return;
+
+            const rows = personnelList.filter(p => {
+                if (!search) return true;
+                return (p.id || '').toLowerCase().includes(search) ||
+                       (p.name || '').toLowerCase().includes(search) ||
+                       (p.position || '').toLowerCase().includes(search) ||
+                       (p.program || '').toLowerCase().includes(search) ||
+                       (p.area || '').toLowerCase().includes(search) ||
+                       (p.category || '').toLowerCase().includes(search);
+            });
+
+            if (countEl) {
+                countEl.innerText = `${rows.length} of ${personnelList.length} Record(s) in DB`;
+            }
+
+            if (rows.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="py-8 px-4 text-center text-slate-400 font-medium">
+                            No matching COS records found in the database.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = rows.map(p => {
+                const prog = calculateProgress(p);
+                const phase = getCurrentPhase(p);
+                const req = getRequirementsSummary(p);
+                const joStatus = getJoStatus(p);
+
+                return `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-2.5 px-3 font-mono text-[11px] text-slate-500 whitespace-nowrap">${escapeHtml(p.id)}</td>
+                        <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(p.name)}</td>
+                        <td class="py-2.5 px-3 text-slate-700">${escapeHtml(p.position)}</td>
+                        <td class="py-2.5 px-3 text-slate-700">
+                            <div class="font-semibold">${escapeHtml(p.program)}</div>
+                            <div class="text-[11px] text-slate-400">${escapeHtml(p.area || 'N/A')}</div>
+                        </td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[11px]">${escapeHtml(p.category)}</span>
+                            <span class="block text-[11px] text-slate-400 mt-0.5">${escapeHtml(p.assignmentType)}</span>
+                        </td>
+                        <td class="py-2.5 px-3 whitespace-nowrap text-slate-700 font-medium">${formatDate(p.assumptionDate)}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${req.isComplete ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                ${req.submitted}/${req.total}
+                            </span>
+                        </td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                                joStatus === 'declined' ? 'bg-rose-100 text-rose-800' :
+                                prog === 100 ? 'bg-teal-100 text-teal-800' :
+                                'bg-blue-100 text-dswd-blue'
+                            }">${escapeHtml(phase)} (${prog}%)</span>
+                        </td>
+                        <td class="py-2.5 px-3 whitespace-nowrap text-right space-x-1">
+                            <button type="button" onclick="closeDatabaseModal(); openEditModal('${p.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px]" title="Edit">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button type="button" onclick="deletePersonnel('${p.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px]" title="Delete">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function escapeCsvValue(val) {
+            const str = String(val ?? '');
+            if (str.includes('"') || str.includes(',') || str.includes('\n')) {
+                return '"' + str.replace(/"/g, '""') + '"';
+            }
+            return str;
+        }
+
+        function exportDatabaseCSV() {
+            if (!personnelList.length) {
+                showToast('No records in database to export.', 'dswd-red');
+                return;
+            }
+            const headers = [
+                'Record ID', 'Full Name', 'Position', 'Program/Division', 'Area of Assignment',
+                'Hiring Category', 'Assignment Type', 'JO Status', 'Decline Reason',
+                'Deliberation Date', 'Assumption Date', 'Agreement Date',
+                'Coordinator', 'Supervisor', 'Peer Buddy',
+                'Annex A Submitted', 'Annex A Total', 'Current Phase', 'Progress (%)'
+            ];
+
+            const lines = [headers.map(escapeCsvValue).join(',')];
+            personnelList.forEach(p => {
+                const req = getRequirementsSummary(p);
+                const row = [
+                    p.id, p.name, p.position, p.program, p.area || '',
+                    p.category, p.assignmentType, getJoStatus(p), p.declineReason || '',
+                    p.deliberationDate || '', p.assumptionDate || '', p.agreementDate || '',
+                    p.coordinator || '', p.supervisor || '', p.buddy || '',
+                    req.submitted, req.total, getCurrentPhase(p), calculateProgress(p)
+                ];
+                lines.push(row.map(escapeCsvValue).join(','));
+            });
+
+            const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `DSWD_COS_Onboarding_Database_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('COS database exported as CSV for Excel!');
+        }
+
+        function exportDatabaseJSON() {
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                app: 'DSWD FO Caraga COS Onboarding Tracker',
+                stages: RAO_STAGES,
+                records: personnelList
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `DSWD_COS_Database_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Database JSON backup downloaded!');
+        }
+
+        function importDatabaseJSON(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const importedRecords = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.records) ? parsed.records : null);
+                    if (!importedRecords) {
+                        showToast('Invalid JSON backup file format.', 'dswd-red');
+                        return;
+                    }
+                    personnelList = importedRecords;
+                    if (!Array.isArray(parsed) && Array.isArray(parsed.stages)) {
+                        RAO_STAGES = parsed.stages;
+                        saveChecklistStages();
+                    }
+                    saveData();
+                    renderPersonnelList();
+                    renderDatabaseTable();
+                    showToast(`Restored ${importedRecords.length} COS record(s) into database!`);
+                } catch (err) {
+                    showToast('Failed to read JSON backup file.', 'dswd-red');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
         }
 
         // OFFICIAL TEMPLATES GENERATOR (Annex B, Counterpart Emails, Annex I, PAS Transmittal)
