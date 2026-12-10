@@ -120,7 +120,7 @@
         </section>
 
         <!-- COS Cards Container -->
-        <div class="stage-wrap">
+        <div class="stage-wrap overflow-y-auto custom-scrollbar pr-1">
             <section id="personnel-list" class="space-y-4"></section>
             <div id="empty-state" class="hidden bg-white rounded-2xl p-10 text-center border border-slate-200 shadow-sm">
                 <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
@@ -486,7 +486,7 @@ function doGet(e) {
             }
             if (gdriveConfig.webhookUrl) {
                 badge.className = 'no-print bg-emerald-900/90 hover:bg-emerald-800 text-emerald-200 border border-emerald-400/50 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer';
-                label.textContent = gdriveConfig.spreadsheetUrlOrId ? 'GDrive + Sheet: Connected' : 'GDrive: Connected';
+                label.textContent = gdriveConfig.spreadsheetUrlOrId ? 'GDrive + Sheet: Ready' : 'GDrive: Ready';
             } else {
                 badge.className = 'no-print bg-blue-950/90 hover:bg-blue-900 text-amber-200 border border-amber-400/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer';
                 label.textContent = 'GDrive / Sheet: Setup';
@@ -897,9 +897,9 @@ function doGet(e) {
                 persistConfigLocally();
                 closeCosModal();
                 renderPersonnelList();
-                if (typeof renderDatabaseTable === 'function') renderDatabaseTable();
+                renderDatabaseTable();
 
-                if (gdriveConfig.autoSync && gdriveConfig.webhookUrl && typeof syncToGoogleDrive === 'function') {
+                if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
                     syncToGoogleDrive(true);
                 }
             } catch (err) {
@@ -915,16 +915,16 @@ function doGet(e) {
             personnelList.splice(idx, 1);
             persistConfigLocally();
             renderPersonnelList();
-            if (typeof renderDatabaseTable === 'function') renderDatabaseTable();
+            renderDatabaseTable();
             showToast(`Removed ${removed.name || 'COS record'}.`, 'info');
-            if (gdriveConfig.autoSync && gdriveConfig.webhookUrl && typeof syncToGoogleDrive === 'function') {
+            if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
                 syncToGoogleDrive(true);
             }
         }
 
         function openDatabaseModal() {
             const modal = document.getElementById('db-modal');
-            if (typeof renderDatabaseTable === 'function') renderDatabaseTable();
+            renderDatabaseTable();
             if (modal) {
                 modal.classList.remove('hidden');
                 modal.style.display = 'flex';
@@ -1157,7 +1157,6 @@ function doGet(e) {
             const a = document.createElement('a');
             a.href = url;
             a.download = 'DSWD_COS_Tracker_Backup.json';
-            document.body.removeChild ? null : null;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
