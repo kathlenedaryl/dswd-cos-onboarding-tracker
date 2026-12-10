@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DSWD FO Caraga • COS Onboarding Process Tracker</title>
+    <title>WIFEY TRACKER APP • COS Onboarding & Drive/Sheet Sync</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,8 +17,7 @@
                             blue: '#0038A8',
                             dark: '#002266',
                             red: '#CE1126',
-                            yellow: '#FCD116',
-                            light: '#F0F4FA'
+                            yellow: '#FCD116'
                         }
                     }
                 }
@@ -26,10 +25,10 @@
         };
     </script>
     <style>
+        .stage-wrap { position: relative; width: 100%; height: calc(100vh - 180px); min-height: 320px; }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         @media print {
             .no-print { display: none !important; }
             body { background: #ffffff !important; }
@@ -47,14 +46,14 @@
                 </div>
                 <div>
                     <div class="flex items-center gap-2 flex-wrap">
-                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight">DSWD FO CARAGA</h1>
-                        <span class="bg-dswd-red text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">COS Tracker</span>
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight">WIFEY TRACKER APP</h1>
+                        <span class="bg-dswd-red text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">COS &amp; Drive Sync</span>
                         <button type="button" onclick="openDriveSettingsModal()" id="gdrive-status-badge" class="no-print bg-blue-950/90 hover:bg-blue-900 text-amber-200 border border-amber-400/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer">
                             <i class="fa-brands fa-google-drive text-dswd-yellow"></i>
                             <span id="gdrive-status-text">GDrive / Sheet: Setup</span>
                         </button>
                     </div>
-                    <p class="text-xs text-blue-100">COS Employee Onboarding Process &amp; Master Database</p>
+                    <p class="text-xs text-blue-100">Online COS Onboarding Tracker • Google Drive &amp; Google Sheet Auto-Save</p>
                 </div>
             </div>
 
@@ -121,12 +120,13 @@
         </section>
 
         <!-- COS Cards Container -->
-        <section id="personnel-list" class="space-y-4"></section>
-
-        <div id="empty-state" class="hidden bg-white rounded-2xl p-10 text-center border border-slate-200 shadow-sm">
-            <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
-            <h3 class="text-base font-bold text-slate-700">No COS onboarding records found</h3>
-            <p class="text-sm text-slate-500 mt-1">Click <strong>Add COS Hire</strong> to create a new record or adjust your filter/search.</p>
+        <div class="stage-wrap">
+            <section id="personnel-list" class="space-y-4"></section>
+            <div id="empty-state" class="hidden bg-white rounded-2xl p-10 text-center border border-slate-200 shadow-sm">
+                <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
+                <h3 class="text-base font-bold text-slate-700">No COS onboarding records found</h3>
+                <p class="text-sm text-slate-500 mt-1">Click <strong>Add COS Hire</strong> to create a new record or adjust your filter/search.</p>
+            </div>
         </div>
     </main>
 
@@ -404,299 +404,159 @@ function doGet(e) {
     <div id="toast" class="hidden fixed bottom-5 right-5 z-[60] bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-700 max-w-sm"></div>
 
     <script>
-        // Optional hardcoded defaults so every device connects automatically once set
         const DEFAULT_GDRIVE_WEBHOOK_URL = '';
-        const DEFAULT_GSHEET_URL_OR_ID = '';
+        const DEFAULT_GSHEET_URL_OR_ID = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTu3sNNA1qLy4AYdS-xj2U9st5hoBlqSdYUHtKftK7pwM5s8ANmB6q-PlyksGpv-Q/pub?output=csv';
         const DEFAULT_GSHEET_TAB_NAME = 'COS_Onboarding_DB';
-        const CONFIG_STORAGE_KEY = 'dswd_cos_gdrive_config_v1';
-
-        const ONBOARDING_STEPS = [
-            { id: 'p1_1', phase: 1, label: 'Receive deliberation & COS approval documents' },
-            { id: 'p1_2', phase: 1, label: 'Prepare Contract of Service / Job Order & Annex A check' },
-            { id: 'p2_1', phase: 2, label: 'Conduct Day 1 orientation & assign supervisor/buddy' },
-            { id: 'p2_2', phase: 2, label: 'Issue workstation access, ID & DTR/attendance setup' },
-            { id: 'p3_1', phase: 3, label: 'Transmit complete 201 file & CCEF documents' },
-            { id: 'p3_2', phase: 3, label: 'Verify first-month payroll & deliverables clearance' }
-        ];
-
-        let personnelList = [
-            {
-                id: 'cos_sample_1',
-                name: 'Dela Cruz, Juan A.',
-                position: 'Social Welfare Officer II',
-                division: 'Promotive Services Division',
-                area: 'Field Office Caraga',
-                category: 'New Entrant',
-                assignmentType: 'FO-based',
-                assumptionDate: '2026-03-02',
-                coordinator: 'Sheena-Mae V. Mate',
-                supervisor: 'Archie D. Turtur',
-                buddy: 'Emelyn L. Mintal',
-                tasks: { p1_1: true, p1_2: true, p2_1: true }
-            }
-        ];
-
-        let currentFilter = 'all';
-        let isSyncing = false;
-
+        const DEFAULT_PUBLISHED_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTu3sNNA1qLy4AYdS-xj2U9st5hoBlqSdYUHtKftK7pwM5s8ANmB6q-PlyksGpv-Q/pub?output=csv';
+        const CONFIG_STORAGE_KEY = 'wifey_cos_gdrive_config_v1';
+        const LOCAL_BACKUP_STORAGE_KEY = 'wifey_cos_records_backup_v1';
+// ... existing code ... -->
         let gdriveConfig = {
             webhookUrl: DEFAULT_GDRIVE_WEBHOOK_URL,
             fileName: 'DSWD_COS_Tracker_DB.json',
             folderName: 'DSWD COS Onboarding',
             spreadsheetUrlOrId: DEFAULT_GSHEET_URL_OR_ID,
             sheetTabName: DEFAULT_GSHEET_TAB_NAME,
+            publishedCsvUrl: DEFAULT_PUBLISHED_CSV_URL,
             autoSync: true,
             lastSyncedAt: ''
         };
-
-        function showToast(message, type = 'info') {
-            const toast = document.getElementById('toast');
-            if (!toast) return;
-            toast.textContent = message;
-            toast.className = 'fixed bottom-5 right-5 z-[60] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border max-w-sm ' + (
-                type === 'error' ? 'bg-rose-700 border-rose-500' :
-                type === 'success' ? 'bg-emerald-700 border-emerald-500' :
-                'bg-slate-900 border-slate-700'
-            );
-            toast.classList.remove('hidden');
-            clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3500);
-        }
-
-        function loadSavedConfig() {
-            try {
-                const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    gdriveConfig = {
-                        ...gdriveConfig,
-                        ...parsed,
-                        webhookUrl: (parsed.webhookUrl || DEFAULT_GDRIVE_WEBHOOK_URL || '').trim(),
-                        spreadsheetUrlOrId: (parsed.spreadsheetUrlOrId || DEFAULT_GSHEET_URL_OR_ID || '').trim(),
-                        sheetTabName: (parsed.sheetTabName || DEFAULT_GSHEET_TAB_NAME || 'COS_Onboarding_DB').trim()
-                    };
-                }
-            } catch (err) {
-                console.error('Failed to load saved config:', err);
-            }
-            updateDriveStatusUI();
-        }
-
+// ... existing code ... -->
         function persistConfigLocally() {
             try {
                 localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(gdriveConfig));
+                localStorage.setItem(LOCAL_BACKUP_STORAGE_KEY, JSON.stringify({
+                    savedAt: new Date().toISOString(),
+                    personnel: personnelList
+                }));
             } catch (err) {
                 console.error('Failed to persist config:', err);
             }
         }
 
-        function updateDriveStatusUI() {
-            const badge = document.getElementById('gdrive-status-badge');
-            const label = document.getElementById('gdrive-status-text');
-            if (!badge || !label) return;
-            if (gdriveConfig.webhookUrl) {
-                badge.className = 'no-print bg-emerald-900/90 hover:bg-emerald-800 text-emerald-200 border border-emerald-400/50 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer';
-                label.textContent = gdriveConfig.spreadsheetUrlOrId ? 'GDrive + Sheet: Connected' : 'GDrive: Connected';
-            } else {
-                badge.className = 'no-print bg-blue-950/90 hover:bg-blue-900 text-amber-200 border border-amber-400/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer';
-                label.textContent = 'GDrive / Sheet: Setup';
-            }
-        }
-
-        function getCompletedCount(person) {
-            const t = person.tasks || {};
-            return ONBOARDING_STEPS.filter(step => Boolean(t[step.id])).length;
-        }
-
-        function setFilter(filter) {
-            currentFilter = filter;
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                const active = btn.dataset.filter === filter;
-                btn.className = 'filter-btn text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer ' +
-                    (active ? 'bg-dswd-blue text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700');
-            });
-            renderPersonnelList();
-        }
-
-        function updateStats() {
-            const total = personnelList.length;
-            let p1 = 0, p23 = 0, done = 0;
-            personnelList.forEach(p => {
-                const c = getCompletedCount(p);
-                if (c >= ONBOARDING_STEPS.length) done++;
-                else if (c <= 2) p1++;
-                else p23++;
-            });
-            document.getElementById('stat-total').textContent = total;
-            document.getElementById('stat-p1').textContent = p1;
-            document.getElementById('stat-p23').textContent = p23;
-            document.getElementById('stat-done').textContent = done;
-        }
-
-        function renderPersonnelList() {
-            updateStats();
-            const container = document.getElementById('personnel-list');
-            const emptyState = document.getElementById('empty-state');
-            const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
-
-            const filtered = personnelList.filter(p => {
-                const c = getCompletedCount(p);
-                if (currentFilter === 'prep' && !(c < ONBOARDING_STEPS.length && c <= 2)) return false;
-                if (currentFilter === 'active' && !(c < ONBOARDING_STEPS.length && c > 2)) return false;
-                if (currentFilter === 'done' && c < ONBOARDING_STEPS.length) return false;
-                if (!q) return true;
-                return [p.name, p.position, p.division, p.area, p.coordinator, p.supervisor]
-                    .filter(Boolean)
-                    .some(v => String(v).toLowerCase().includes(q));
-            });
-
-            if (filtered.length === 0) {
-                container.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
-            }
-            emptyState.classList.add('hidden');
-
-            container.innerHTML = filtered.map(p => {
-                const completed = getCompletedCount(p);
-                const pct = Math.round((completed / ONBOARDING_STEPS.length) * 100);
-                return `
-                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
-                        <div class="flex flex-wrap items-start justify-between gap-3">
-                            <div>
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(p.name)}</h3>
-                                    <span class="bg-blue-50 text-dswd-blue text-xs font-bold px-2.5 py-0.5 rounded-full">${escapeHtml(p.position || 'COS Personnel')}</span>
-                                    <span class="bg-slate-100 text-slate-600 text-xs font-semibold px-2.5 py-0.5 rounded-full">${escapeHtml(p.category || 'New Entrant')}</span>
-                                </div>
-                                <p class="text-xs text-slate-500 mt-1">
-                                    <strong>Division:</strong> ${escapeHtml(p.division || '—')} •
-                                    <strong>Area:</strong> ${escapeHtml(p.area || '—')} •
-                                    <strong>Assumption:</strong> ${escapeHtml(p.assumptionDate || '—')}
-                                </p>
-                                <p class="text-xs text-slate-500 mt-0.5">
-                                    <strong>Coord:</strong> ${escapeHtml(p.coordinator || '—')} •
-                                    <strong>Sup:</strong> ${escapeHtml(p.supervisor || '—')} •
-                                    <strong>Buddy:</strong> ${escapeHtml(p.buddy || '—')}
-                                </p>
-                            </div>
-                            <div class="no-print flex items-center gap-2">
-                                <button type="button" onclick="openEditModal('${p.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
-                                    <i class="fa-solid fa-pen mr-1"></i>Edit
-                                </button>
-                                <button type="button" onclick="deletePersonnel('${p.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer">
-                                    <i class="fa-solid fa-trash mr-1"></i>Delete
-                                </button>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div class="flex justify-between text-xs font-bold mb-1">
-                                <span class="text-slate-600">Onboarding Progress</span>
-                                <span class="text-dswd-blue">${completed}/${ONBOARDING_STEPS.length} (${pct}%)</span>
-                            </div>
-                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                                <div class="h-full bg-dswd-blue transition-all" style="width:${pct}%"></div>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1">
-                            ${ONBOARDING_STEPS.map(step => {
-                                const checked = Boolean(p.tasks && p.tasks[step.id]);
-                                return `
-                                    <label class="flex items-center gap-2.5 p-2 rounded-xl border ${checked ? 'bg-emerald-50/60 border-emerald-200' : 'bg-slate-50 border-slate-200'} text-xs cursor-pointer">
-                                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTask('${p.id}', '${step.id}')" class="h-4 w-4 rounded text-dswd-blue focus:ring-dswd-blue">
-                                        <span class="${checked ? 'line-through text-slate-500' : 'text-slate-700 font-medium'}">P${step.phase}: ${escapeHtml(step.label)}</span>
-                                    </label>
-                                `;
-                            }).join('')}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function escapeHtml(str) {
-            return String(str || '').replace(/[&<>"']/g, s => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[s]));
-        }
-
-        function openAddModal() {
-            document.getElementById('cos-modal-title').textContent = 'Add COS Hire';
-            document.getElementById('cos-form').reset();
-            document.getElementById('cos-edit-id').value = '';
-            document.getElementById('cos-modal').classList.remove('hidden');
-        }
-
-        function openEditModal(id) {
-            const p = personnelList.find(item => item.id === id);
-            if (!p) return;
-            document.getElementById('cos-modal-title').textContent = 'Edit COS Hire';
-            document.getElementById('cos-edit-id').value = p.id;
-            document.getElementById('cos-name').value = p.name || '';
-            document.getElementById('cos-position').value = p.position || '';
-            document.getElementById('cos-division').value = p.division || '';
-            document.getElementById('cos-area').value = p.area || '';
-            document.getElementById('cos-category').value = p.category || 'New Entrant';
-            document.getElementById('cos-assignment').value = p.assignmentType || 'FO-based';
-            document.getElementById('cos-assumption').value = p.assumptionDate || '';
-            document.getElementById('cos-coordinator').value = p.coordinator || '';
-            document.getElementById('cos-supervisor').value = p.supervisor || '';
-            document.getElementById('cos-buddy').value = p.buddy || '';
-            document.getElementById('cos-modal').classList.remove('hidden');
-        }
-
-        function closeCosModal() {
-            document.getElementById('cos-modal').classList.add('hidden');
-        }
-
-        async function handleCosSubmit(e) {
-            e.preventDefault();
+        function loadLocalBackupRecords() {
             try {
-                const editId = document.getElementById('cos-edit-id').value.trim();
-                const recordData = {
-                    name: document.getElementById('cos-name').value.trim(),
-                    position: document.getElementById('cos-position').value.trim(),
-                    division: document.getElementById('cos-division').value.trim(),
-                    area: document.getElementById('cos-area').value.trim(),
-                    category: document.getElementById('cos-category').value,
-                    assignmentType: document.getElementById('cos-assignment').value,
-                    assumptionDate: document.getElementById('cos-assumption').value,
-                    coordinator: document.getElementById('cos-coordinator').value.trim(),
-                    supervisor: document.getElementById('cos-supervisor').value.trim(),
-                    buddy: document.getElementById('cos-buddy').value.trim()
+                const raw = localStorage.getItem(LOCAL_BACKUP_STORAGE_KEY);
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed.personnel) && parsed.personnel.length > 0) {
+                    personnelList = parsed.personnel;
+                    return true;
+                }
+            } catch (err) {
+                console.error('Failed to load local backup records:', err);
+            }
+            return false;
+        }
+
+        function parseCsvLine(line) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (inQuotes) {
+                    if (ch === '"' && line[i + 1] === '"') {
+                        current += '"';
+                        i++;
+                    } else if (ch === '"') {
+                        inQuotes = false;
+                    } else {
+                        current += ch;
+                    }
+                } else if (ch === '"') {
+                    inQuotes = true;
+                } else if (ch === ',') {
+                    result.push(current.trim());
+                    current = '';
+                } else {
+                    current += ch;
+                }
+            }
+            result.push(current.trim());
+            return result;
+        }
+
+        async function loadFromPublishedCsvBackup(silent = false) {
+            const csvUrl = (gdriveConfig.publishedCsvUrl || DEFAULT_PUBLISHED_CSV_URL || '').trim();
+            if (!csvUrl) return false;
+            try {
+                const res = await fetch(csvUrl, { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const text = await res.text();
+                const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+                if (lines.length <= 1) return false;
+
+                const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase());
+                const colIdx = (names, fallback) => {
+                    for (const n of names) {
+                        const i = headers.indexOf(n.toLowerCase());
+                        if (i !== -1) return i;
+                    }
+                    return fallback;
                 };
 
-                if (editId) {
-                    personnelList = personnelList.map(item => item.id === editId ? { ...item, ...recordData } : item);
-                    showToast('COS record updated.', 'success');
-                } else {
-                    personnelList.unshift({
-                        id: 'cos_' + Date.now(),
-                        ...recordData,
+                const idIdx = colIdx(['record id', 'id'], 0);
+                const nameIdx = colIdx(['full name', 'name'], 1);
+                const posIdx = colIdx(['position', 'designation'], 2);
+                const divIdx = colIdx(['division', 'office'], 3);
+                const areaIdx = colIdx(['area', 'assignment area'], 4);
+                const catIdx = colIdx(['category'], 5);
+                const depIdx = colIdx(['deployment type', 'assignment'], 6);
+                const coordIdx = colIdx(['coordinator'], 7);
+                const supIdx = colIdx(['supervisor'], 8);
+                const buddyIdx = colIdx(['peer buddy', 'buddy'], 9);
+                const assumIdx = colIdx(['assumption date', 'assumption'], 10);
+
+                const parsedRecords = [];
+                for (let r = 1; r < lines.length; r++) {
+                    const cols = parseCsvLine(lines[r]);
+                    const name = cols[nameIdx] || '';
+                    if (!name) continue;
+                    parsedRecords.push({
+                        id: cols[idIdx] || `cos_csv_${r}_${Date.now()}`,
+                        name,
+                        position: cols[posIdx] || 'COS Personnel',
+                        division: cols[divIdx] || '',
+                        area: cols[areaIdx] || '',
+                        category: cols[catIdx] || 'New Entrant',
+                        assignmentType: cols[depIdx] || 'FO-based',
+                        coordinator: cols[coordIdx] || '',
+                        supervisor: cols[supIdx] || '',
+                        buddy: cols[buddyIdx] || '',
+                        assumptionDate: cols[assumIdx] || '',
                         tasks: {}
                     });
-                    showToast('New COS hire added.', 'success');
                 }
 
+                if (parsedRecords.length > 0) {
+                    personnelList = parsedRecords;
+                    persistConfigLocally();
+                    renderPersonnelList();
+                    renderDatabaseTable();
+                    if (!silent) showToast(`Loaded ${parsedRecords.length} COS backup record(s) from Google Sheet CSV.`, 'success');
+                    return true;
+                }
+            } catch (err) {
+                console.error('Published CSV load error:', err);
+                if (!silent) showToast('Could not read published CSV backup link.', 'error');
+            }
+            return false;
+        }
+// ... existing code ... -->
                 closeCosModal();
+                persistConfigLocally();
                 renderPersonnelList();
                 renderDatabaseTable();
                 if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
                     await syncToGoogleDrive(true);
                 }
             } catch (err) {
-                console.error(err);
-                showToast('Error saving COS record.', 'error');
-            }
-        }
-
+// ... existing code ... -->
         async function deletePersonnel(id) {
             try {
                 personnelList = personnelList.filter(item => item.id !== id);
+                persistConfigLocally();
                 renderPersonnelList();
                 renderDatabaseTable();
                 showToast('COS record deleted.', 'info');
@@ -704,11 +564,7 @@ function doGet(e) {
                     await syncToGoogleDrive(true);
                 }
             } catch (err) {
-                console.error(err);
-                showToast('Error deleting COS record.', 'error');
-            }
-        }
-
+// ... existing code ... -->
         async function toggleTask(personId, stepId) {
             try {
                 personnelList = personnelList.map(item => {
@@ -717,225 +573,20 @@ function doGet(e) {
                     tasks[stepId] = !tasks[stepId];
                     return { ...item, tasks };
                 });
+                persistConfigLocally();
                 renderPersonnelList();
                 renderDatabaseTable();
                 if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
                     await syncToGoogleDrive(true);
                 }
             } catch (err) {
-                console.error(err);
-                showToast('Error updating step.', 'error');
-            }
-        }
-
-        function openDatabaseModal() {
-            renderDatabaseTable();
-            document.getElementById('db-modal').classList.remove('hidden');
-        }
-
-        function closeDatabaseModal() {
-            document.getElementById('db-modal').classList.add('hidden');
-        }
-
-        function renderDatabaseTable() {
-            const tbody = document.getElementById('db-table-body');
-            if (!tbody) return;
-            if (personnelList.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-slate-400">No records in database.</td></tr>';
-                return;
-            }
-            tbody.innerHTML = personnelList.map(p => `
-                <tr class="hover:bg-slate-50">
-                    <td class="p-2.5 font-bold text-slate-800">${escapeHtml(p.name)}</td>
-                    <td class="p-2.5 text-slate-600">${escapeHtml(p.position || '—')}</td>
-                    <td class="p-2.5 text-slate-600">${escapeHtml(p.division || '—')} (${escapeHtml(p.area || '—')})</td>
-                    <td class="p-2.5 text-slate-600">${escapeHtml(p.assumptionDate || '—')}</td>
-                    <td class="p-2.5 font-semibold text-dswd-blue">${getCompletedCount(p)}/${ONBOARDING_STEPS.length}</td>
-                    <td class="p-2.5 text-right whitespace-nowrap">
-                        <button type="button" onclick="closeDatabaseModal(); openEditModal('${p.id}')" class="text-dswd-blue hover:underline font-bold mr-2 cursor-pointer">Edit</button>
-                        <button type="button" onclick="deletePersonnel('${p.id}')" class="text-rose-600 hover:underline font-bold cursor-pointer">Delete</button>
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        function buildSheetRowsFromPersonnel(list) {
-            const headers = [
-                'Record ID', 'Full Name', 'Position', 'Division', 'Area',
-                'Category', 'Deployment Type', 'Coordinator', 'Supervisor',
-                'Peer Buddy', 'Assumption Date', 'Completed Steps', 'Updated At'
-            ];
-            const rows = (Array.isArray(list) ? list : []).map(p => [
-                p.id || '',
-                p.name || '',
-                p.position || '',
-                p.division || '',
-                p.area || '',
-                p.category || '',
-                p.assignmentType || '',
-                p.coordinator || '',
-                p.supervisor || '',
-                p.buddy || '',
-                p.assumptionDate || '',
-                `${getCompletedCount(p)}/${ONBOARDING_STEPS.length}`,
-                new Date().toISOString()
-            ]);
-            return [headers, ...rows];
-        }
-
-        function openDriveSettingsModal() {
-            document.getElementById('gdrive-webhook-url').value = gdriveConfig.webhookUrl || '';
-            document.getElementById('gdrive-file-name').value = gdriveConfig.fileName || 'DSWD_COS_Tracker_DB.json';
-            document.getElementById('gdrive-folder-name').value = gdriveConfig.folderName || 'DSWD COS Onboarding';
-            document.getElementById('gsheet-id-or-url').value = gdriveConfig.spreadsheetUrlOrId || '';
-            document.getElementById('gsheet-tab-name').value = gdriveConfig.sheetTabName || 'COS_Onboarding_DB';
-            document.getElementById('gdrive-auto-sync').checked = gdriveConfig.autoSync !== false;
-            document.getElementById('gdrive-modal').classList.remove('hidden');
-        }
-
-        function closeDriveSettingsModal() {
-            document.getElementById('gdrive-modal').classList.add('hidden');
-        }
-
-        async function saveDriveSettingsAndSync() {
-            gdriveConfig = {
-                ...gdriveConfig,
-                webhookUrl: (document.getElementById('gdrive-webhook-url').value || '').trim(),
-                fileName: (document.getElementById('gdrive-file-name').value || '').trim() || 'DSWD_COS_Tracker_DB.json',
-                folderName: (document.getElementById('gdrive-folder-name').value || '').trim(),
-                spreadsheetUrlOrId: (document.getElementById('gsheet-id-or-url').value || '').trim(),
-                sheetTabName: (document.getElementById('gsheet-tab-name').value || '').trim() || 'COS_Onboarding_DB',
-                autoSync: Boolean(document.getElementById('gdrive-auto-sync').checked)
-            };
-            persistConfigLocally();
-            updateDriveStatusUI();
-            closeDriveSettingsModal();
-            if (gdriveConfig.webhookUrl) {
-                await syncToGoogleDrive(false);
-            } else {
-                showToast('Configuration saved.', 'info');
-            }
-        }
-
-        async function syncToGoogleDrive(silent = false) {
-            if (!gdriveConfig.webhookUrl) {
-                if (!silent) openDriveSettingsModal();
-                return;
-            }
-            if (isSyncing) return;
-            isSyncing = true;
-            try {
-                const res = await fetch(gdriveConfig.webhookUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        action: 'save',
-                        fileName: gdriveConfig.fileName,
-                        folderName: gdriveConfig.folderName,
-                        spreadsheetUrl: gdriveConfig.spreadsheetUrlOrId,
-                        sheetTabName: gdriveConfig.sheetTabName,
-                        sheetRows: buildSheetRowsFromPersonnel(personnelList),
-                        data: {
-                            savedAt: new Date().toISOString(),
-                            personnel: personnelList
-                        }
-                    })
-                });
-                const result = await res.json();
-                if (!result || result.ok === false) {
-                    throw new Error(result?.error || 'Sync failed');
-                }
-                gdriveConfig.lastSyncedAt = new Date().toISOString();
-                persistConfigLocally();
-                if (!silent) {
-                    showToast(gdriveConfig.spreadsheetUrlOrId ? 'Synced to Google Drive & Google Sheet!' : 'Synced to Google Drive!', 'success');
-                }
-            } catch (err) {
-                console.error('Sync error:', err);
-                if (!silent) {
-                    showToast('Sync error: ' + (err.message || 'Check Apps Script URL'), 'error');
-                }
-            } finally {
-                isSyncing = false;
-            }
-        }
-
-        async function loadFromGoogleDrive(silent = false) {
-            if (!gdriveConfig.webhookUrl) {
-                if (!silent) openDriveSettingsModal();
-                return;
-            }
-            try {
-                const params = new URLSearchParams({
-                    fileName: gdriveConfig.fileName || 'DSWD_COS_Tracker_DB.json',
-                    folderName: gdriveConfig.folderName || ''
-                });
-                const res = await fetch(`${gdriveConfig.webhookUrl}?${params.toString()}`);
-                const result = await res.json();
-                if (result && result.ok && result.found && result.data && Array.isArray(result.data.personnel)) {
-                    personnelList = result.data.personnel;
-                    renderPersonnelList();
-                    renderDatabaseTable();
-                    if (!silent) showToast('Loaded records from Google Drive.', 'success');
-                } else if (!silent) {
-                    showToast('No saved Drive file found yet.', 'info');
-                }
-            } catch (err) {
-                console.error('Load error:', err);
-                if (!silent) showToast('Failed to load from Google Drive.', 'error');
-            }
-        }
-
-        function exportCsv() {
-            const rows = buildSheetRowsFromPersonnel(personnelList);
-            const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
-            downloadFile(csv, 'dswd_cos_onboarding_db.csv', 'text/csv;charset=utf-8;');
-            showToast('CSV exported.', 'success');
-        }
-
-        function exportJsonBackup() {
-            const json = JSON.stringify({ exportedAt: new Date().toISOString(), personnel: personnelList }, null, 2);
-            downloadFile(json, 'dswd_cos_tracker_backup.json', 'application/json');
-            showToast('JSON backup downloaded.', 'success');
-        }
-
-        function importJsonBackup(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = async () => {
-                try {
-                    const parsed = JSON.parse(String(reader.result || '{}'));
-                    if (!Array.isArray(parsed.personnel)) throw new Error('Invalid backup file');
-                    personnelList = parsed.personnel;
-                    renderPersonnelList();
-                    renderDatabaseTable();
-                    showToast('Backup restored.', 'success');
-                    if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
-                        await syncToGoogleDrive(true);
-                    }
-                } catch (err) {
-                    showToast('Invalid JSON backup file.', 'error');
-                }
-            };
-            reader.readAsText(file);
-            event.target.value = '';
-        }
-
-        function downloadFile(content, filename, mimeType) {
-            const blob = new Blob([content], { type: mimeType });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            a.click();
-            URL.revokeObjectURL(url);
-        }
-
+// ... existing code ... -->
         window.addEventListener('DOMContentLoaded', async () => {
             loadSavedConfig();
+            loadLocalBackupRecords();
             renderPersonnelList();
             renderDatabaseTable();
+            await loadFromPublishedCsvBackup(true);
             if (gdriveConfig.webhookUrl) {
                 await loadFromGoogleDrive(true);
             }
