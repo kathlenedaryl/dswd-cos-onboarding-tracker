@@ -224,6 +224,9 @@
                         <i class="fa-solid fa-upload"></i><span>Restore JSON</span>
                         <input type="file" accept=".json" onchange="importJsonBackup(event)" class="hidden">
                     </label>
+                    <button type="button" onclick="downloadAppsScriptCode()" class="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-code"></i><span>Export Code.gs</span>
+                    </button>
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <button type="button" onclick="loadFromGoogleDrive(false)" class="bg-sky-600 hover:bg-sky-500 text-white font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer">
@@ -303,9 +306,14 @@
 
                 <details class="bg-slate-50 border border-slate-200 rounded-xl p-3">
                     <summary class="font-bold text-xs text-dswd-blue cursor-pointer">View Google Apps Script Code (Paste in script.google.com &amp; Deploy as Web App)</summary>
-                    <p class="text-[11px] text-slate-600 mt-2 mb-2">
-                        In Google Apps Script: <strong>Deploy &gt; New deployment &gt; Web app</strong>, set <strong>Execute as: Me</strong> and <strong>Who has access: Anyone</strong>, then paste the Web App URL above.
-                    </p>
+                    <div class="mt-2 mb-2 flex flex-wrap items-center justify-between gap-2">
+                        <p class="text-[11px] text-slate-600">
+                            In Google Apps Script: <strong>Deploy &gt; New deployment &gt; Web app</strong>, set <strong>Execute as: Me</strong> and <strong>Who has access: Anyone</strong>, then paste the Web App URL above.
+                        </p>
+                        <button type="button" onclick="downloadAppsScriptCode()" class="bg-amber-500 hover:bg-amber-400 text-slate-900 text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1 cursor-pointer">
+                            <i class="fa-solid fa-download"></i><span>Download Code.gs</span>
+                        </button>
+                    </div>
                     <textarea id="apps-script-snippet" readonly rows="10" class="w-full p-2.5 font-mono text-[10px] bg-slate-900 text-emerald-200 rounded-lg border border-slate-700 custom-scrollbar">function extractSpreadsheetId(input) {
   if (!input) return '';
   const match = String(input).match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
@@ -404,7 +412,7 @@ function doGet(e) {
     <div id="toast" class="hidden fixed bottom-5 right-5 z-[60] bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-700 max-w-sm"></div>
 
     <script>
-        const DEFAULT_GDRIVE_WEBHOOK_URL = '';
+        const DEFAULT_GDRIVE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwZ3FI7HMtlKlTqfxJLDu5Jmt2vPbwikQHFf5Rn0JfC3L6r6GlrE8lcZ1dW-UwUZ17O/exec';
         const DEFAULT_GSHEET_URL_OR_ID = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTu3sNNA1qLy4AYdS-xj2U9st5hoBlqSdYUHtKftK7pwM5s8ANmB6q-PlyksGpv-Q/pub?output=csv';
         const DEFAULT_GSHEET_TAB_NAME = 'COS_Onboarding_DB';
         const DEFAULT_PUBLISHED_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTu3sNNA1qLy4AYdS-xj2U9st5hoBlqSdYUHtKftK7pwM5s8ANmB6q-PlyksGpv-Q/pub?output=csv';
@@ -543,54 +551,28 @@ function doGet(e) {
             }
             return false;
         }
-// ... existing code ... -->
-                closeCosModal();
-                persistConfigLocally();
-                renderPersonnelList();
-                renderDatabaseTable();
-                if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
-                    await syncToGoogleDrive(true);
-                }
-            } catch (err) {
-// ... existing code ... -->
-        async function deletePersonnel(id) {
+
+        function downloadAppsScriptCode() {
             try {
-                personnelList = personnelList.filter(item => item.id !== id);
-                persistConfigLocally();
-                renderPersonnelList();
-                renderDatabaseTable();
-                showToast('COS record deleted.', 'info');
-                if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
-                    await syncToGoogleDrive(true);
+                const snippetEl = document.getElementById('apps-script-snippet');
+                const codeText = snippetEl ? snippetEl.value : '';
+                if (!codeText.trim()) {
+                    showToast('Apps Script code is empty.', 'error');
+                    return;
                 }
+                const blob = new Blob([codeText], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'Code.gs';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                showToast('Exported Code.gs file.', 'success');
             } catch (err) {
-// ... existing code ... -->
-        async function toggleTask(personId, stepId) {
-            try {
-                personnelList = personnelList.map(item => {
-                    if (item.id !== personId) return item;
-                    const tasks = { ...(item.tasks || {}) };
-                    tasks[stepId] = !tasks[stepId];
-                    return { ...item, tasks };
-                });
-                persistConfigLocally();
-                renderPersonnelList();
-                renderDatabaseTable();
-                if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
-                    await syncToGoogleDrive(true);
-                }
-            } catch (err) {
-// ... existing code ... -->
-        window.addEventListener('DOMContentLoaded', async () => {
-            loadSavedConfig();
-            loadLocalBackupRecords();
-            renderPersonnelList();
-            renderDatabaseTable();
-            await loadFromPublishedCsvBackup(true);
-            if (gdriveConfig.webhookUrl) {
-                await loadFromGoogleDrive(true);
+                console.error('Failed to export Code.gs:', err);
+                showToast('Could not export Code.gs.', 'error');
             }
-        });
-    </script>
-</body>
-</html>
+        }
+// ... existing code ... -->
