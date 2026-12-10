@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSWD FO Caraga - COS Onboarding Tracker (RAO No. 00003 S. 2025)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dswd: {
+                            blue: '#002B7F',
+                            red: '#CE1126',
+                            yellow: '#FCD116',
+                            navy: '#0B192C',
+                            slate: '#F1F5F9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="bg-dswd-blue text-white shadow-lg sticky top-0 z-30 border-b-4 border-dswd-red">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 bg-white rounded-xl p-1.5 flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-hands-holding-child text-dswd-blue text-2xl"></i>
+                </div>
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <h1 class="font-black text-lg sm:text-xl tracking-tight text-white uppercase">DSWD FO CARAGA</h1>
+                        <span class="bg-dswd-red text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">RAO 00003 S. 2025</span>
+                    </div>
+                    <p class="text-xs text-blue-100 font-medium">COS Employee Onboarding Process Tracker Console • HRPPMS</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button onclick="openChecklistEditorModal()" class="bg-blue-900/80 hover:bg-blue-950 text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl transition flex items-center space-x-2 shadow-md border border-blue-400/30">
+                    <i class="fa-solid fa-list-check text-dswd-yellow"></i>
+                    <span class="hidden sm:inline">Edit Checklist</span>
+                </button>
+                <button onclick="openAddModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition flex items-center space-x-2 shadow-md border border-emerald-500">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span class="hidden sm:inline">Add COS Hire</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full space-y-6">
+
+        <!-- Banner / Reference Note -->
+        <div class="bg-white rounded-2xl p-4 border-l-4 border-dswd-blue shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start space-x-3">
+                <div class="text-dswd-blue text-xl mt-0.5"><i class="fa-solid fa-circle-info"></i></div>
+                <div>
+                    <h2 class="text-sm font-bold text-slate-900">Internal Guidelines on COS Onboarding (HRPPMS)</h2>
+                    <p class="text-xs text-slate-600">Compliant with CSC-COA-DBM JC 1 s. 2017, DSWD AO 15 & AO 18 s. 2023, COA Cir 2012-001. Tracks 3 phases from deliberation receipt to 201 transmittal & 1st-month salary.</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2 text-xs font-semibold text-slate-500 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                <i class="fa-solid fa-shield-halved text-dswd-blue"></i>
+                <span>Matapat • Mahusay • Maagap • Mapagkalinga</span>
+            </div>
+        </div>
+
+        <!-- Dynamic Statistics -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider">
+                    <span>Total COS Hires</span>
+                    <i class="fa-solid fa-users text-indigo-500 text-base"></i>
+                </div>
+                <h3 id="stat-total" class="text-2xl font-extrabold text-slate-800 mt-2">0</h3>
+                <p class="text-[11px] text-slate-400 mt-1">Active onboarding roster</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider">
+                    <span>Phase 1: Preparation</span>
+                    <i class="fa-solid fa-file-signature text-blue-500 text-base"></i>
+                </div>
+                <h3 id="stat-prep" class="text-2xl font-extrabold text-blue-600 mt-2">0</h3>
+                <p class="text-[11px] text-slate-400 mt-1">Pre-1st Day & Contracts</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider">
+                    <span>Phase 2: Induction</span>
+                    <i class="fa-solid fa-id-card text-amber-500 text-base"></i>
+                </div>
+                <h3 id="stat-induct" class="text-2xl font-extrabold text-amber-600 mt-2">0</h3>
+                <p class="text-[11px] text-slate-400 mt-1">1st Week & Assumption</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider">
+                    <span>Phase 3: Conclusion</span>
+                    <i class="fa-solid fa-award text-emerald-500 text-base"></i>
+                </div>
+                <h3 id="stat-conclude" class="text-2xl font-extrabold text-emerald-600 mt-2">0</h3>
+                <p class="text-[11px] text-slate-400 mt-1">CCEF, 201 & Payroll</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider">
+                    <span>Completed</span>
+                    <i class="fa-solid fa-circle-check text-teal-600 text-base"></i>
+                </div>
+                <h3 id="stat-completed" class="text-2xl font-extrabold text-teal-600 mt-2">0</h3>
+                <p class="text-[11px] text-slate-400 mt-1">All 30 steps completed</p>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider">
+                    <span>Action Needed / Overdue</span>
+                    <i class="fa-solid fa-triangle-exclamation text-dswd-red text-base"></i>
+                </div>
+                <h3 id="stat-urgent" class="text-2xl font-extrabold text-dswd-red mt-2">0</h3>
+                <p id="stat-urgent-sub" class="text-[11px] text-slate-400 mt-1">Exceeded target timeline</p>
+            </div>
+        </div>
+
+        <!-- Filter & Search Toolbar -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-4 items-center justify-between">
+            <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+                <button onclick="setFilter('all')" id="filter-all" class="filter-btn bg-dswd-blue text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow-sm">
+                    All Staff
+                </button>
+                <button onclick="setFilter('phase1')" id="filter-phase1" class="filter-btn text-slate-600 hover:bg-slate-100 font-semibold px-4 py-2 rounded-xl text-xs transition">
+                    Phase 1 (Preparation)
+                </button>
+                <button onclick="setFilter('phase2')" id="filter-phase2" class="filter-btn text-slate-600 hover:bg-slate-100 font-semibold px-4 py-2 rounded-xl text-xs transition">
+                    Phase 2 (Induction)
+                </button>
+                <button onclick="setFilter('phase3')" id="filter-phase3" class="filter-btn text-slate-600 hover:bg-slate-100 font-semibold px-4 py-2 rounded-xl text-xs transition">
+                    Phase 3 (Conclusion)
+                </button>
+                <button onclick="setFilter('completed')" id="filter-completed" class="filter-btn text-slate-600 hover:bg-slate-100 font-semibold px-4 py-2 rounded-xl text-xs transition">
+                    ✅ Completed
+                </button>
+                <button onclick="setFilter('urgent')" id="filter-urgent" class="filter-btn text-slate-600 hover:bg-slate-100 font-semibold px-4 py-2 rounded-xl text-xs transition">
+                    ⚠️ Overdue Targets
+                </button>
+                <button onclick="setFilter('declined')" id="filter-declined" class="filter-btn text-slate-600 hover:bg-slate-100 font-semibold px-4 py-2 rounded-xl text-xs transition">
+                    🚫 Declined / Replacement
+                </button>
+            </div>
+
+            <div class="flex items-center gap-3 w-full md:w-80">
+                <div class="relative w-full">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="search-input" onkeyup="renderPersonnelList()" placeholder="Search name, position, division..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-dswd-blue focus:bg-white transition font-medium">
+                </div>
+            </div>
+        </div>
+
+        <!-- Personnel Cards Roster -->
+    <div id="personnel-container" class="space-y-4">
+      <!-- Dynamic Items -->
+    </div>
+
+  </main>
+
+  <!-- PRE-EMPLOYMENT REQUIREMENTS CHECKLIST MODAL (ANNEX A - 2026) -->
+  <div id="requirements-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-6 py-4 bg-dswd-navy text-white flex items-center justify-between border-b-2 border-dswd-red">
+        <div>
+          <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-clipboard-check text-dswd-yellow"></i>
+            <h3 id="req-modal-title" class="font-bold text-sm sm:text-base">Pre-Employment Requirements Checklist (Annex A • 2026)</h3>
+          </div>
+          <p id="req-modal-subtitle" class="text-[11px] text-blue-200 mt-0.5"></p>
+        </div>
+        <button onclick="closeRequirementsModal()" class="text-slate-300 hover:text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-800 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="req-modal-body" class="p-6 overflow-y-auto space-y-5 text-xs custom-scrollbar">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div id="req-validation-badge" class="font-bold"></div>
+        <div class="flex items-center space-x-2">
+          <button type="button" onclick="closeRequirementsModal()" class="px-4 py-2 bg-dswd-blue hover:bg-blue-900 text-white font-bold rounded-xl shadow-sm transition">
+            Done & Save
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-auto text-xs text-slate-500 text-center">
+        DSWD Field Office Caraga • Human Resource Management and Development Division (HRMDD) • HRPPMS
+    </footer>
+
+    <!-- ADD/EDIT PERSONNEL MODAL -->
+    <div id="personnel-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="px-6 py-4 bg-dswd-navy text-white flex items-center justify-between border-b-2 border-dswd-red">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-user-gear text-dswd-yellow"></i>
+                    <h3 id="modal-title" class="font-bold text-sm sm:text-base">Add New COS Hire Profile</h3>
+                </div>
+                <button onclick="closeModal()" class="text-slate-300 hover:text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-800 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <form id="personnel-form" onsubmit="savePersonnel(event)" class="p-6 overflow-y-auto space-y-4 text-xs">
+                <input type="hidden" id="edit-id">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Full Name (Surname, First, M.I.) *</label>
+                        <input type="text" id="input-name" required placeholder="e.g. Dela Cruz, Juan A." class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Position Title *</label>
+                        <input type="text" id="input-position" required placeholder="e.g. Social Welfare Officer II / PDO II" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Division / Office *</label>
+                        <input type="text" id="input-program" required placeholder="e.g. DRMD / Promotive / Disaster" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Hiring Category *</label>
+                        <select id="input-category" required class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium bg-white">
+                            <option value="New Entrant">New Entrant</option>
+                            <option value="JO to COS">JO to COS</option>
+                            <option value="Transferee">Inter/Intra-agency Transferee</option>
+                            <option value="Returnee">Returnee (>1 Yr Separated)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Assignment Type *</label>
+                        <select id="input-assignment-type" required class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium bg-white">
+                            <option value="FO-based">Field Office-based</option>
+                            <option value="Field-based">Field-based (LGU/Center/PO)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Specific Area of Assignment</label>
+                        <input type="text" id="input-area" placeholder="e.g. Regional Office / Surigao del Norte" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Date of Deliberation Approval</label>
+                        <input type="date" id="input-deliberation" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Date of Assumption to Duty</label>
+                        <input type="date" id="input-assumption" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Requirements Agreement Date (Annex I)</label>
+                        <input type="date" id="input-agreement-date" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium">
+                        <p class="text-[10px] text-slate-400 mt-0.5">App computes max 7-working-day extension from this date.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Onboarding Coordinator</label>
+                        <input type="text" id="input-coordinator" placeholder="HRPPMS Staff Name" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Immediate Supervisor</label>
+                        <input type="text" id="input-supervisor" placeholder="Supervisor Name & Designation" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Peer Buddy</label>
+                        <input type="text" id="input-buddy" placeholder="Designated ODSU Buddy" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium">
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-end space-x-3">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 border border-slate-300 text-slate-600 rounded-xl hover:bg-slate-50 transition font-bold">Cancel</button>
+                    <button type="submit" class="px-5 py-2 bg-dswd-blue hover:bg-blue-900 text-white font-bold rounded-xl shadow-md transition">Save Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- DOCUMENT TEMPLATES MODAL -->
+    <div id="template-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="px-6 py-4 bg-dswd-blue text-white flex items-center justify-between border-b-2 border-dswd-red">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-file-invoice text-dswd-yellow"></i>
+                    <h3 class="font-bold text-sm sm:text-base">Official Document & Notification Generator</h3>
+                </div>
+                <button onclick="closeTemplateModal()" class="text-blue-200 hover:text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-blue-900 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 overflow-y-auto space-y-4 text-xs">
+                <!-- Template Selection Buttons -->
+                <div class="flex flex-wrap gap-2 pb-2 border-b border-slate-100">
+                    <button onclick="switchTemplate('joboffer')" id="tmpl-btn-joboffer" class="tmpl-tab-btn bg-dswd-blue text-white px-3 py-1.5 rounded-lg font-bold">Job Offer (Annex B)</button>
+                    <button onclick="switchTemplate('counterparts')" id="tmpl-btn-counterparts" class="tmpl-tab-btn bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg font-bold hover:bg-slate-200">Counterpart Email</button>
+                    <button onclick="switchTemplate('agreement')" id="tmpl-btn-agreement" class="tmpl-tab-btn bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg font-bold hover:bg-slate-200">Agreement Form (Annex I)</button>
+                    <button onclick="switchTemplate('pas')" id="tmpl-btn-pas" class="tmpl-tab-btn bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg font-bold hover:bg-slate-200">PAS Payroll Transmittal</button>
+                </div>
+
+                <textarea id="template-textarea" readonly rows="14" class="w-full p-4 font-mono text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-dswd-blue text-slate-800 leading-relaxed custom-scrollbar"></textarea>
+
+                <div class="flex items-center justify-between pt-2">
+                    <span id="copy-toast" class="text-xs font-bold text-emerald-600 opacity-0 transition-opacity flex items-center gap-1">
+                        <i class="fa-solid fa-circle-check"></i> Copied to clipboard!
+                    </span>
+                    <button onclick="copyTemplateText()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition flex items-center space-x-2">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Copy Text Template</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Alert Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+    <!-- COORDINATOR CHECKLIST EDITOR MODAL -->
+    <div id="checklist-editor-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="px-6 py-4 bg-dswd-navy text-white flex items-center justify-between border-b-2 border-dswd-red">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-list-check text-dswd-yellow"></i>
+                    <div>
+                        <h3 class="font-bold text-sm sm:text-base">Coordinator Onboarding Checklist Editor</h3>
+                        <p class="text-[11px] text-blue-200">Customize checklist tasks, assignees/roles, annexes, or add new steps for your workflow</p>
+                    </div>
+                </div>
+                <button onclick="closeChecklistEditorModal()" class="text-slate-300 hover:text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-800 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-5 text-xs custom-scrollbar">
+                <!-- Add New Task Form -->
+                <form onsubmit="addCustomChecklistTask(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-extrabold text-dswd-blue uppercase tracking-wider text-[11px]">
+                            <i class="fa-solid fa-plus-circle mr-1"></i>Add New Checklist Step
+                        </h4>
+                        <button type="button" onclick="resetChecklistToDefault()" class="text-[11px] font-bold text-rose-600 hover:text-rose-800 underline">
+                            Reset to Default RAO Checklist
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="lg:col-span-2">
+                            <label class="block font-bold text-slate-700 mb-1">Task / Checklist Item Label *</label>
+                            <input type="text" id="new-task-label" required placeholder="e.g. Verify LGU / Field Office Deployment Clearance" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Phase & Subsection *</label>
+                            <select id="new-task-target" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium bg-white">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Responsible Role / Office *</label>
+                            <input type="text" id="new-task-role" required value="Onboarding Coordinator" placeholder="e.g. Onboarding Coordinator" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                        <div class="w-full sm:w-64">
+                            <label class="block font-bold text-slate-700 mb-1">Annex / Reference Tag (Optional)</label>
+                            <input type="text" id="new-task-annex" placeholder="e.g. Annex E / Checklist" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-medium">
+                        </div>
+                        <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition self-start sm:self-end">
+                            <i class="fa-solid fa-plus mr-1"></i>Add to Checklist
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Editable Checklist Items Grouped by Stage -->
+                <div id="checklist-editor-groups" class="space-y-4">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3 text-xs">
+                <span class="text-slate-500 font-medium">Changes apply immediately across all COS hire cards and save to your browser.</span>
+                <button type="button" onclick="closeChecklistEditorModal()" class="px-5 py-2 bg-dswd-blue hover:bg-blue-900 text-white font-bold rounded-xl shadow-sm transition">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Official RAO 00003 S. 2025 Workflow Structure with explicit roles and annexes
+        const DEFAULT_RAO_STAGES = [
+            {
+                id: 'prep',
+                name: 'Phase 1: Preparation (Before the First Day)',
+                color: 'blue',
+                subsections: [
+                    {
+                        title: 'Within 3 Working Days upon receipt of Deliberation',
+                        tasks: [
+                            { key: 't1', label: '1. Input details into Onboarding Database (HRPPMS)', role: 'Onboarding Coordinator', annex: '' },
+                            { key: 't2', label: '2. Send Official Selection & HR Orientation Email Notice', role: 'Onboarding Coordinator', annex: 'Annex A & B' },
+                            { key: 't3', label: '3. Track Job Offer Acceptance / Follow-up within 3 calendar days', role: 'Onboarding Coordinator', annex: 'Annex B', isJoDecision: true }
+                        ]
+                    },
+                    {
+                        title: 'Upon Job Offer Acceptance (within 3 Working Days)',
+                        tasks: [
+                            { key: 't4', label: '4. Post Notice of Newly Hired on MyPORTAL, IRIS & Bulletin Board', role: 'Onboarding Coordinator', annex: 'Notice Form' },
+                            { key: 't5', label: '5. Email Notification to Division Chief, Supervisor & Peer Buddy', role: 'Onboarding Coordinator', annex: '' },
+                            { key: 't6', label: '6. Endorse to RICTMS (Active Directory & DSWD Email)', role: 'RICTMS Focal', annex: '' },
+                            { key: 't7', label: '7. Endorse to HR Welfare (Welcome Banner Preparation)', role: 'HRWS Focal', annex: '' },
+                            { key: 't8', label: '8. Endorse to LDS (DIVA & Agency Orientation enrollment)', role: 'LDS Focal', annex: '' },
+                            { key: 't9', label: '9. Endorse to PAS (Payroll enrollment & ID creation)', role: 'PAS Focal', annex: '' },
+                            { key: 't10', label: '10. Endorse to Admin Division (Logistic PR preparation)', role: 'Admin Focal', annex: '' },
+                            { key: 't11', label: '11. Endorse to Supervisor (Assumption, PC/IPCR commitments, Operations Manual)', role: 'Supervisor', annex: 'Annex E' },
+                            { key: 't12', label: '12. Endorse to Peer Buddy (Tour, Socialization, Guidance)', role: 'Peer Buddy', annex: '' },
+                            { key: 't13', label: '13. Endorse to PMS Focal (CCEF & Rating Guide setup)', role: 'PMS Focal', annex: 'CCEF Guide' }
+                        ]
+                    },
+                    {
+                        title: 'Within 7 Working Days upon JO Acceptance',
+                        tasks: [
+                            { key: 't14', label: '14. Prepare Onboarding Kit (Welcome Letter, HR Guide, Cert of Assumption)', role: 'Onboarding Coordinator', annex: 'Annex B, C, D, E, F' },
+                            { key: 't15', label: '15. Conduct HR Orientation (VMG, Office Decorum, Code of Conduct)', role: 'Onboarding Coordinator', annex: 'Annex D' },
+                            { key: 't16', label: '16. Verify Requirements: Issue Acknowledgement Receipt (Annex H) if complete', role: 'HRPPMS Staff', annex: 'Annex H' },
+                            { key: 't17', label: '17. Issue Agreement Form (Annex I) if incomplete (Max 7-day extension for BIR/LBP/NBI)', role: 'HRPPMS Staff', annex: 'Annex I' },
+                            { key: 't18', label: '18. Administer Signing of COS Contract & Route for Signatures', role: 'Onboarding Coordinator', annex: 'COS MOA' },
+                            { key: 't19', label: '19. Physically endorse to PAS for MyPORTAL, ARTA/DSWD IDs & Biometrics', role: 'Onboarding Staff', annex: '' },
+                            { key: 't20', label: '20. Physically endorse to LDS for DIVA enrollment (Complete in 10 working days)', role: 'Onboarding Staff', annex: 'DIVA Hub' },
+                            { key: 't21', label: '21. Formal Email Notice to PAS of Employee Assumption Date', role: 'Onboarding Coordinator', annex: '' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'induct',
+                name: 'Phase 2: Induction (First Week)',
+                color: 'amber',
+                subsections: [
+                    {
+                        title: 'On the Day of Assumption to Duty',
+                        tasks: [
+                            { key: 't22', label: '22. FO Staff: Report to HRPPMS & Physically endorsed to ODSU', role: 'Onboarding Coordinator', annex: '' },
+                            { key: 't23', label: '23. Field Staff: Submit Signed Cert of Assumption to Duty (Annex E) to HRPPMS', role: 'Immediate Supervisor', annex: 'Annex E' },
+                            { key: 't24', label: '24. Supervisor: Orient on Mandates, Roles & Set PC/IPCR Commitments within 5 days', role: 'Immediate Supervisor', annex: 'PC / IPCR' },
+                            { key: 't25', label: '25. Peer Buddy: Conduct Tour, Socialization & Assist in Onboarding', role: 'Peer Buddy', annex: '' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'conclude',
+                name: 'Phase 3: Conclusion (After 5 Days Post-Assumption)',
+                color: 'emerald',
+                subsections: [
+                    {
+                        title: '5 Working Days upon Assumption',
+                        tasks: [
+                            { key: 't26', label: '26. Upload Signed CCEF & Rating Guide to PMS link', role: 'Newly Hired Staff', annex: 'CCEF Form' },
+                            { key: 't27', label: '27. Fill out Onboarding Program Evaluation Form (Annex G)', role: 'Newly Hired Staff', annex: 'Annex G' }
+                        ]
+                    },
+                    {
+                        title: '15 Working Days from Receipt of Complete Requirements & Contract',
+                        tasks: [
+                            { key: 't28', label: '28. Endorsement of Newly Hired to PAS for Payroll Inclusion', role: 'Onboarding Staff', annex: 'Transmittal' },
+                            { key: 't29', label: '29. Transmittal of 201 Files to PAS for Record-Keeping', role: 'Onboarding Staff', annex: '201 Dossier' }
+                        ]
+                    },
+                    {
+                        title: 'First to Second Month',
+                        tasks: [
+                            { key: 't30', label: '30. Issue & Present Welcome Banner during Convocation & Social Media', role: 'HRWS Focal', annex: 'Welcome Banner' }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const ANNEX_A_REQUIREMENTS = [
+            { code: 'req_1', num: 1, set: 'SET A', title: 'Contract of Employment (2 original copies)', note: 'Facilitated at the office upon submission of complete requirements.' },
+            { code: 'req_2', num: 2, set: 'SET A', title: 'Form 212 Personal Data Sheet or PDS (revised 2026) (1 Original Copy)', note: 'Do not notarize yet; have it checked first by Onboarding Coordinator during HR Orientation. Print back-to-back.' },
+            { code: 'req_3', num: 3, set: 'SET A', title: 'Work Experience Sheet (1 Original Copy)', note: 'Attached / accomplished alongside PDS.' },
+            { code: 'req_4', num: 4, set: 'SET A', title: 'Transcript of Record (1 Copy) & Diploma (1 Copy), If Applicable', note: 'Authenticated or Original TOR; Original Diploma if applicable.' },
+            { code: 'req_5', num: 5, set: 'SET A', title: 'Photocopy of CSE / RA 1080 Valid License, If Applicable', note: 'Civil Service Eligibility or PRC/RA 1080 license if applicable.' },
+            { code: 'req_6', num: 6, set: 'SET A', title: 'Medical Certificate (CSC Form 211), 1 Original Copy + Lab Results', note: 'Must include original Medical Certificate plus Chest X-Ray, Drug Test, Blood Type, and Hepa B test results.' },
+            { code: 'req_7', num: 7, set: 'SET A', title: 'PSA Birth Certificate (1 Colored Photocopy)', note: 'Clear colored photocopy.' },
+            { code: 'req_8', num: 8, set: 'SET A', title: 'PSA Marriage Certificate (1 Colored Photocopy), if applicable', note: 'Colored photocopy if married.' },
+            { code: 'req_9', num: 9, set: 'SET A', title: 'NBI Clearance (1 Original Copy)', note: 'If HIT, submit official receipt (OR) of NBI payment (1 photocopy).' },
+            { code: 'req_10', num: 10, set: 'SET A', title: 'Police Clearance (1 Original Copy)', note: 'Valid police clearance.' },
+            { code: 'req_11', num: 11, set: 'SET A', title: 'PhilHealth Member’s Data Record (MDR) or O.R. (Photocopy)', note: 'MDR photocopy or O.R. of current quarter.' },
+            { code: 'req_12', num: 12, set: 'SET A', title: 'Pag-IBIG ID or Member’s Data Form (MDF) (Photocopy)', note: 'Photocopy of Pag-IBIG ID or MDF.' },
+            { code: 'req_13', num: 13, set: 'SET A', title: 'SSS ID or SSS Form E-1 (Photocopy)', note: 'Photocopy of SSS ID or E-1.' },
+            { code: 'req_14', num: 14, set: 'SET A', title: 'Clearance Certificate from Previous Employer, if applicable', note: 'Present original copy for verification.' },
+            { code: 'req_15', num: 15, set: 'SET A', title: 'Registered Social Worker ID / Certificate of Renewal (Authenticated)', note: 'Applicable for registered social workers only.' },
+            { code: 'req_16', num: 16, set: 'SET A', title: '1 Blue Clearbook (Long)', note: 'Long blue clearbook.' },
+            { code: 'req_17', num: 17, set: 'SET B', title: 'BIR Certification: BIR Form 1901 (1 photocopy), Annex A1 (1 Original)', note: 'Register at Butuan RDO (after getting signed JO at HRPPMS) or update existing registration.' },
+            { code: 'req_18', num: 18, set: 'SET B', title: 'LBP Certification: LBP Payroll/Savings ATM Card (Photocopy)', note: 'Processed at Landbank Butuan City Branch; obtain LBP endorsement/certification on or before HR orientation if no account yet.' },
+            { code: 'req_19', num: 19, set: 'SET B', title: 'SWEAP Membership Form', note: 'Provided during HR Orientation / coordinate with HR Welfare.' }
+        ];
+
+        function cloneDefaultStages() {
+            return JSON.parse(JSON.stringify(DEFAULT_RAO_STAGES));
+        }
+
+        let RAO_STAGES = JSON.parse(localStorage.getItem('dswd_cos_custom_stages')) || cloneDefaultStages();
+
+        function saveChecklistStages() {
+            localStorage.setItem('dswd_cos_custom_stages', JSON.stringify(RAO_STAGES));
+        }
+
+        function getAllChecklistTasks() {
+            const list = [];
+            RAO_STAGES.forEach(st => {
+                st.subsections.forEach(sub => {
+                    sub.tasks.forEach(t => list.push(t));
+                });
+            });
+            return list;
+        }
+
+        // Default Initial Sample Personnel List
+        const initialPersonnel = [
+            {
+                id: 'dswd-cos-001',
+                name: 'Dela Cruz, Juan A.',
+                position: 'Social Welfare Officer II',
+                program: 'Promotive Services Division',
+                category: 'New Entrant',
+                assignmentType: 'FO-based',
+                area: 'Field Office Caraga',
+                deliberationDate: '2026-11-20',
+                assumptionDate: '2026-12-14',
+                agreementDate: '2026-12-03',
+                coordinator: 'Sheena-Mae V. Mate',
+                supervisor: 'Archie D. Turtur',
+                buddy: 'Emelyn L. Mintal',
+                tasks: {
+                    t1: true, t2: true, t3: true, t4: true, t5: true, t6: true, t7: true, t8: true, t9: true, t10: true,
+                    t11: true, t12: true, t13: true, t14: true, t15: true, t16: true, t17: false, t18: true, t19: true,
+                    t20: true, t21: true, t22: true, t23: true, t24: true, t25: true, t26: false, t27: false, t28: false,
+                    t29: false, t30: false
+                },
+                joStatus: 'accepted',
+                declineReason: '',
+                joNoticeDate: '2026-11-22'
+            },
+            {
+                id: 'dswd-cos-002',
+                name: 'Roberto M. Solis',
+                position: 'Project Development Officer II',
+                program: 'Disaster Response Management',
+                category: 'JO to COS',
+                assignmentType: 'Field-based',
+                area: 'Surigao del Norte PO',
+                deliberationDate: '2026-11-15',
+                assumptionDate: '2026-12-01',
+                agreementDate: '',
+                coordinator: 'Sheena-Mae V. Mate',
+                supervisor: 'Archie D. Turtur',
+                buddy: 'Emelyn L. Mintal',
+                tasks: {
+                    t1: true, t2: true, t3: true, t4: true, t5: true, t6: true, t7: true, t8: true, t9: true, t10: true,
+                    t11: true, t12: true, t13: true, t14: true, t15: true, t16: true, t17: false, t18: true, t19: true,
+                    t20: true, t21: true, t22: true, t23: true, t24: true, t25: true, t26: true, t27: true, t28: true,
+                    t29: true, t30: true
+                },
+                joStatus: 'accepted',
+                declineReason: '',
+                joNoticeDate: '2026-11-17'
+            }
+        ];
+
+        // App State
+        let personnelList = JSON.parse(localStorage.getItem('dswd_cos_raos_data')) || initialPersonnel;
+        let activeFilter = 'all';
+        let currentActivePersonnelId = null;
+        // Track currently expanded <details> panels by `${personnelId}:${stageId}` so checking boxes does not close them
+        let openStagePanels = new Set();
+
+        // Normalize legacy/saved records so Task #3 condition always exists cleanly
+        function getJoStatus(p) {
+        if (p.joStatus === 'accepted' || p.joStatus === 'declined' || p.joStatus === 'pending') {
+          return p.joStatus;
+        }
+        return p.tasks && p.tasks.t3 ? 'accepted' : 'pending';
+      }
+
+      function ensureRequirementsMap(p) {
+        if (!p.requirements || typeof p.requirements !== 'object') {
+          p.requirements = {};
+        }
+        ANNEX_A_REQUIREMENTS.forEach(item => {
+          if (typeof p.requirements[item.code] !== 'boolean') {
+            p.requirements[item.code] = false;
+          }
+        });
+        return p.requirements;
+      }
+
+      function getRequirementsSummary(p) {
+        const reqs = ensureRequirementsMap(p);
+        const total = ANNEX_A_REQUIREMENTS.length;
+        const submitted = ANNEX_A_REQUIREMENTS.filter(item => reqs[item.code]).length;
+        const missingItems = ANNEX_A_REQUIREMENTS.filter(item => !reqs[item.code]);
+        return {
+          submitted,
+          total,
+          missingCount: missingItems.length,
+          missingItems,
+          isComplete: submitted === total
+        };
+      }
+
+      // Calculate N Working Days (skipping Saturdays & Sundays)
+        function addWorkingDays(startDateStr, numDays) {
+            if (!startDateStr) return null;
+            let date = new Date(startDateStr);
+            if (isNaN(date.getTime())) return null;
+
+            let added = 0;
+            while (added < numDays) {
+                date.setDate(date.getDate() + 1);
+                const day = date.getDay();
+                if (day !== 0 && day !== 6) {
+                    added++;
+                }
+            }
+            return date;
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return 'Not Set';
+            const d = new Date(dateStr);
+            return isNaN(d.getTime()) ? 'Not Set' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function saveData() {
+            localStorage.setItem('dswd_cos_raos_data', JSON.stringify(personnelList));
+            updateStats();
+        }
+
+        function calculateProgress(p) {
+            if (getJoStatus(p) === 'declined') {
+                // Only count pre-decision steps (t1, t2, t3) when Job Offer is declined
+                let preDone = 0;
+                if (p.tasks.t1) preDone++;
+                if (p.tasks.t2) preDone++;
+                if (p.tasks.t3) preDone++;
+                return Math.round((preDone / 3) * 100);
+            }
+            const allTasks = getAllChecklistTasks();
+            const total = allTasks.length || 1;
+            let done = 0;
+            allTasks.forEach(t => {
+                if (p.tasks[t.key]) done++;
+            });
+            return Math.round((done / total) * 100);
+        }
+
+        function getCurrentPhase(p) {
+            if (getJoStatus(p) === 'declined') return 'Declined • Replacement Needed';
+            const prog = calculateProgress(p);
+            if (prog === 100) return 'Completed';
+            if (p.tasks.t21 && (p.tasks.t22 || p.tasks.t23)) {
+                if (p.tasks.t26 && p.tasks.t27) return 'Phase 3: Conclusion';
+                return 'Phase 2: Induction';
+            }
+            return 'Phase 1: Preparation';
+        }
+
+        function updateStats() {
+            let total = personnelList.length;
+            let prep = 0, induct = 0, conclude = 0, completed = 0, urgent = 0, declinedCount = 0;
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            personnelList.forEach(p => {
+                const joStatus = getJoStatus(p);
+                if (joStatus === 'declined') {
+                    declinedCount++;
+                    return;
+                }
+
+                const phase = getCurrentPhase(p);
+                if (phase === 'Completed') completed++;
+                else if (phase === 'Phase 1: Preparation') prep++;
+                else if (phase === 'Phase 2: Induction') induct++;
+                else if (phase === 'Phase 3: Conclusion') conclude++;
+
+                // Check Overdue Targets
+                let isOverdue = false;
+                
+                // 1. Requirement Extension Deadline (Annex I - 7 working days)
+                if (p.agreementDate && !p.tasks.t16) {
+                    const extDeadline = addWorkingDays(p.agreementDate, 7);
+                    if (extDeadline && extDeadline < today) isOverdue = true;
+                }
+                
+                // 2. CCEF & Evaluation Deadline (5 working days upon assumption)
+                if (p.assumptionDate && (!p.tasks.t26 || !p.tasks.t27)) {
+                    const ccefDeadline = addWorkingDays(p.assumptionDate, 5);
+                    if (ccefDeadline && ccefDeadline < today) isOverdue = true;
+                }
+
+                // 3. PAS Payroll Inclusion Target (15 working days upon assumption/requirements)
+                if (p.assumptionDate && (!p.tasks.t28 || !p.tasks.t29)) {
+                    const pasTarget = addWorkingDays(p.assumptionDate, 15);
+                    if (pasTarget && pasTarget < today) isOverdue = true;
+                }
+
+                if (isOverdue) urgent++;
+            });
+
+            document.getElementById('stat-total').innerText = total;
+            document.getElementById('stat-prep').innerText = prep;
+            document.getElementById('stat-induct').innerText = induct;
+            document.getElementById('stat-conclude').innerText = conclude;
+            document.getElementById('stat-completed').innerText = completed;
+            document.getElementById('stat-urgent').innerText = urgent;
+            document.getElementById('stat-urgent-sub').innerText = declinedCount > 0
+                ? `${declinedCount} declined (replacement needed)`
+                : 'Exceeded target timeline';
+        }
+
+        function setFilter(filterType) {
+            activeFilter = filterType;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = 'filter-btn text-slate-600 hover:bg-slate-100 font-semibold px-4 py-2 rounded-xl text-xs transition';
+            });
+
+            const activeBtn = document.getElementById(`filter-${filterType}`);
+            if (activeBtn) {
+                activeBtn.className = 'filter-btn bg-dswd-blue text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow-sm';
+            }
+
+            renderPersonnelList();
+        }
+
+        function renderPersonnelList() {
+            const container = document.getElementById('personnel-container');
+            const search = document.getElementById('search-input').value.toLowerCase();
+            container.innerHTML = '';
+
+            const today = new Date();
+            today.setHours(0,0,0,0);
+
+            const filtered = personnelList.filter(p => {
+                const matchSearch = p.name.toLowerCase().includes(search) || 
+                                    p.position.toLowerCase().includes(search) || 
+                                    p.program.toLowerCase().includes(search) ||
+                                    p.area.toLowerCase().includes(search);
+                
+                if (!matchSearch) return false;
+
+                const phase = getCurrentPhase(p);
+
+                // Overdue evaluation
+                const ccefDeadline = addWorkingDays(p.assumptionDate, 5);
+                const pasTarget = addWorkingDays(p.assumptionDate, 15);
+                const extDeadline = addWorkingDays(p.agreementDate, 7);
+                
+                const isOverdue = (extDeadline && extDeadline < today && !p.tasks.t16) ||
+                                  (ccefDeadline && ccefDeadline < today && (!p.tasks.t26 || !p.tasks.t27)) ||
+                                  (pasTarget && pasTarget < today && (!p.tasks.t28 || !p.tasks.t29));
+
+                if (activeFilter === 'phase1') return phase === 'Phase 1: Preparation';
+                if (activeFilter === 'phase2') return phase === 'Phase 2: Induction';
+                if (activeFilter === 'phase3') return phase === 'Phase 3: Conclusion';
+                if (activeFilter === 'completed') return phase === 'Completed';
+                if (activeFilter === 'urgent') return isOverdue;
+                if (activeFilter === 'declined') return getJoStatus(p) === 'declined';
+
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white p-12 text-center rounded-2xl border border-slate-200">
+                        <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto text-2xl mb-3">
+                            <i class="fa-solid fa-folder-open"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800">No COS Personnel Records Found</h4>
+                        <p class="text-xs text-slate-500 mt-1">Try adjusting your search query or filter selection.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(p => {
+                const prog = calculateProgress(p);
+                const phase = getCurrentPhase(p);
+                const joStatus = getJoStatus(p);
+                const isDeclined = joStatus === 'declined';
+
+                // Calculations for dynamic deadline badges
+                const ccefTarget = addWorkingDays(p.assumptionDate, 5);
+                const pasTarget = addWorkingDays(p.assumptionDate, 15);
+                const extTarget = addWorkingDays(p.agreementDate, 7);
+
+                const isCcefOverdue = !isDeclined && ccefTarget && ccefTarget < today && (!p.tasks.t26 || !p.tasks.t27);
+                const isPasOverdue = !isDeclined && pasTarget && pasTarget < today && (!p.tasks.t28 || !p.tasks.t29);
+                const isExtOverdue = !isDeclined && extTarget && extTarget < today && !p.tasks.t16;
+
+                const card = document.createElement('div');
+              card.className = `bg-white rounded-2xl border ${isDeclined ? 'border-rose-300 bg-rose-50/20' : 'border-slate-200 hover:border-slate-300'} shadow-sm overflow-hidden transition`;
+
+              const reqSummary = getRequirementsSummary(p);
+
+              card.innerHTML = `
+                    <div class="p-5">
+                        <!-- Top Header Row -->
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="font-extrabold text-base text-slate-900">${p.name}</h3>
+                                    <span class="bg-blue-100 text-dswd-blue text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-blue-200">${p.position}</span>
+                                    <span class="bg-slate-100 text-slate-700 text-[11px] font-bold px-2 py-0.5 rounded-full border border-slate-200">${p.category}</span>
+                                    <span class="bg-slate-100 text-slate-700 text-[11px] font-bold px-2 py-0.5 rounded-full border border-slate-200"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i>${p.assignmentType}</span>
+                                    ${isDeclined ? `<span class="bg-rose-600 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm"><i class="fa-solid fa-user-xmark mr-1"></i>DECLINED • REPLACEMENT NEEDED</span>` : ''}
+                                </div>
+                                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 mt-1.5 font-medium">
+                                    <span><i class="fa-solid fa-sitemap text-slate-400 mr-1"></i> ${p.program} (${p.area})</span>
+                                    <span><i class="fa-solid fa-user-gear text-slate-400 mr-1"></i> Coord: ${p.coordinator || 'HRPPMS'}</span>
+                                    <span><i class="fa-solid fa-user-tie text-slate-400 mr-1"></i> Sup: ${p.supervisor || 'N/A'}</span>
+                                    <span><i class="fa-solid fa-user-group text-slate-400 mr-1"></i> Buddy: ${p.buddy || 'N/A'}</span>
+                                </div>
+
+                                <!-- Pre-Employment Requirements Status Pill & Quick Open Button -->
+                                <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                                    <button type="button" onclick="openRequirementsModal('${p.id}')" class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-xl text-[11px] font-bold border transition shadow-2xs ${
+                                        reqSummary.isComplete
+                                            ? 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
+                                            : reqSummary.submitted > 0
+                                                ? 'bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100'
+                                                : 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200'
+                                    }">
+                                        <i class="fa-solid ${reqSummary.isComplete ? 'fa-circle-check text-emerald-600' : 'fa-file-circle-check text-dswd-blue'}"></i>
+                                        <span>Requirements (Annex A): ${reqSummary.submitted}/${reqSummary.total} Submitted</span>
+                                        <span class="underline ml-1">${reqSummary.isComplete ? 'Complete' : reqSummary.missingCount + ' Missing'} • Check</span>
+                                    </button>
+                                    <button type="button" onclick="openEditModal('${p.id}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 transition">
+                                        <i class="fa-solid fa-pen-to-square mr-1"></i>Edit
+                                    </button>
+                                    <button type="button" onclick="openTemplateModal('${p.id}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-dswd-blue bg-blue-50 border border-blue-200 hover:bg-blue-100 transition">
+                                        <i class="fa-solid fa-file-lines mr-1"></i>Templates
+                                    </button>
+                                </div>
+
+                                ${isDeclined ? `
+                                    <div class="mt-2.5 p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                        <div>
+                                            <span class="font-extrabold uppercase text-[10px] tracking-wider text-rose-700 block">Withdrawal / Decline Reason (Notify Hiring-in-Charge & HRMPSC):</span>
+                                            <span class="font-medium">${p.declineReason ? escapeHtml(p.declineReason) : 'No reason recorded yet — please indicate valid withdrawal reason.'}</span>
+                                        </div>
+                                        <span class="text-[11px] font-bold text-rose-700 bg-rose-100 px-2.5 py-1 rounded-lg self-start sm:self-center shrink-0">
+                                            Onboarding Halted
+                                        </span>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <!-- Accordion Phases -->
+                        <div class="space-y-2">
+                            ${renderStagePhase(p, RAO_STAGES[0])}
+                            ${renderStagePhase(p, RAO_STAGES[1])}
+                            ${renderStagePhase(p, RAO_STAGES[2])}
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+
+            updateStats();
+        }
+
+        function renderStagePhase(personnel, stage) {
+            let totalTasksInStage = 0;
+            let completedInStage = 0;
+
+            stage.subsections.forEach(sub => {
+                sub.tasks.forEach(t => {
+                    totalTasksInStage++;
+                    if (personnel.tasks[t.key]) completedInStage++;
+                });
+            });
+
+            const isDone = completedInStage === totalTasksInStage;
+            const panelKey = `${personnel.id}:${stage.id}`;
+            const isOpen = openStagePanels.has(panelKey);
+
+            return `
+                <details ${isOpen ? 'open' : ''} ontoggle="handleStageToggle('${personnel.id}', '${stage.id}', this.open)" class="group border border-slate-200 rounded-xl overflow-hidden bg-white">
+                    <summary class="flex items-center justify-between p-3.5 bg-slate-50 cursor-pointer select-none hover:bg-slate-100 transition">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-xs font-extrabold text-slate-800">${stage.name}</span>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isDone ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'}">
+                                ${completedInStage}/${totalTasksInStage} Completed
+                            </span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-slate-400 text-xs">
+                            <span class="text-[11px] text-slate-500 font-semibold group-open:hidden">View Checklist</span>
+                            <span class="text-[11px] text-slate-500 font-semibold hidden group-open:inline">Hide Checklist</span>
+                            <i class="fa-solid fa-chevron-down transition-transform duration-200 group-open:rotate-180"></i>
+                        </div>
+                    </summary>
+                    <div class="p-4 space-y-4 border-t border-slate-100 bg-white text-xs">
+                        ${stage.subsections.map(sub => `
+                            <div>
+                                <h5 class="font-extrabold text-dswd-blue text-[11px] uppercase tracking-wider mb-2 border-b border-slate-100 pb-1">${sub.title}</h5>
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                                    ${sub.tasks.map(t => t.isJoDecision ? renderJoAcceptanceTask(personnel, t) : `
+                                        <label class="flex items-start space-x-2.5 p-2 rounded-lg hover:bg-slate-50 cursor-pointer border border-slate-100 hover:border-slate-200 transition">
+                                            <input type="checkbox" ${personnel.tasks[t.key] ? 'checked' : ''} onchange="toggleTask('${personnel.id}', '${t.key}', this.checked)" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-dswd-blue focus:ring-dswd-blue">
+                                            <div class="flex-1 leading-tight">
+                                                <span class="${personnel.tasks[t.key] ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${t.label}</span>
+                                                <div class="flex items-center space-x-2 mt-1 text-[10px]">
+                                                    <span class="text-slate-400 font-semibold"><i class="fa-solid fa-user-check mr-1"></i>${t.role}</span>
+                                                    ${t.annex ? `<span class="bg-blue-50 text-dswd-blue font-bold px-1.5 py-0.2 rounded border border-blue-200">${t.annex}</span>` : ''}
+                                                </div>
+                                            </div>
+                                        </label>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </details>
+            `;
+        }
+
+        function handleStageToggle(personnelId, stageId, isOpen) {
+            const panelKey = `${personnelId}:${stageId}`;
+            if (isOpen) {
+                openStagePanels.add(panelKey);
+            } else {
+                openStagePanels.delete(panelKey);
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderJoAcceptanceTask(personnel, task) {
+            const joStatus = getJoStatus(personnel);
+            const isAccepted = joStatus === 'accepted';
+            const isDeclined = joStatus === 'declined';
+            const isPending = joStatus === 'pending';
+
+            // 3-calendar-day follow-up / rescission reference from deliberationDate or joNoticeDate
+            const baseDateStr = personnel.joNoticeDate || personnel.deliberationDate;
+            let followUpBanner = 'Track within 3 calendar days of Job Offer notice (auto-rescission if no response after deadline).';
+            if (isPending && baseDateStr) {
+                const start = new Date(baseDateStr);
+                if (!isNaN(start.getTime())) {
+                    const day3 = new Date(start);
+                    day3.setDate(day3.getDate() + 3);
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+                    day3.setHours(0, 0, 0, 0);
+                    const diffDays = Math.ceil((day3 - today) / (1000 * 60 * 60 * 24));
+                    const formattedDay3 = day3.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                    if (diffDays < 0) {
+                        followUpBanner = `⚠️ 3-calendar-day window passed (${formattedDay3}) — send final follow-up / check rescission rule.`;
+                    } else {
+                        followUpBanner = `⏳ 3-calendar-day follow-up due: ${formattedDay3} (${diffDays === 0 ? 'Due Today' : diffDays + ' day(s) left'}).`;
+                    }
+                }
+            }
+
+            const borderStyle = isDeclined
+                ? 'border-rose-300 bg-rose-50/60'
+                : isAccepted
+                    ? 'border-emerald-300 bg-emerald-50/40'
+                    : 'border-amber-300 bg-amber-50/40';
+
+            return `
+                <div class="p-2.5 rounded-xl border ${borderStyle} transition md:col-span-2 lg:col-span-2">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <div class="flex-1 leading-tight">
+                            <span class="text-slate-800 font-bold block">${task.label}</span>
+                            <div class="flex flex-wrap items-center gap-2 mt-1 text-[10px]">
+                                <span class="text-slate-500 font-semibold"><i class="fa-solid fa-user-check mr-1"></i>${task.role}</span>
+                                ${task.annex ? `<span class="bg-blue-50 text-dswd-blue font-bold px-1.5 py-0.5 rounded border border-blue-200">${task.annex}</span>` : ''}
+                                <span class="font-extrabold px-2 py-0.5 rounded-full ${
+                                    isAccepted ? 'bg-emerald-100 text-emerald-800' :
+                                    isDeclined ? 'bg-rose-600 text-white' :
+                                    'bg-amber-100 text-amber-800'
+                                }">
+                                    ${isAccepted ? '✓ ACCEPTED (Next Steps Unlocked)' : isDeclined ? '✕ DECLINED (Replacement Flagged)' : '⏳ PENDING / NO RESPONSE'}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Condition Selector -->
+                        <div class="flex items-center space-x-1 bg-white p-1 rounded-lg border border-slate-200 shrink-0 self-start">
+                            <button type="button" onclick="setJoCondition('${personnel.id}', 'accepted')" class="px-2 py-1 rounded-md text-[10px] font-bold transition ${isAccepted ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
+                                Accepted
+                            </button>
+                            <button type="button" onclick="setJoCondition('${personnel.id}', 'declined')" class="px-2 py-1 rounded-md text-[10px] font-bold transition ${isDeclined ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
+                                Declined
+                            </button>
+                            <button type="button" onclick="setJoCondition('${personnel.id}', 'pending')" class="px-2 py-1 rounded-md text-[10px] font-bold transition ${isPending ? 'bg-amber-500 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
+                                Pending
+                            </button>
+                        </div>
+                    </div>
+
+                    ${isPending ? `
+                        <div class="mt-2 text-[11px] text-amber-900 bg-amber-100/70 border border-amber-200 rounded-lg px-2.5 py-1.5 font-medium">
+                            ${followUpBanner}
+                        </div>
+                    ` : ''}
+
+                    ${isDeclined ? `
+                        <div class="mt-2.5 space-y-1.5">
+                            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-rose-800">
+                                Decline Reason / Withdrawal Note (For Hiring-in-Charge & HRMPSC Replacement)
+                            </label>
+                            <input
+                                type="text"
+                                value="${escapeHtml(personnel.declineReason || '')}"
+                                oninput="updateDeclineReason('${personnel.id}', this.value)"
+                                placeholder="e.g., Accepted another offer / Relocating / Personal reasons..."
+                                class="w-full px-2.5 py-1.5 text-xs bg-white border border-rose-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 text-slate-800 font-medium"
+                            >
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function setJoCondition(personnelId, condition) {
+            const p = personnelList.find(item => item.id === personnelId);
+            if (!p) return;
+
+            // Keep Phase 1 open so coordinator can immediately enter decline reason or continue steps
+            openStagePanels.add(`${personnelId}:prep`);
+
+            p.joStatus = condition;
+            if (!p.joNoticeDate && p.deliberationDate) {
+                p.joNoticeDate = p.deliberationDate;
+            }
+
+            if (condition === 'accepted') {
+                p.tasks.t3 = true;
+                showToast(`${p.name}: Job Offer marked as ACCEPTED — next acceptance steps unlocked.`);
+            } else if (condition === 'declined') {
+                p.tasks.t3 = true;
+                if (!p.declineReason) p.declineReason = '';
+                showToast(`${p.name}: Job Offer marked as DECLINED — flagged for Hiring-in-Charge & HRMPSC replacement.`, 'dswd-red');
+            } else {
+                p.tasks.t3 = false;
+                showToast(`${p.name}: Job Offer set to PENDING / NO RESPONSE (3-calendar-day follow-up active).`);
+            }
+
+            saveData();
+            renderPersonnelList();
+        }
+
+        function updateDeclineReason(personnelId, reason) {
+            const p = personnelList.find(item => item.id === personnelId);
+            if (!p) return;
+            p.declineReason = reason;
+            localStorage.setItem('dswd_cos_raos_data', JSON.stringify(personnelList));
+        }
+
+        function toggleTask(personnelId, taskKey, isChecked) {
+          const p = personnelList.find(item => item.id === personnelId);
+          if (p) {
+            // Ensure the parent phase stays open after re-rendering
+            const parentStage = RAO_STAGES.find(st =>
+              st.subsections.some(sub => sub.tasks.some(t => t.key === taskKey))
+            );
+            if (parentStage) {
+              openStagePanels.add(`${personnelId}:${parentStage.id}`);
+            }
+
+            p.tasks[taskKey] = isChecked;
+            if (taskKey === 't3') {
+              p.joStatus = isChecked ? 'accepted' : 'pending';
+            }
+            saveData();
+            renderPersonnelList();
+            showToast(`Task status updated!`);
+          }
+        }
+
+        // ANNEX A REQUIREMENTS CHECKLIST MODAL FUNCTIONS
+        let activeReqPersonnelId = null;
+
+        function openRequirementsModal(personnelId) {
+          const p = personnelList.find(item => item.id === personnelId);
+          if (!p) return;
+          activeReqPersonnelId = personnelId;
+          ensureRequirementsMap(p);
+
+          document.getElementById('req-modal-title').innerText = `Pre-Employment Requirements (Annex A • 2026) — ${p.name}`;
+          document.getElementById('req-modal-subtitle').innerText = `${p.position} • ${p.program} • Submit within 5 working days (Long Expanded Green Folder: SURNAME, FIRST NAME, M.I.)`;
+          renderRequirementsModalContent(p);
+          document.getElementById('requirements-modal').classList.remove('hidden');
+        }
+
+        function closeRequirementsModal() {
+          activeReqPersonnelId = null;
+          document.getElementById('requirements-modal').classList.add('hidden');
+          renderPersonnelList();
+        }
+
+        function renderRequirementsModalContent(p) {
+          const summary = getRequirementsSummary(p);
+          const setA = ANNEX_A_REQUIREMENTS.filter(i => i.set === 'SET A');
+          const setB = ANNEX_A_REQUIREMENTS.filter(i => i.set === 'SET B');
+
+          const renderGroup = (groupTitle, badgeClass, items, setKey) => `
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+              <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center space-x-2">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${badgeClass}">${groupTitle}</span>
+                  <span class="font-bold text-slate-800">${items.filter(i => p.requirements[i.code]).length}/${items.length} Submitted</span>
+                </div>
+                <div class="flex items-center space-x-2 text-[11px]">
+                  <button type="button" onclick="setRequirementGroup('${p.id}', '${setKey}', true)" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold hover:bg-emerald-100 transition">
+                    Check All ${setKey}
+                  </button>
+                  <button type="button" onclick="setRequirementGroup('${p.id}', '${setKey}', false)" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200 font-bold hover:bg-slate-200 transition">
+                    Uncheck All
+                  </button>
+                </div>
+              </div>
+              <div class="divide-y divide-slate-100">
+                ${items.map(item => {
+                  const checked = !!p.requirements[item.code];
+                  return `
+                    <label class="flex items-start space-x-3 p-3 hover:bg-slate-50/80 cursor-pointer transition">
+                      <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRequirementItem('${p.id}', '${item.code}', this.checked)" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-dswd-blue focus:ring-dswd-blue">
+                      <div class="flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="${checked ? 'line-through text-slate-400 font-medium' : 'text-slate-800 font-bold'}">${item.num}. ${escapeHtml(item.title)}</span>
+                          <span class="shrink-0 text-[10px] font-extrabold px-2 py-0.5 rounded-full ${checked ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-50 text-rose-700 border border-rose-200'}">
+                            ${checked ? 'Submitted' : 'Missing'}
+                          </span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(item.note)}</p>
+                      </div>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+
+          document.getElementById('req-modal-body').innerHTML = `
+            <div class="p-3.5 rounded-xl border ${summary.isComplete ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-950'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="font-extrabold text-xs uppercase tracking-wide">
+                  ${summary.isComplete ? '✅ Complete Requirements (Ready for Annex H Acknowledgement Receipt)' : `⏳ Partial / Pending Submission (${summary.submitted} of ${summary.total} items received)`}
+                </div>
+                <p class="text-[11px] mt-0.5">
+                  ${summary.isComplete
+                    ? 'All 19 Annex A items (Set A & Set B) are marked as submitted.'
+                    : `Missing (${summary.missingCount}): ${summary.missingItems.map(i => '#' + i.num).join(', ')} — Use Annex I (Agreement Form) if extending allowable documents up to 7 working days.`
+                  }
+                </p>
+              </div>
+            </div>
+
+            ${renderGroup('SET A • Items 1–16', 'bg-dswd-blue text-white', setA, 'SET A')}
+            ${renderGroup('SET B • Items 17–19', 'bg-dswd-red text-white', setB, 'SET B')}
+          `;
+
+          const badge = document.getElementById('req-validation-badge');
+          if (summary.isComplete) {
+            badge.className = 'font-bold text-emerald-700 flex items-center gap-1.5';
+            badge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Complete (${summary.submitted}/${summary.total}) — Task #16 (Annex H) synced`;
+          } else {
+            badge.className = 'font-bold text-amber-800 flex items-center gap-1.5';
+            badge.innerHTML = `<i class="fa-solid fa-clock"></i> ${summary.submitted}/${summary.total} submitted • ${summary.missingCount} item(s) still missing`;
+          }
+        }
+
+        function syncRequirementTaskState(p) {
+          const summary = getRequirementsSummary(p);
+          if (summary.isComplete) {
+            p.tasks.t16 = true;
+            p.tasks.t17 = false;
+          } else if (summary.submitted > 0) {
+            p.tasks.t17 = true;
+          }
+        }
+
+        function toggleRequirementItem(personnelId, code, isChecked) {
+          const p = personnelList.find(item => item.id === personnelId);
+          if (!p) return;
+          ensureRequirementsMap(p);
+          p.requirements[code] = isChecked;
+          syncRequirementTaskState(p);
+          saveData();
+          renderRequirementsModalContent(p);
+        }
+
+        function setRequirementGroup(personnelId, setKey, isChecked) {
+          const p = personnelList.find(item => item.id === personnelId);
+          if (!p) return;
+          ensureRequirementsMap(p);
+          ANNEX_A_REQUIREMENTS.filter(i => i.set === setKey).forEach(item => {
+            p.requirements[item.code] = isChecked;
+          });
+          syncRequirementTaskState(p);
+          saveData();
+          renderRequirementsModalContent(p);
+          showToast(`${setKey} items ${isChecked ? 'marked submitted' : 'cleared'}.`);
+        }
+
+        function openAddModal() {
+            document.getElementById('modal-title').innerText = 'Add New COS Hire Profile';
+            document.getElementById('personnel-form').reset();
+            document.getElementById('edit-id').value = '';
+            document.getElementById('personnel-modal').classList.remove('hidden');
+        }
+
+        function openEditModal(id) {
+            const p = personnelList.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('modal-title').innerText = 'Edit COS Hire Profile';
+            document.getElementById('edit-id').value = p.id;
+            document.getElementById('input-name').value = p.name;
+            document.getElementById('input-position').value = p.position;
+            document.getElementById('input-program').value = p.program;
+            document.getElementById('input-category').value = p.category;
+            document.getElementById('input-assignment-type').value = p.assignmentType;
+            document.getElementById('input-area').value = p.area || '';
+            document.getElementById('input-deliberation').value = p.deliberationDate || '';
+            document.getElementById('input-assumption').value = p.assumptionDate || '';
+            document.getElementById('input-agreement-date').value = p.agreementDate || '';
+            document.getElementById('input-coordinator').value = p.coordinator || '';
+            document.getElementById('input-supervisor').value = p.supervisor || '';
+            document.getElementById('input-buddy').value = p.buddy || '';
+
+            document.getElementById('personnel-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('personnel-modal').classList.add('hidden');
+        }
+
+        function savePersonnel(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-id').value;
+            const name = document.getElementById('input-name').value.trim();
+            const position = document.getElementById('input-position').value.trim();
+            const program = document.getElementById('input-program').value.trim();
+            const category = document.getElementById('input-category').value;
+            const assignmentType = document.getElementById('input-assignment-type').value;
+            const area = document.getElementById('input-area').value.trim();
+            const deliberationDate = document.getElementById('input-deliberation').value;
+            const assumptionDate = document.getElementById('input-assumption').value;
+            const agreementDate = document.getElementById('input-agreement-date').value;
+            const coordinator = document.getElementById('input-coordinator').value.trim();
+            const supervisor = document.getElementById('input-supervisor').value.trim();
+            const buddy = document.getElementById('input-buddy').value.trim();
+
+            if (editId) {
+                const p = personnelList.find(item => item.id === editId);
+                if (p) {
+                    p.name = name;
+                    p.position = position;
+                    p.program = program;
+                    p.category = category;
+                    p.assignmentType = assignmentType;
+                    p.area = area;
+                    p.deliberationDate = deliberationDate;
+                    p.assumptionDate = assumptionDate;
+                    p.agreementDate = agreementDate;
+                    p.coordinator = coordinator;
+                    p.supervisor = supervisor;
+                    p.buddy = buddy;
+                }
+            } else {
+                const newId = 'dswd-cos-' + Date.now();
+                const defaultTasks = {};
+                getAllChecklistTasks().forEach(t => {
+                    defaultTasks[t.key] = false;
+                });
+
+                personnelList.unshift({
+                    id: newId,
+                    name,
+                    position,
+                    program,
+                    category,
+                    assignmentType,
+                    area,
+                    deliberationDate,
+                    assumptionDate,
+                    agreementDate,
+                    coordinator,
+                    supervisor,
+                    buddy,
+                    tasks: defaultTasks,
+                    joStatus: 'pending',
+                    declineReason: '',
+                    joNoticeDate: deliberationDate || ''
+                });
+            }
+
+            saveData();
+            renderPersonnelList();
+            closeModal();
+            showToast(editId ? 'Profile updated successfully!' : 'New COS Hire added!');
+        }
+
+        function deletePersonnel(id) {
+            const p = personnelList.find(item => item.id === id);
+            if (!p) return;
+
+            if (confirm(`Remove ${p.name} from the onboarding tracker roster?`)) {
+                personnelList = personnelList.filter(item => item.id !== id);
+                saveData();
+                renderPersonnelList();
+                showToast('Record deleted.', 'dswd-red');
+            }
+        }
+
+        // OFFICIAL TEMPLATES GENERATOR (Annex B, Counterpart Emails, Annex I, PAS Transmittal)
+        function openTemplateModal(id) {
+            currentActivePersonnelId = id;
+            document.getElementById('template-modal').classList.remove('hidden');
+            switchTemplate('joboffer');
+        }
+
+        function closeTemplateModal() {
+            document.getElementById('template-modal').classList.add('hidden');
+            document.getElementById('copy-toast').classList.add('opacity-0');
+        }
+
+        function switchTemplate(tmplType) {
+            document.querySelectorAll('.tmpl-tab-btn').forEach(btn => {
+                btn.className = 'tmpl-tab-btn bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg font-bold hover:bg-slate-200';
+            });
+            const activeBtn = document.getElementById(`tmpl-btn-${tmplType}`);
+            if (activeBtn) activeBtn.className = 'tmpl-tab-btn bg-dswd-blue text-white px-3 py-1.5 rounded-lg font-bold';
+
+            const p = personnelList.find(item => item.id === currentActivePersonnelId);
+            if (!p) return;
+
+            const textarea = document.getElementById('template-textarea');
+            let text = '';
+
+            if (tmplType === 'joboffer') {
+                const joStatus = getJoStatus(p);
+                const statusBlock = joStatus === 'declined'
+                    ? `\n[STATUS UPDATE: JOB OFFER DECLINED / WITHDRAWN]\nReason/Note: ${p.declineReason || 'N/A'}\nAction: Hiring-in-Charge notified to coordinate with HRMPSC for replacement.`
+                    : joStatus === 'accepted'
+                        ? `\n[STATUS UPDATE: JOB OFFER ACCEPTED]`
+                        : `\n[STATUS UPDATE: PENDING RESPONSE — 3-Calendar-Day Follow-up Rule Applies]`;
+
+                text = `DEPARTMENT OF SOCIAL WELFARE AND DEVELOPMENT
+Field Office Caraga Region, R. Palma St., Butuan City
+
+OFFICIAL JOB OFFER NOTIFICATION (ANNEX B)
+--------------------------------------------------
+DATE: ${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+
+TO: ${p.name}
+ADDRESS: ${p.area || 'Field Office Caraga'}${statusBlock}
+
+Dear Mr./Ms. ${p.name.split(',')[0]},
+
+Congratulations! We are pleased to inform you that you have been selected for the position of [ ${p.position.toUpperCase()} ] under [ ${p.program.toUpperCase()} ].
+
+TERMS OF REFERENCE:
+1. Status: Contract of Service (COS) on Memorandum of Agreement (MOA) basis.
+2. Designation & Station: ${p.area || 'DSWD Field Office Caraga'}.
+3. Work Schedule: Full Flexitime (40 hours/week). Core time-in on Mondays before 8:00 AM; Tuesday-Friday before ${p.assignmentType === 'Field-based' ? '8:30 AM' : '9:00 AM'}.
+4. Target Assumption Date: ${formatDate(p.assumptionDate)}.
+
+REQUIRED ONBOARDING STEPS:
+1. Report to HRPPMS on or before ${formatDate(p.assumptionDate)} for pre-employment submission (Annex A Checklist) and Contract Signing.
+2. Conduct of HR Orientation as scheduled.
+3. Your assigned Onboarding Coordinator is ${p.coordinator || 'HRPPMS Staff'} (onboarding.focrg@dswd.gov.ph).
+
+Sincerely,
+GENELYN P. MARTURILLAS
+HRPPMS Head, AO V, DSWD Caraga`;
+            } else if (tmplType === 'counterparts') {
+                text = `SUBJECT: NOTICE OF NEWLY HIRED COS STAFF & COUNTERPART ONBOARDING TASKS
+
+Dear Team Heads / Focal Persons,
+
+Please be informed that ${p.name} has accepted the Job Offer for ${p.position} under ${p.program} (${p.assignmentType}).
+
+COUNTERPART ACTION ITEMS (RAO No. 00003 S. 2025):
+• RICTMS: Active Directory & official DSWD Email creation.
+• HRWS: Inclusion in Convocation Welcome Banner.
+• LDS: Enrollment to DIVA Learning Hub & Agency Orientation (to complete in 10 working days).
+• PAS: Payroll enrollment, MyPORTAL registration, ARTA & DSWD IDs, Biometrics.
+• ADMIN DIVISION: Logistic support / PR processing.
+• IMMEDIATE SUPERVISOR (${p.supervisor || 'N/A'}): Sign Certification of Assumption to Duty (Annex E), set PC/IPCR commitments within 5 working days, provide Operations Manual.
+• PEER BUDDY (${p.buddy || 'N/A'}): Tour, socialization, and informal guidance.
+• PMS FOCAL: Crafting of CCEF and Rating Guide.
+
+Thank you for your seamless collaboration.
+
+HRPPMS Onboarding Team, DSWD FO Caraga`;
+            } else if (tmplType === 'agreement') {
+                const extDate = addWorkingDays(p.agreementDate || new Date().toISOString().split('T')[0], 7);
+                text = `ANNEX I - AGREEMENT FORM FOR INCOMPLETE REQUIREMENTS
+--------------------------------------------------
+DSWD Field Office Caraga - HRPPMS
+
+This agreement is established for Partial Fulfillment of Requirements submitted by:
+NAME: ${p.name}
+POSITION: ${p.position}
+DIVISION/OFFICE: ${p.program}
+
+It is mutually agreed that pending documents (Checklist: LBP Account / BIR Registration / NBI Clearance / CAV) shall be submitted on or before: ${formatDate(extDate)} (Maximum 7 Working Days).
+
+SANCTIONS FOR NON-COMPLIANCE:
+1. Issuance of Memoranda
+2. Withholding of Initial Salary
+3. Employment Status Review / Possible Termination of Contract
+
+Employee Signature: _______________________ Date: ___________
+Verified by HRPPMS: _______________________ Date: ___________`;
+            } else if (tmplType === 'pas') {
+                text = `MEMORANDUM TRANSMITTAL TO PERSONNEL ADMINISTRATION SECTION (PAS)
+--------------------------------------------------
+FOR: Personnel Administration Section (PAS)
+FROM: Human Resource Planning and Performance Management Section (HRPPMS)
+SUBJECT: ENDORSEMENT FOR PAYROLL INCLUSION & TRANSMITTAL OF 201 FILES
+
+We are transmitting herewith the complete 201 files and signed notarized Contract of Service (COS) for:
+
+NAME OF STAFF: ${p.name}
+POSITION: ${p.position}
+PROGRAM/DIVISION: ${p.program}
+DATE OF ASSUMPTION: ${formatDate(p.assumptionDate)}
+CATEGORY: ${p.category} (${p.assignmentType})
+
+ATTACHED DOCUMENTS:
+1. Duly Signed & Notarized Contract of Service (2 original copies)
+2. Personal Data Sheet (PDS Form 212) & Work Experience Sheet
+3. Certified TOR & Diploma
+4. Medical Certificate (CSC Form 211) & Complete Lab Results
+5. NBI Clearance & PSA Documents
+6. BIR, LBP Payroll Account, PhilHealth, Pag-IBIG, SSS Numbers
+7. Signed Certification of Assumption to Duty (Annex E)
+
+Received by PAS Staff: _______________________ Date: ___________`;
+            }
+
+            textarea.value = text;
+        }
+
+        function copyTemplateText() {
+            const textarea = document.getElementById('template-textarea');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 2500);
+        }
+
+        function showToast(message, color = 'dswd-blue') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `px-4 py-3 bg-slate-900 text-white text-xs font-bold rounded-xl shadow-2xl flex items-center space-x-2 transform transition duration-300 translate-y-2 opacity-0 pointer-events-auto border-l-4 border-${color}`;
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => toast.classList.remove('translate-y-2', 'opacity-0'), 10);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // COORDINATOR CHECKLIST EDITOR FUNCTIONS
+        function openChecklistEditorModal() {
+            populateNewTaskTargetSelect();
+            renderChecklistEditorGroups();
+            document.getElementById('checklist-editor-modal').classList.remove('hidden');
+        }
+
+        function closeChecklistEditorModal() {
+            document.getElementById('checklist-editor-modal').classList.add('hidden');
+            renderPersonnelList();
+        }
+
+        function populateNewTaskTargetSelect() {
+            const select = document.getElementById('new-task-target');
+            if (!select) return;
+            let html = '';
+            RAO_STAGES.forEach((stage, sIdx) => {
+                stage.subsections.forEach((sub, subIdx) => {
+                    html += `<option value="${sIdx}|${subIdx}">${stage.name} — ${sub.title}</option>`;
+                });
+            });
+            select.innerHTML = html;
+        }
+
+        function addCustomChecklistTask(event) {
+            event.preventDefault();
+            const labelInput = document.getElementById('new-task-label');
+            const targetSelect = document.getElementById('new-task-target');
+            const roleInput = document.getElementById('new-task-role');
+            const annexInput = document.getElementById('new-task-annex');
+
+            const label = labelInput.value.trim();
+            const role = roleInput.value.trim() || 'Onboarding Coordinator';
+            const annex = annexInput.value.trim();
+            if (!label) return;
+
+            const [sIdxStr, subIdxStr] = targetSelect.value.split('|');
+            const sIdx = parseInt(sIdxStr, 10);
+            const subIdx = parseInt(subIdxStr, 10);
+
+            const subsection = RAO_STAGES[sIdx] && RAO_STAGES[sIdx].subsections[subIdx];
+            if (!subsection) return;
+
+            const newKey = 'custom_' + Date.now();
+            subsection.tasks.push({
+                key: newKey,
+                label,
+                role,
+                annex
+            });
+
+            // Initialize task state for existing personnel
+            personnelList.forEach(p => {
+                if (!p.tasks) p.tasks = {};
+                p.tasks[newKey] = false;
+            });
+
+            saveChecklistStages();
+            saveData();
+            labelInput.value = '';
+            annexInput.value = '';
+            renderChecklistEditorGroups();
+            renderPersonnelList();
+            showToast('New checklist item added!');
+        }
+
+        function updateChecklistTaskField(stageIdx, subIdx, taskIdx, field, value) {
+            const task = RAO_STAGES[stageIdx] &&
+                         RAO_STAGES[stageIdx].subsections[subIdx] &&
+                         RAO_STAGES[stageIdx].subsections[subIdx].tasks[taskIdx];
+            if (!task) return;
+            task[field] = value;
+            saveChecklistStages();
+            renderPersonnelList();
+        }
+
+        function deleteChecklistTask(stageIdx, subIdx, taskIdx) {
+            const subsection = RAO_STAGES[stageIdx] && RAO_STAGES[stageIdx].subsections[subIdx];
+            if (!subsection || !subsection.tasks[taskIdx]) return;
+            if (subsection.tasks.length <= 1) {
+                showToast('At least one task must remain in this subsection.', 'dswd-red');
+                return;
+            }
+            const removed = subsection.tasks.splice(taskIdx, 1)[0];
+            personnelList.forEach(p => {
+                if (p.tasks && removed.key in p.tasks) {
+                    delete p.tasks[removed.key];
+                }
+            });
+            saveChecklistStages();
+            saveData();
+            renderChecklistEditorGroups();
+            renderPersonnelList();
+            showToast('Checklist item removed.', 'dswd-red');
+        }
+
+        function resetChecklistToDefault() {
+            RAO_STAGES = cloneDefaultStages();
+            personnelList.forEach(p => {
+                if (!p.tasks) p.tasks = {};
+                getAllChecklistTasks().forEach(t => {
+                    if (typeof p.tasks[t.key] !== 'boolean') p.tasks[t.key] = false;
+                });
+            });
+            saveChecklistStages();
+            saveData();
+            populateNewTaskTargetSelect();
+            renderChecklistEditorGroups();
+            renderPersonnelList();
+            showToast('Checklist reset to default RAO 00003 S. 2025.');
+        }
+
+        function renderChecklistEditorGroups() {
+            const container = document.getElementById('checklist-editor-groups');
+            if (!container) return;
+
+            container.innerHTML = RAO_STAGES.map((stage, sIdx) => `
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white">
+                    <div class="px-4 py-2.5 bg-slate-100 border-b border-slate-200 font-extrabold text-slate-800 text-xs">
+                        ${escapeHtml(stage.name)}
+                    </div>
+                    <div class="p-4 space-y-4">
+                        ${stage.subsections.map((sub, subIdx) => `
+                            <div class="space-y-2">
+                                <div class="text-[11px] font-extrabold text-dswd-blue uppercase tracking-wider">
+                                    ${escapeHtml(sub.title)}
+                                </div>
+                                <div class="space-y-2">
+                                    ${sub.tasks.map((t, tIdx) => `
+                                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center p-2.5 rounded-xl border border-slate-200 bg-slate-50/50">
+                                            <div class="md:col-span-6">
+                                                <input
+                                                    type="text"
+                                                    value="${escapeHtml(t.label)}"
+                                                    oninput="updateChecklistTaskField(${sIdx}, ${subIdx}, ${tIdx}, 'label', this.value)"
+                                                    class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-dswd-blue focus:outline-none"
+                                                    placeholder="Task description"
+                                                >
+                                            </div>
+                                            <div class="md:col-span-3">
+                                                <input
+                                                    type="text"
+                                                    value="${escapeHtml(t.role || '')}"
+                                                    oninput="updateChecklistTaskField(${sIdx}, ${subIdx}, ${tIdx}, 'role', this.value)"
+                                                    class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs text-slate-700 focus:ring-2 focus:ring-dswd-blue focus:outline-none"
+                                                    placeholder="Responsible Role"
+                                                >
+                                            </div>
+                                            <div class="md:col-span-2">
+                                                <input
+                                                    type="text"
+                                                    value="${escapeHtml(t.annex || '')}"
+                                                    oninput="updateChecklistTaskField(${sIdx}, ${subIdx}, ${tIdx}, 'annex', this.value)"
+                                                    class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs text-slate-700 focus:ring-2 focus:ring-dswd-blue focus:outline-none"
+                                                    placeholder="Annex / Tag"
+                                                >
+                                            </div>
+                                            <div class="md:col-span-1 flex justify-end">
+                                                <button
+                                                    type="button"
+                                                    onclick="deleteChecklistTask(${sIdx}, ${subIdx}, ${tIdx})"
+                                                    title="Delete task"
+                                                    class="px-2.5 py-1.5 text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg transition"
+                                                >
+                                                    <i class="fa-solid fa-trash-can"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.onload = function() {
+            renderPersonnelList();
+        };
+    </script>
+</body>
+</html>
