@@ -418,7 +418,36 @@ function doGet(e) {
         const DEFAULT_PUBLISHED_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTu3sNNA1qLy4AYdS-xj2U9st5hoBlqSdYUHtKftK7pwM5s8ANmB6q-PlyksGpv-Q/pub?output=csv';
         const CONFIG_STORAGE_KEY = 'wifey_cos_gdrive_config_v1';
         const LOCAL_BACKUP_STORAGE_KEY = 'wifey_cos_records_backup_v1';
-// ... existing code ... -->
+
+        const ONBOARDING_STEPS = [
+            { id: 'p1_1', phase: 1, label: 'Receive deliberation & COS approval documents' },
+            { id: 'p1_2', phase: 1, label: 'Prepare Contract of Service / Job Order & Annex A check' },
+            { id: 'p2_1', phase: 2, label: 'Conduct Day 1 orientation & assign supervisor/buddy' },
+            { id: 'p2_2', phase: 2, label: 'Issue workstation access, ID & DTR/attendance setup' },
+            { id: 'p3_1', phase: 3, label: 'Transmit complete 201 file & CCEF documents' },
+            { id: 'p3_2', phase: 3, label: 'Verify first-month payroll & deliverables clearance' }
+        ];
+
+        let personnelList = [
+            {
+                id: 'cos_sample_1',
+                name: 'Dela Cruz, Juan A.',
+                position: 'Social Welfare Officer II',
+                division: 'Promotive Services Division',
+                area: 'Field Office Caraga',
+                category: 'New Entrant',
+                assignmentType: 'FO-based',
+                assumptionDate: '2026-03-02',
+                coordinator: 'Sheena-Mae V. Mate',
+                supervisor: 'Archie D. Turtur',
+                buddy: 'Emelyn L. Mintal',
+                tasks: { p1_1: true, p1_2: true, p2_1: true }
+            }
+        ];
+
+        let currentFilter = 'all';
+        let isSyncing = false;
+
         let gdriveConfig = {
             webhookUrl: DEFAULT_GDRIVE_WEBHOOK_URL,
             fileName: 'DSWD_COS_Tracker_DB.json',
@@ -429,7 +458,61 @@ function doGet(e) {
             autoSync: true,
             lastSyncedAt: ''
         };
-// ... existing code ... -->
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.className = 'fixed bottom-5 right-5 z-[60] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border max-w-sm ' + (
+                type === 'error' ? 'bg-rose-700 border-rose-500' :
+                type === 'success' ? 'bg-emerald-700 border-emerald-500' :
+                'bg-slate-900 border-slate-700'
+            );
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        function updateDriveStatusUI() {
+            const badge = document.getElementById('gdrive-status-badge');
+            const label = document.getElementById('gdrive-status-text');
+            if (!badge || !label) return;
+            if (isSyncing) {
+                badge.className = 'no-print bg-amber-900/90 text-amber-200 border border-amber-400/50 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer';
+                label.textContent = 'Syncing...';
+                return;
+            }
+            if (gdriveConfig.webhookUrl) {
+                badge.className = 'no-print bg-emerald-900/90 hover:bg-emerald-800 text-emerald-200 border border-emerald-400/50 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer';
+                label.textContent = gdriveConfig.spreadsheetUrlOrId ? 'GDrive + Sheet: Connected' : 'GDrive: Connected';
+            } else {
+                badge.className = 'no-print bg-blue-950/90 hover:bg-blue-900 text-amber-200 border border-amber-400/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer';
+                label.textContent = 'GDrive / Sheet: Setup';
+            }
+        }
+
+        function loadSavedConfig() {
+            try {
+                const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    gdriveConfig = {
+                        ...gdriveConfig,
+                        ...parsed,
+                        webhookUrl: (parsed.webhookUrl || DEFAULT_GDRIVE_WEBHOOK_URL || '').trim(),
+                        spreadsheetUrlOrId: (parsed.spreadsheetUrlOrId || DEFAULT_GSHEET_URL_OR_ID || '').trim(),
+                        sheetTabName: (parsed.sheetTabName || DEFAULT_GSHEET_TAB_NAME || 'COS_Onboarding_DB').trim(),
+                        publishedCsvUrl: (parsed.publishedCsvUrl || DEFAULT_PUBLISHED_CSV_URL || '').trim()
+                    };
+                }
+            } catch (err) {
+                console.error('Failed to load saved config:', err);
+            }
+            updateDriveStatusUI();
+        }
+
         function persistConfigLocally() {
             try {
                 localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(gdriveConfig));
@@ -575,4 +658,554 @@ function doGet(e) {
                 showToast('Could not export Code.gs.', 'error');
             }
         }
-// ... existing code ... -->
+
+        function getCompletedCount(person) {
+            const tasks = (person && person.tasks) || {};
+            return ONBOARDING_STEPS.filter(step => Boolean(tasks[step.id])).length;
+        }
+
+        function getPhaseBucket(person) {
+            const done = getCompletedCount(person);
+            if (done >= ONBOARDING_STEPS.length) return 'done';
+            if (done <= 2) return 'prep';
+            return 'active';
+        }
+
+        function updateSummaryStats() {
+            const totalEl = document.getElementById('stat-total');
+            const p1El = document.getElementById('stat-p1');
+            const p23El = document.getElementById('stat-p23');
+            const doneEl = document.getElementById('stat-done');
+
+            let p1 = 0;
+            let p23 = 0;
+            let done = 0;
+
+            for (const p of personnelList) {
+                const bucket = getPhaseBucket(p);
+                if (bucket === 'prep') p1++;
+                else if (bucket === 'active') p23++;
+                else if (bucket === 'done') done++;
+            }
+
+            if (totalEl) totalEl.textContent = String(personnelList.length);
+            if (p1El) p1El.textContent = String(p1);
+            if (p23El) p23El.textContent = String(p23);
+            if (doneEl) doneEl.textContent = String(done);
+        }
+
+        function setFilter(filterName) {
+            currentFilter = filterName || 'all';
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-filter') === currentFilter;
+                btn.className = isActive
+                    ? 'filter-btn bg-dswd-blue text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer'
+                    : 'filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer';
+            });
+            renderPersonnelList();
+        }
+
+        function toggleStep(personId, stepId) {
+            const person = personnelList.find(p => p.id === personId);
+            if (!person) return;
+            person.tasks = person.tasks || {};
+            person.tasks[stepId] = !Boolean(person.tasks[stepId]);
+            persistConfigLocally();
+            renderPersonnelList();
+            renderDatabaseTable();
+            if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
+                syncToGoogleDrive(true);
+            }
+        }
+
+        function renderPersonnelList() {
+            updateSummaryStats();
+            const container = document.getElementById('personnel-list');
+            const emptyState = document.getElementById('empty-state');
+            const searchInput = document.getElementById('search-input');
+            const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+            const filtered = personnelList.filter(p => {
+                const bucket = getPhaseBucket(p);
+                const matchesFilter = currentFilter === 'all' || bucket === currentFilter;
+                if (!matchesFilter) return false;
+                if (!query) return true;
+                const haystack = [
+                    p.name, p.position, p.division, p.area, p.category,
+                    p.assignmentType, p.coordinator, p.supervisor, p.buddy
+                ].filter(Boolean).join(' ').toLowerCase();
+                return haystack.includes(query);
+            });
+
+            if (!container) return;
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                return;
+            }
+
+            if (emptyState) emptyState.classList.add('hidden');
+
+            container.innerHTML = filtered.map(person => {
+                const doneCount = getCompletedCount(person);
+                const totalSteps = ONBOARDING_STEPS.length;
+                const pct = Math.round((doneCount / totalSteps) * 100);
+
+                const stepsHtml = ONBOARDING_STEPS.map(step => {
+                    const checked = Boolean(person.tasks && person.tasks[step.id]);
+                    return `
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl border ${checked ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'} cursor-pointer transition">
+                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleStep('${person.id}', '${step.id}')" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-dswd-blue focus:ring-dswd-blue cursor-pointer">
+                            <span class="text-xs leading-snug ${checked ? 'line-through text-slate-500' : 'text-slate-700 font-medium'}">
+                                <strong class="text-dswd-blue">P${step.phase}:</strong> ${step.label}
+                            </span>
+                        </label>
+                    `;
+                }).join('');
+
+                return `
+                    <article class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="text-base font-extrabold text-slate-900">${person.name || 'Unnamed'}</h3>
+                                    <span class="bg-blue-50 text-dswd-blue text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-blue-200">${person.position || 'COS Personnel'}</span>
+                                    <span class="bg-slate-100 text-slate-600 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">${person.category || 'New Entrant'}</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-1">
+                                    ${person.division || 'N/A'} • ${person.area || 'N/A'} • Assumption: <strong>${person.assumptionDate || 'TBD'}</strong>
+                                </p>
+                                <p class="text-[11px] text-slate-400 mt-0.5">
+                                    Coordinator: ${person.coordinator || '-'} | Supervisor: ${person.supervisor || '-'} | Buddy: ${person.buddy || '-'}
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-2 self-start md:self-center">
+                                <div class="text-right mr-2">
+                                    <div class="text-xs font-extrabold text-dswd-blue">${doneCount}/${totalSteps} (${pct}%)</div>
+                                    <div class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden mt-1">
+                                        <div class="h-full bg-emerald-500 transition-all" style="width: ${pct}%"></div>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="openEditModal('${person.id}')" class="no-print px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                                    <i class="fa-solid fa-pen"></i> Edit
+                                </button>
+                                <button type="button" onclick="deletePerson('${person.id}')" class="no-print px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                            ${stepsHtml}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function openAddModal() {
+            const modal = document.getElementById('cos-modal');
+            const title = document.getElementById('cos-modal-title');
+            const form = document.getElementById('cos-form');
+            const editId = document.getElementById('cos-edit-id');
+            if (form) form.reset();
+            if (editId) editId.value = '';
+            if (title) title.textContent = 'Add COS Hire';
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.style.display = 'flex';
+            }
+            const nameInput = document.getElementById('cos-name');
+            if (nameInput) setTimeout(() => nameInput.focus(), 50);
+        }
+
+        function openEditModal(personId) {
+            const person = personnelList.find(p => p.id === personId);
+            if (!person) return;
+            const modal = document.getElementById('cos-modal');
+            const title = document.getElementById('cos-modal-title');
+            if (title) title.textContent = 'Edit COS Hire';
+            document.getElementById('cos-edit-id').value = person.id;
+            document.getElementById('cos-name').value = person.name || '';
+            document.getElementById('cos-position').value = person.position || '';
+            document.getElementById('cos-division').value = person.division || '';
+            document.getElementById('cos-area').value = person.area || '';
+            document.getElementById('cos-category').value = person.category || 'New Entrant';
+            document.getElementById('cos-assignment').value = person.assignmentType || 'FO-based';
+            document.getElementById('cos-assumption').value = person.assumptionDate || '';
+            document.getElementById('cos-coordinator').value = person.coordinator || '';
+            document.getElementById('cos-supervisor').value = person.supervisor || '';
+            document.getElementById('cos-buddy').value = person.buddy || '';
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.style.display = 'flex';
+            }
+        }
+
+        function closeCosModal() {
+            const modal = document.getElementById('cos-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.style.display = 'none';
+            }
+        }
+
+        function handleCosSubmit(event) {
+            event.preventDefault();
+            try {
+                const editId = (document.getElementById('cos-edit-id').value || '').trim();
+                const name = (document.getElementById('cos-name').value || '').trim();
+                const position = (document.getElementById('cos-position').value || '').trim();
+
+                if (!name || !position) {
+                    showToast('Please enter Full Name and Position.', 'error');
+                    return;
+                }
+
+                const recordData = {
+                    name,
+                    position,
+                    division: (document.getElementById('cos-division').value || '').trim(),
+                    area: (document.getElementById('cos-area').value || '').trim(),
+                    category: document.getElementById('cos-category').value || 'New Entrant',
+                    assignmentType: document.getElementById('cos-assignment').value || 'FO-based',
+                    assumptionDate: document.getElementById('cos-assumption').value || '',
+                    coordinator: (document.getElementById('cos-coordinator').value || '').trim(),
+                    supervisor: (document.getElementById('cos-supervisor').value || '').trim(),
+                    buddy: (document.getElementById('cos-buddy').value || '').trim()
+                };
+
+                if (editId) {
+                    const idx = personnelList.findIndex(p => p.id === editId);
+                    if (idx !== -1) {
+                        personnelList[idx] = {
+                            ...personnelList[idx],
+                            ...recordData
+                        };
+                        showToast(`Updated COS record: ${name}`, 'success');
+                    }
+                } else {
+                    const newRecord = {
+                        id: `cos_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                        ...recordData,
+                        tasks: {}
+                    };
+                    personnelList.unshift(newRecord);
+                    showToast(`Added COS hire: ${name}`, 'success');
+                }
+
+                persistConfigLocally();
+                closeCosModal();
+                renderPersonnelList();
+                if (typeof renderDatabaseTable === 'function') renderDatabaseTable();
+
+                if (gdriveConfig.autoSync && gdriveConfig.webhookUrl && typeof syncToGoogleDrive === 'function') {
+                    syncToGoogleDrive(true);
+                }
+            } catch (err) {
+                console.error('Error saving COS record:', err);
+                showToast('Error saving COS record.', 'error');
+            }
+        }
+
+        function deletePerson(personId) {
+            const idx = personnelList.findIndex(p => p.id === personId);
+            if (idx === -1) return;
+            const removed = personnelList[idx];
+            personnelList.splice(idx, 1);
+            persistConfigLocally();
+            renderPersonnelList();
+            if (typeof renderDatabaseTable === 'function') renderDatabaseTable();
+            showToast(`Removed ${removed.name || 'COS record'}.`, 'info');
+            if (gdriveConfig.autoSync && gdriveConfig.webhookUrl && typeof syncToGoogleDrive === 'function') {
+                syncToGoogleDrive(true);
+            }
+        }
+
+        function openDatabaseModal() {
+            const modal = document.getElementById('db-modal');
+            if (typeof renderDatabaseTable === 'function') renderDatabaseTable();
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.style.display = 'flex';
+            }
+        }
+
+        function closeDatabaseModal() {
+            const modal = document.getElementById('db-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.style.display = 'none';
+            }
+        }
+
+        function openDriveSettingsModal() {
+            const modal = document.getElementById('gdrive-modal');
+            const wEl = document.getElementById('gdrive-webhook-url');
+            const fEl = document.getElementById('gdrive-file-name');
+            const dEl = document.getElementById('gdrive-folder-name');
+            const sEl = document.getElementById('gsheet-id-or-url');
+            const tEl = document.getElementById('gsheet-tab-name');
+            const aEl = document.getElementById('gdrive-auto-sync');
+            if (wEl) wEl.value = gdriveConfig.webhookUrl || '';
+            if (fEl) fEl.value = gdriveConfig.fileName || 'DSWD_COS_Tracker_DB.json';
+            if (dEl) dEl.value = gdriveConfig.folderName || 'DSWD COS Onboarding';
+            if (sEl) sEl.value = gdriveConfig.spreadsheetUrlOrId || '';
+            if (tEl) tEl.value = gdriveConfig.sheetTabName || 'COS_Onboarding_DB';
+            if (aEl) aEl.checked = Boolean(gdriveConfig.autoSync);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.style.display = 'flex';
+            }
+        }
+
+        function closeDriveSettingsModal() {
+            const modal = document.getElementById('gdrive-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.style.display = 'none';
+            }
+        }
+
+        function buildSheetRowsFromPersonnel() {
+            try {
+                const headers = [
+                    'Record ID', 'Full Name', 'Position', 'Division', 'Area',
+                    'Category', 'Deployment Type', 'Coordinator', 'Supervisor',
+                    'Peer Buddy', 'Assumption Date', 'Completed Steps', 'Updated At'
+                ];
+                const updatedAt = new Date().toISOString();
+                const list = Array.isArray(personnelList) ? personnelList : [];
+                const rows = [headers];
+                for (const p of list) {
+                    rows.push([
+                        p.id || '',
+                        p.name || '',
+                        p.position || '',
+                        p.division || '',
+                        p.area || '',
+                        p.category || '',
+                        p.assignmentType || '',
+                        p.coordinator || '',
+                        p.supervisor || '',
+                        p.buddy || '',
+                        p.assumptionDate || '',
+                        `${getCompletedCount(p)}/${ONBOARDING_STEPS.length}`,
+                        updatedAt
+                    ]);
+                }
+                return rows;
+            } catch (err) {
+                console.error('Error building sheet rows:', err);
+                return [];
+            }
+        }
+
+        function renderDatabaseTable() {
+            const tbody = document.getElementById('db-table-body');
+            if (!tbody) return;
+            const list = Array.isArray(personnelList) ? personnelList : [];
+            if (list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-slate-400">No records in database.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = list.map(p => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-2.5 font-bold text-slate-800">${p.name || ''}</td>
+                    <td class="p-2.5 text-slate-600">${p.position || ''}</td>
+                    <td class="p-2.5 text-slate-600">${p.division || ''} / ${p.area || ''}</td>
+                    <td class="p-2.5 text-slate-600">${p.assumptionDate || 'TBD'}</td>
+                    <td class="p-2.5 font-bold text-dswd-blue">${getCompletedCount(p)}/${ONBOARDING_STEPS.length}</td>
+                    <td class="p-2.5 text-right whitespace-nowrap">
+                        <button type="button" onclick="closeDatabaseModal(); openEditModal('${p.id}');" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold mr-1 cursor-pointer">Edit</button>
+                        <button type="button" onclick="deletePerson('${p.id}');" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold cursor-pointer">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function syncToGoogleDrive(silent = false) {
+            const webhook = (gdriveConfig.webhookUrl || '').trim();
+            if (!webhook) {
+                if (!silent) showToast('Configure Apps Script Web App URL first.', 'error');
+                return false;
+            }
+            if (isSyncing) return false;
+            isSyncing = true;
+            updateDriveStatusUI();
+            try {
+                const payload = {
+                    action: 'save',
+                    fileName: gdriveConfig.fileName || 'DSWD_COS_Tracker_DB.json',
+                    folderName: gdriveConfig.folderName || '',
+                    spreadsheetUrl: gdriveConfig.spreadsheetUrlOrId || '',
+                    sheetTabName: gdriveConfig.sheetTabName || 'COS_Onboarding_DB',
+                    sheetRows: buildSheetRowsFromPersonnel(),
+                    data: {
+                        savedAt: new Date().toISOString(),
+                        personnel: personnelList
+                    }
+                };
+                const res = await fetch(webhook, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const result = await res.json();
+                if (result && result.ok === false) {
+                    throw new Error(result.error || 'Sync failed');
+                }
+                gdriveConfig.lastSyncedAt = new Date().toISOString();
+                persistConfigLocally();
+                if (!silent) showToast('Synced COS records to Google Drive & Sheet.', 'success');
+                return true;
+            } catch (err) {
+                console.error('Drive sync error:', err);
+                if (!silent) showToast('Sync error: ' + err.message, 'error');
+                return false;
+            } finally {
+                isSyncing = false;
+                updateDriveStatusUI();
+            }
+        }
+
+        async function loadFromGoogleDrive(silent = false) {
+            const webhook = (gdriveConfig.webhookUrl || '').trim();
+            if (!webhook) {
+                if (!silent) showToast('Configure Apps Script Web App URL first.', 'error');
+                return false;
+            }
+            isSyncing = true;
+            updateDriveStatusUI();
+            try {
+                const params = new URLSearchParams({
+                    fileName: gdriveConfig.fileName || 'DSWD_COS_Tracker_DB.json',
+                    folderName: gdriveConfig.folderName || ''
+                });
+                const sep = webhook.includes('?') ? '&' : '?';
+                const res = await fetch(`${webhook}${sep}${params.toString()}`, { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const result = await res.json();
+                if (result && result.ok && result.found && result.data && Array.isArray(result.data.personnel)) {
+                    personnelList = result.data.personnel;
+                    persistConfigLocally();
+                    renderPersonnelList();
+                    renderDatabaseTable();
+                    if (!silent) showToast(`Loaded ${personnelList.length} COS record(s) from Google Drive.`, 'success');
+                    return true;
+                }
+                if (!silent) showToast('No saved Drive file found yet.', 'info');
+                return false;
+            } catch (err) {
+                console.error('Drive load error:', err);
+                if (!silent) showToast('Failed to load from Drive: ' + err.message, 'error');
+                return false;
+            } finally {
+                isSyncing = false;
+                updateDriveStatusUI();
+            }
+        }
+
+        async function saveDriveSettingsAndSync() {
+            const wEl = document.getElementById('gdrive-webhook-url');
+            const fEl = document.getElementById('gdrive-file-name');
+            const dEl = document.getElementById('gdrive-folder-name');
+            const sEl = document.getElementById('gsheet-id-or-url');
+            const tEl = document.getElementById('gsheet-tab-name');
+            const aEl = document.getElementById('gdrive-auto-sync');
+
+            gdriveConfig.webhookUrl = (wEl ? wEl.value : '').trim();
+            gdriveConfig.fileName = (fEl ? fEl.value : 'DSWD_COS_Tracker_DB.json').trim() || 'DSWD_COS_Tracker_DB.json';
+            gdriveConfig.folderName = (dEl ? dEl.value : '').trim();
+            gdriveConfig.spreadsheetUrlOrId = (sEl ? sEl.value : '').trim();
+            gdriveConfig.sheetTabName = (tEl ? tEl.value : 'COS_Onboarding_DB').trim() || 'COS_Onboarding_DB';
+            gdriveConfig.autoSync = Boolean(aEl ? aEl.checked : true);
+
+            persistConfigLocally();
+            updateDriveStatusUI();
+            closeDriveSettingsModal();
+            if (gdriveConfig.webhookUrl) {
+                await syncToGoogleDrive(false);
+            } else {
+                showToast('Settings saved locally.', 'info');
+            }
+        }
+
+        function exportCsv() {
+            const rows = buildSheetRowsFromPersonnel();
+            if (!rows.length) {
+                showToast('No data to export.', 'info');
+                return;
+            }
+            const csv = rows.map(r => r.map(val => `"${String(val ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'DSWD_COS_Tracker.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Exported CSV.', 'success');
+        }
+
+        function exportJsonBackup() {
+            const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), personnel: personnelList }, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'DSWD_COS_Tracker_Backup.json';
+            document.body.removeChild ? null : null;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Exported JSON backup.', 'success');
+        }
+
+        function importJsonBackup(event) {
+            const file = event && event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(String(e.target.result || '{}'));
+                    const list = Array.isArray(parsed) ? parsed : parsed.personnel;
+                    if (!Array.isArray(list)) {
+                        showToast('Invalid JSON backup structure.', 'error');
+                        return;
+                    }
+                    personnelList = list;
+                    persistConfigLocally();
+                    renderPersonnelList();
+                    renderDatabaseTable();
+                    showToast(`Restored ${personnelList.length} COS record(s).`, 'success');
+                    if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
+                        syncToGoogleDrive(true);
+                    }
+                } catch (err) {
+                    console.error('Restore JSON error:', err);
+                    showToast('Failed to parse JSON file.', 'error');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (typeof loadSavedConfig === 'function') loadSavedConfig();
+            if (typeof loadLocalBackupRecords === 'function') loadLocalBackupRecords();
+            renderPersonnelList();
+            if (typeof renderDatabaseTable === 'function') renderDatabaseTable();
+            if (gdriveConfig.webhookUrl && typeof loadFromGoogleDrive === 'function') {
+                await loadFromGoogleDrive(true);
+            } else if (typeof loadFromPublishedCsvBackup === 'function') {
+                await loadFromPublishedCsvBackup(true);
+            }
+        });
+    </script>
+</body>
+</html>
