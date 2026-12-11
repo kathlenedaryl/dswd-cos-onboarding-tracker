@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WIFEY TRACKER APP • COS Onboarding & Drive/Sheet Sync</title>
+    <title>WIFEY TRACKER APP • DSWD FO Caraga COS Onboarding &amp; 2026 Requirements</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -47,13 +47,13 @@
                 <div>
                     <div class="flex items-center gap-2 flex-wrap">
                         <h1 class="text-base sm:text-lg font-extrabold tracking-tight">WIFEY TRACKER APP</h1>
-                        <span class="bg-dswd-red text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">COS &amp; Drive Sync</span>
+                        <span class="bg-dswd-red text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">COS RAO 00003 &amp; 2026 Annex A</span>
                         <button type="button" onclick="openDriveSettingsModal()" id="gdrive-status-badge" class="no-print bg-blue-950/90 hover:bg-blue-900 text-amber-200 border border-amber-400/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer">
                             <i class="fa-brands fa-google-drive text-dswd-yellow"></i>
                             <span id="gdrive-status-text">GDrive / Sheet: Setup</span>
                         </button>
                     </div>
-                    <p class="text-xs text-blue-100">Online COS Onboarding Tracker • Google Drive &amp; Google Sheet Auto-Save</p>
+                    <p class="text-xs text-blue-100">DSWD FO Caraga COS Onboarding Guidelines • 2026 Requirements • Drive &amp; Sheet Sync</p>
                 </div>
             </div>
 
@@ -91,12 +91,12 @@
             <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
                 <p class="text-xs font-bold uppercase text-slate-500">Phase 1: Prep</p>
                 <p id="stat-p1" class="text-2xl sm:text-3xl font-extrabold text-sky-600 mt-1">0</p>
-                <p class="text-xs text-slate-400 mt-1">Pre-1st day &amp; contracts</p>
+                <p class="text-xs text-slate-400 mt-1">Pre-1st day &amp; requirements</p>
             </div>
             <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
                 <p class="text-xs font-bold uppercase text-slate-500">Phase 2 &amp; 3</p>
                 <p id="stat-p23" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</p>
-                <p class="text-xs text-slate-400 mt-1">Induction, 201 &amp; payroll</p>
+                <p class="text-xs text-slate-400 mt-1">Induction, CCEF, 201 &amp; payroll</p>
             </div>
             <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
                 <p class="text-xs font-bold uppercase text-slate-500">Completed</p>
@@ -115,7 +115,7 @@
             </div>
             <div class="relative w-full sm:w-80">
                 <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                <input type="text" id="search-input" oninput="renderPersonnelList()" placeholder="Search name, position, division..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                <input type="text" id="search-input" oninput="renderPersonnelList()" placeholder="Search name, position, division, status..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
             </div>
         </section>
 
@@ -159,20 +159,30 @@
                         <input type="text" id="cos-area" placeholder="e.g. Field Office Caraga / Agusan del Norte" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
                     </div>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block font-bold text-slate-700 mb-1">Category</label>
+                        <label class="block font-bold text-slate-700 mb-1">Hiring Status Category</label>
                         <select id="cos-category" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none bg-white">
-                            <option value="New Entrant">New Entrant</option>
-                            <option value="Re-hire / Renewal">Re-hire / Renewal</option>
-                            <option value="Transfer">Transfer</option>
+                            <option value="Newly Hired">Newly Hired</option>
+                            <option value="Returnee">Returnee</option>
                         </select>
                     </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Offer / Onboarding Status</label>
+                        <select id="cos-status" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none bg-white">
+                            <option value="Pending">Pending</option>
+                            <option value="Accepted">Accepted</option>
+                            <option value="Declined">Declined</option>
+                            <option value="Rescinded">Rescinded</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block font-bold text-slate-700 mb-1">Deployment Type</label>
                         <select id="cos-assignment" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none bg-white">
                             <option value="FO-based">FO-based</option>
-                            <option value="Field / SWADT">Field / SWADT</option>
+                            <option value="Field-based">Field-based</option>
                         </select>
                     </div>
                     <div>
@@ -182,11 +192,11 @@
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                        <label class="block font-bold text-slate-700 mb-1">Coordinator</label>
+                        <label class="block font-bold text-slate-700 mb-1">Onboarding Coordinator</label>
                         <input type="text" id="cos-coordinator" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-700 mb-1">Supervisor</label>
+                        <label class="block font-bold text-slate-700 mb-1">Immediate Supervisor</label>
                         <input type="text" id="cos-supervisor" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
                     </div>
                     <div>
@@ -208,7 +218,7 @@
             <div class="bg-dswd-blue text-white px-5 py-4 flex items-center justify-between">
                 <div>
                     <h2 class="font-bold text-base">COS Onboarding Master Database</h2>
-                    <p class="text-xs text-blue-100">Synced with Google Drive &amp; Google Sheets</p>
+                    <p class="text-xs text-blue-100">Synced with Google Drive &amp; Google Sheets (Last-In at Bottom Row)</p>
                 </div>
                 <button type="button" onclick="closeDatabaseModal()" class="text-blue-100 hover:text-white text-lg cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             </div>
@@ -243,9 +253,10 @@
                         <tr class="bg-slate-100 text-slate-600 uppercase border-b border-slate-200">
                             <th class="p-2.5">Name</th>
                             <th class="p-2.5">Position</th>
-                            <th class="p-2.5">Division / Area</th>
+                            <th class="p-2.5">Status</th>
                             <th class="p-2.5">Assumption</th>
                             <th class="p-2.5">Steps</th>
+                            <th class="p-2.5">2026 Reqs</th>
                             <th class="p-2.5 text-right">Actions</th>
                         </tr>
                     </thead>
@@ -300,7 +311,7 @@
                     <input type="checkbox" id="gdrive-auto-sync" checked class="h-4 w-4 rounded border-slate-300 text-dswd-blue focus:ring-dswd-blue">
                     <div>
                         <div class="font-bold text-slate-700 text-xs">Auto-save to Google Drive &amp; Google Sheet whenever records change</div>
-                        <div class="text-[11px] text-slate-500">Automatically syncs updates after adding, editing, deleting, or checking steps.</div>
+                        <div class="text-[11px] text-slate-500">Automatically syncs updates after adding, editing, deleting, or checking steps/requirements.</div>
                     </div>
                 </label>
 
@@ -422,12 +433,40 @@ function doGet(e) {
         const LOCAL_BACKUP_STORAGE_KEY = 'wifey_cos_records_backup_v1';
 
         const ONBOARDING_STEPS = [
-            { id: 'p1_1', phase: 1, label: 'Receive deliberation & COS approval documents' },
-            { id: 'p1_2', phase: 1, label: 'Prepare Contract of Service / Job Order & Annex A check' },
-            { id: 'p2_1', phase: 2, label: 'Conduct Day 1 orientation & assign supervisor/buddy' },
-            { id: 'p2_2', phase: 2, label: 'Issue workstation access, ID & DTR/attendance setup' },
-            { id: 'p3_1', phase: 3, label: 'Transmit complete 201 file & CCEF documents' },
-            { id: 'p3_2', phase: 3, label: 'Verify first-month payroll & deliverables clearance' }
+            { id: 'p1_1', phase: 1, label: 'Assign HRPPMS Onboarding Coordinator & update database (within 3 working days)' },
+            { id: 'p1_2', phase: 1, label: 'Send job offer, Annex A checklist & HR orientation schedule; track acceptance/3-day follow-up' },
+            { id: 'p1_3', phase: 1, label: 'Post notice (MyPortal/IRIS/bulletin) & notify RICTMS, HRWS, LDS, Admin, ODSU & PMS focal' },
+            { id: 'p1_4', phase: 1, label: 'Prepare Onboarding Kit (Annexes B–F + eval link), conduct HR orientation & check Annex A (Annex H/I)' },
+            { id: 'p1_5', phase: 1, label: 'Route contract (complete signatures within 7 working days), PAS (MyPortal/IDs/biometric) & LDS (DIVA within 10 working days)' },
+            { id: 'p2_1', phase: 2, label: 'Report/endorse to ODSU, sign Certificate of Assumption to Duty (Annex E) & submit to HRPPMS' },
+            { id: 'p2_2', phase: 2, label: 'Set Office/Division/Individual performance targets (within 5 working days), coaching/mentoring & Peer Buddy support' },
+            { id: 'p3_1', phase: 3, label: 'Submit CCEF (Commitment Phase) + Rating Guide (within 5 working days of assumption) & Onboarding Evaluation (Annex G)' },
+            { id: 'p3_2', phase: 3, label: 'Endorse to PAS for payroll inclusion & 201 file transmittal (within 15 working days from complete reqs + signed/notarized contract)' },
+            { id: 'p3_3', phase: 3, label: 'HRWS Welcome Banner issued & posted (1st to 2nd month)' }
+        ];
+
+        const COS_REQUIREMENTS_2026 = [
+            // SET A (Items 1 - 16)
+            { id: 'req_a01', set: 'A', label: '1. Contract of Employment (2 original copies; facilitated at office upon complete requirements)' },
+            { id: 'req_a02', set: 'A', label: '2. Form 212 PDS (revised 2026, notarized + WES + passport-size photo, 1 original copy; check before notarizing & print back-to-back)' },
+            { id: 'req_a03', set: 'A', label: '3. Work Experience Sheet (1 original copy)' },
+            { id: 'req_a04', set: 'A', label: '4. Authenticated/Original Transcript of Records & Original Diploma (if applicable)' },
+            { id: 'req_a05', set: 'A', label: '5. CSC / RA 1080 valid license photocopy (if applicable)' },
+            { id: 'req_a06', set: 'A', label: '6. Medical Certificate (CSC Form 211, 1 original) + Chest X-Ray, Drug Test, Blood Type & Hepa B original lab results' },
+            { id: 'req_a07', set: 'A', label: '7. PSA Birth Certificate (1 colored photocopy)' },
+            { id: 'req_a08', set: 'A', label: '8. PSA Marriage Certificate (1 colored photocopy, if applicable)' },
+            { id: 'req_a09', set: 'A', label: '9. NBI Clearance (1 original copy; include OR photocopy if HIT)' },
+            { id: 'req_a10', set: 'A', label: '10. Police Clearance (1 original copy)' },
+            { id: 'req_a11', set: 'A', label: '11. PhilHealth MDR or current quarter OR photocopy' },
+            { id: 'req_a12', set: 'A', label: '12. Pag-IBIG ID or Member’s Data Form (MDF) photocopy' },
+            { id: 'req_a13', set: 'A', label: '13. SSS ID or SSS Form E-1 photocopy' },
+            { id: 'req_a14', set: 'A', label: '14. Clearance Certificate from previous employer (original for verification, if applicable)' },
+            { id: 'req_a15', set: 'A', label: '15. Registered Social Worker ID / Certificate of Renewal (authenticated, if applicable)' },
+            { id: 'req_a16', set: 'A', label: '16. 1 Blue Clearbook (Long)' },
+            // SET B (Items 17 - 19)
+            { id: 'req_b17', set: 'B', label: '17. BIR Certification: BIR Form 1901 (1 photocopy) + Annex A1 (1 original); Butuan RDO registration/update with signed Job Offer' },
+            { id: 'req_b18', set: 'B', label: '18. LBP Certification / Payroll or Savings ATM Card photocopy (Landbank Butuan City Branch or HRPPMS endorsement before HR orientation)' },
+            { id: 'req_b19', set: 'B', label: '19. SWEAP Membership Form (HR Welfare / HR Orientation)' }
         ];
 
         let personnelList = [
@@ -437,13 +476,15 @@ function doGet(e) {
                 position: 'Social Welfare Officer II',
                 division: 'Promotive Services Division',
                 area: 'Field Office Caraga',
-                category: 'New Entrant',
+                category: 'Newly Hired',
+                status: 'Accepted',
                 assignmentType: 'FO-based',
                 assumptionDate: '2026-03-02',
                 coordinator: 'Sheena-Mae V. Mate',
                 supervisor: 'Archie D. Turtur',
                 buddy: 'Emelyn L. Mintal',
-                tasks: { p1_1: true, p1_2: true, p2_1: true }
+                tasks: { p1_1: true, p1_2: true, p1_3: true, p2_1: true },
+                reqs: { req_a02: true, req_a07: true, req_a09: true, req_a16: true }
             }
         ];
 
@@ -535,7 +576,13 @@ function doGet(e) {
                 if (!raw) return false;
                 const parsed = JSON.parse(raw);
                 if (Array.isArray(parsed.personnel) && parsed.personnel.length > 0) {
-                    personnelList = parsed.personnel;
+                    personnelList = parsed.personnel.map(p => ({
+                        ...p,
+                        status: p.status || 'Pending',
+                        category: p.category === 'New Entrant' ? 'Newly Hired' : (p.category || 'Newly Hired'),
+                        tasks: p.tasks || {},
+                        reqs: p.reqs || {}
+                    }));
                     return true;
                 }
             } catch (err) {
@@ -598,29 +645,35 @@ function doGet(e) {
                 const areaIdx = colIdx(['area', 'assignment area'], 4);
                 const catIdx = colIdx(['category'], 5);
                 const depIdx = colIdx(['deployment type', 'assignment'], 6);
+                const statusIdx = colIdx(['status', 'offer status'], -1);
                 const coordIdx = colIdx(['coordinator'], 7);
                 const supIdx = colIdx(['supervisor'], 8);
                 const buddyIdx = colIdx(['peer buddy', 'buddy'], 9);
                 const assumIdx = colIdx(['assumption date', 'assumption'], 10);
 
+                const existingById = new Map((personnelList || []).map(p => [p.id, p]));
                 const parsedRecords = [];
                 for (let r = 1; r < lines.length; r++) {
                     const cols = parseCsvLine(lines[r]);
                     const name = cols[nameIdx] || '';
                     if (!name) continue;
+                    const recId = cols[idIdx] || `cos_csv_${r}_${Date.now()}`;
+                    const prev = existingById.get(recId);
                     parsedRecords.push({
-                        id: cols[idIdx] || `cos_csv_${r}_${Date.now()}`,
+                        id: recId,
                         name,
                         position: cols[posIdx] || 'COS Personnel',
                         division: cols[divIdx] || '',
                         area: cols[areaIdx] || '',
-                        category: cols[catIdx] || 'New Entrant',
-                        assignmentType: cols[depIdx] || 'FO-based',
+                        category: cols[catIdx] || (prev && prev.category) || 'Newly Hired',
+                        assignmentType: cols[depIdx] || (prev && prev.assignmentType) || 'FO-based',
+                        status: (statusIdx !== -1 && cols[statusIdx]) || (prev && prev.status) || 'Pending',
                         coordinator: cols[coordIdx] || '',
                         supervisor: cols[supIdx] || '',
                         buddy: cols[buddyIdx] || '',
                         assumptionDate: cols[assumIdx] || '',
-                        tasks: {}
+                        tasks: (prev && prev.tasks) || {},
+                        reqs: (prev && prev.reqs) || {}
                     });
                 }
 
@@ -668,11 +721,29 @@ function doGet(e) {
             return ONBOARDING_STEPS.filter(step => Boolean(tasks[step.id])).length;
         }
 
+        function getReqCompletedCount(person) {
+            const reqs = (person && person.reqs) || {};
+            return COS_REQUIREMENTS_2026.filter(item => Boolean(reqs[item.id])).length;
+        }
+
         function getPhaseBucket(person) {
             const done = getCompletedCount(person);
             if (done >= ONBOARDING_STEPS.length) return 'done';
-            if (done <= 2) return 'prep';
+            if (done <= 4) return 'prep';
             return 'active';
+        }
+
+        function getStatusBadgeClass(status) {
+            switch (status) {
+                case 'Accepted':
+                    return 'bg-emerald-100 text-emerald-800 border-emerald-300';
+                case 'Declined':
+                    return 'bg-rose-100 text-rose-800 border-rose-300';
+                case 'Rescinded':
+                    return 'bg-amber-100 text-amber-800 border-amber-300';
+                default:
+                    return 'bg-slate-100 text-slate-700 border-slate-300';
+            }
         }
 
         function updateSummaryStats() {
@@ -722,6 +793,19 @@ function doGet(e) {
             }
         }
 
+        function toggleRequirement(personId, reqId) {
+            const person = personnelList.find(p => p.id === personId);
+            if (!person) return;
+            person.reqs = person.reqs || {};
+            person.reqs[reqId] = !Boolean(person.reqs[reqId]);
+            persistConfigLocally();
+            renderPersonnelList();
+            renderDatabaseTable();
+            if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
+                syncToGoogleDrive(true);
+            }
+        }
+
         function renderPersonnelList() {
             updateSummaryStats();
             const container = document.getElementById('personnel-list');
@@ -736,7 +820,7 @@ function doGet(e) {
                 if (!query) return true;
                 const haystack = [
                     p.name, p.position, p.division, p.area, p.category,
-                    p.assignmentType, p.coordinator, p.supervisor, p.buddy
+                    p.status, p.assignmentType, p.coordinator, p.supervisor, p.buddy
                 ].filter(Boolean).join(' ').toLowerCase();
                 return haystack.includes(query);
             });
@@ -756,6 +840,11 @@ function doGet(e) {
                 const totalSteps = ONBOARDING_STEPS.length;
                 const pct = Math.round((doneCount / totalSteps) * 100);
 
+                const reqDoneCount = getReqCompletedCount(person);
+                const totalReqs = COS_REQUIREMENTS_2026.length;
+                const reqPct = Math.round((reqDoneCount / totalReqs) * 100);
+                const statusVal = person.status || 'Pending';
+
                 const stepsHtml = ONBOARDING_STEPS.map(step => {
                     const checked = Boolean(person.tasks && person.tasks[step.id]);
                     return `
@@ -768,6 +857,18 @@ function doGet(e) {
                     `;
                 }).join('');
 
+                const reqsHtml = COS_REQUIREMENTS_2026.map(item => {
+                    const checked = Boolean(person.reqs && person.reqs[item.id]);
+                    return `
+                        <label class="flex items-start gap-2 p-2 rounded-lg border ${checked ? 'bg-sky-50/80 border-sky-200' : 'bg-white border-slate-200'} cursor-pointer transition">
+                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRequirement('${person.id}', '${item.id}')" class="mt-0.5 h-3.5 w-3.5 rounded border-slate-300 text-dswd-blue focus:ring-dswd-blue cursor-pointer">
+                            <span class="text-[11px] leading-snug ${checked ? 'line-through text-slate-500' : 'text-slate-700'}">
+                                <strong class="text-slate-800">[Set ${item.set}]</strong> ${item.label}
+                            </span>
+                        </label>
+                    `;
+                }).join('');
+
                 return `
                     <article class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3">
@@ -775,20 +876,25 @@ function doGet(e) {
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <h3 class="text-base font-extrabold text-slate-900">${person.name || 'Unnamed'}</h3>
                                     <span class="bg-blue-50 text-dswd-blue text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-blue-200">${person.position || 'COS Personnel'}</span>
-                                    <span class="bg-slate-100 text-slate-600 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">${person.category || 'New Entrant'}</span>
+                                    <span class="bg-slate-100 text-slate-600 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">${person.category || 'Newly Hired'}</span>
+                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${getStatusBadgeClass(statusVal)}">${statusVal}</span>
                                 </div>
                                 <p class="text-xs text-slate-500 mt-1">
-                                    ${person.division || 'N/A'} • ${person.area || 'N/A'} • Assumption: <strong>${person.assumptionDate || 'TBD'}</strong>
+                                    ${person.division || 'N/A'} • ${person.area || 'N/A'} (${person.assignmentType || 'FO-based'}) • Assumption: <strong>${person.assumptionDate || 'TBD'}</strong>
                                 </p>
                                 <p class="text-[11px] text-slate-400 mt-0.5">
                                     Coordinator: ${person.coordinator || '-'} | Supervisor: ${person.supervisor || '-'} | Buddy: ${person.buddy || '-'}
                                 </p>
                             </div>
-                            <div class="flex items-center gap-2 self-start md:self-center">
-                                <div class="text-right mr-2">
-                                    <div class="text-xs font-extrabold text-dswd-blue">${doneCount}/${totalSteps} (${pct}%)</div>
-                                    <div class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden mt-1">
+                            <div class="flex items-center gap-3 self-start md:self-center flex-wrap">
+                                <div class="text-right">
+                                    <div class="text-[11px] font-extrabold text-dswd-blue">Steps: ${doneCount}/${totalSteps} (${pct}%)</div>
+                                    <div class="w-24 h-1.5 bg-slate-200 rounded-full overflow-hidden mt-0.5">
                                         <div class="h-full bg-emerald-500 transition-all" style="width: ${pct}%"></div>
+                                    </div>
+                                    <div class="text-[11px] font-extrabold text-sky-700 mt-1.5">2026 Reqs: ${reqDoneCount}/${totalReqs} (${reqPct}%)</div>
+                                    <div class="w-24 h-1.5 bg-slate-200 rounded-full overflow-hidden mt-0.5">
+                                        <div class="h-full bg-sky-600 transition-all" style="width: ${reqPct}%"></div>
                                     </div>
                                 </div>
                                 <button type="button" onclick="openEditModal('${person.id}')" class="no-print px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
@@ -799,9 +905,25 @@ function doGet(e) {
                                 </button>
                             </div>
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                            ${stepsHtml}
+
+                        <div class="space-y-2">
+                            <div class="text-xs font-extrabold uppercase tracking-wide text-dswd-blue">Onboarding Process Checklist (RAO No. 00003, s. 2025)</div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                                ${stepsHtml}
+                            </div>
                         </div>
+
+                        <details class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                            <summary class="text-xs font-extrabold text-slate-800 cursor-pointer">
+                                2026 Pre-Employment Requirements Checklist – Annex A (Set A: 1–16 &amp; Set B: 17–19) • ${reqDoneCount}/${totalReqs} Completed
+                            </summary>
+                            <p class="text-[11px] text-slate-500 mt-1.5 mb-2.5">
+                                Filing: Long expanded green folder labeled <strong>SURNAME, FIRST NAME, MIDDLE INITIAL</strong> (Arial Black, bold, size 26, outside border). PDS revised 2026 checked before notarization &amp; printed back-to-back.
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                ${reqsHtml}
+                            </div>
+                        </details>
                     </article>
                 `;
             }).join('');
@@ -812,8 +934,10 @@ function doGet(e) {
             const title = document.getElementById('cos-modal-title');
             const form = document.getElementById('cos-form');
             const editId = document.getElementById('cos-edit-id');
+            const statusEl = document.getElementById('cos-status');
             if (form) form.reset();
             if (editId) editId.value = '';
+            if (statusEl) statusEl.value = 'Pending';
             if (title) title.textContent = 'Add COS Hire';
             if (modal) {
                 modal.classList.remove('hidden');
@@ -834,7 +958,8 @@ function doGet(e) {
             document.getElementById('cos-position').value = person.position || '';
             document.getElementById('cos-division').value = person.division || '';
             document.getElementById('cos-area').value = person.area || '';
-            document.getElementById('cos-category').value = person.category || 'New Entrant';
+            document.getElementById('cos-category').value = person.category === 'New Entrant' ? 'Newly Hired' : (person.category || 'Newly Hired');
+            document.getElementById('cos-status').value = person.status || 'Pending';
             document.getElementById('cos-assignment').value = person.assignmentType || 'FO-based';
             document.getElementById('cos-assumption').value = person.assumptionDate || '';
             document.getElementById('cos-coordinator').value = person.coordinator || '';
@@ -888,7 +1013,8 @@ function doGet(e) {
                     position,
                     division: (document.getElementById('cos-division').value || '').trim(),
                     area: (document.getElementById('cos-area').value || '').trim(),
-                    category: document.getElementById('cos-category').value || 'New Entrant',
+                    category: document.getElementById('cos-category').value || 'Newly Hired',
+                    status: document.getElementById('cos-status').value || 'Pending',
                     assignmentType: document.getElementById('cos-assignment').value || 'FO-based',
                     assumptionDate: document.getElementById('cos-assumption').value || '',
                     coordinator: (document.getElementById('cos-coordinator').value || '').trim(),
@@ -901,7 +1027,9 @@ function doGet(e) {
                     if (idx !== -1) {
                         personnelList[idx] = {
                             ...personnelList[idx],
-                            ...recordData
+                            ...recordData,
+                            tasks: personnelList[idx].tasks || {},
+                            reqs: personnelList[idx].reqs || {}
                         };
                         showToast(`Updated COS record: ${name}`, 'success');
                     }
@@ -909,7 +1037,8 @@ function doGet(e) {
                     const newRecord = {
                         id: `cos_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
                         ...recordData,
-                        tasks: {}
+                        tasks: {},
+                        reqs: {}
                     };
                     personnelList.push(newRecord);
                     showToast(`Added COS hire: ${name}`, 'success');
@@ -992,8 +1121,9 @@ function doGet(e) {
             try {
                 const headers = [
                     'Record ID', 'Full Name', 'Position', 'Division', 'Area',
-                    'Category', 'Deployment Type', 'Coordinator', 'Supervisor',
-                    'Peer Buddy', 'Assumption Date', 'Completed Steps', 'Updated At'
+                    'Hiring Category', 'Offer Status', 'Deployment Type',
+                    'Coordinator', 'Supervisor', 'Peer Buddy',
+                    'Assumption Date', 'Completed Steps', '2026 Requirements', 'Updated At'
                 ];
                 const updatedAt = new Date().toISOString();
                 const orderedList = getOrderedPersonnelForSheet();
@@ -1005,13 +1135,15 @@ function doGet(e) {
                         p.position || '',
                         p.division || '',
                         p.area || '',
-                        p.category || '',
-                        p.assignmentType || '',
+                        p.category || 'Newly Hired',
+                        p.status || 'Pending',
+                        p.assignmentType || 'FO-based',
                         p.coordinator || '',
                         p.supervisor || '',
                         p.buddy || '',
                         p.assumptionDate || '',
                         `${getCompletedCount(p)}/${ONBOARDING_STEPS.length}`,
+                        `${getReqCompletedCount(p)}/${COS_REQUIREMENTS_2026.length}`,
                         updatedAt
                     ]);
                 }
@@ -1027,16 +1159,17 @@ function doGet(e) {
             if (!tbody) return;
             const list = Array.isArray(personnelList) ? personnelList : [];
             if (list.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-slate-400">No records in database.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-slate-400">No records in database.</td></tr>';
                 return;
             }
             tbody.innerHTML = list.map(p => `
                 <tr class="hover:bg-slate-50">
                     <td class="p-2.5 font-bold text-slate-800">${p.name || ''}</td>
                     <td class="p-2.5 text-slate-600">${p.position || ''}</td>
-                    <td class="p-2.5 text-slate-600">${p.division || ''} / ${p.area || ''}</td>
+                    <td class="p-2.5 text-slate-700 font-semibold">${p.status || 'Pending'}</td>
                     <td class="p-2.5 text-slate-600">${p.assumptionDate || 'TBD'}</td>
                     <td class="p-2.5 font-bold text-dswd-blue">${getCompletedCount(p)}/${ONBOARDING_STEPS.length}</td>
+                    <td class="p-2.5 font-bold text-sky-700">${getReqCompletedCount(p)}/${COS_REQUIREMENTS_2026.length}</td>
                     <td class="p-2.5 text-right whitespace-nowrap">
                         <button type="button" onclick="closeDatabaseModal(); openEditModal('${p.id}');" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold mr-1 cursor-pointer">Edit</button>
                         <button type="button" onclick="deletePerson('${p.id}');" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold cursor-pointer">Delete</button>
@@ -1109,7 +1242,17 @@ function doGet(e) {
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const result = await res.json();
                 if (result && result.ok && result.found && result.data && Array.isArray(result.data.personnel)) {
-                    personnelList = result.data.personnel;
+                    const localById = new Map((personnelList || []).map(p => [p.id, p]));
+                    personnelList = result.data.personnel.map(p => {
+                        const local = localById.get(p.id);
+                        return {
+                            ...p,
+                            status: p.status || (local && local.status) || 'Pending',
+                            category: p.category === 'New Entrant' ? 'Newly Hired' : (p.category || (local && local.category) || 'Newly Hired'),
+                            tasks: (p.tasks && Object.keys(p.tasks).length > 0) ? p.tasks : ((local && local.tasks) || {}),
+                            reqs: (p.reqs && Object.keys(p.reqs).length > 0) ? p.reqs : ((local && local.reqs) || {})
+                        };
+                    });
                     persistConfigLocally();
                     renderPersonnelList();
                     renderDatabaseTable();
@@ -1197,7 +1340,13 @@ function doGet(e) {
                         showToast('Invalid JSON backup structure.', 'error');
                         return;
                     }
-                    personnelList = list;
+                    personnelList = list.map(p => ({
+                        ...p,
+                        status: p.status || 'Pending',
+                        category: p.category === 'New Entrant' ? 'Newly Hired' : (p.category || 'Newly Hired'),
+                        tasks: p.tasks || {},
+                        reqs: p.reqs || {}
+                    }));
                     persistConfigLocally();
                     renderPersonnelList();
                     renderDatabaseTable();
