@@ -272,8 +272,17 @@
     <header id="app-header" class="bg-dswd-blue text-white shadow-md border-b-4 border-dswd-red sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="bg-white text-dswd-blue w-10 h-10 rounded-xl flex items-center justify-center font-extrabold shadow">
-                    <i class="fa-solid fa-users-gear text-lg"></i>
+                <div class="bg-white text-dswd-blue w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center font-extrabold shadow-md border-2 border-dswd-yellow p-1.5 shrink-0 overflow-hidden">
+                    <img
+                        src="dswd-logo.png"
+                        alt="DSWD Logo"
+                        class="w-full h-full object-contain"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+                    <div class="hidden w-full h-full flex-col items-center justify-center bg-dswd-blue text-white rounded-xl leading-none text-center">
+                        <span class="text-xs sm:text-sm font-extrabold tracking-tight">DSWD</span>
+                        <span class="text-[8px] font-bold text-dswd-yellow mt-0.5">CARAGA</span>
+                    </div>
                 </div>
                 <div>
                     <div class="flex items-center gap-2 flex-wrap">
