@@ -120,7 +120,7 @@
         @media print {
             @page {
                 size: letter portrait;
-                margin: 0.65in 0.75in 0.6in 0.75in;
+                margin: 0.45in 0.65in 0.45in 0.65in;
             }
 
             .no-print,
@@ -185,6 +185,8 @@
                 margin: 0 !important;
                 padding: 0 !important;
                 background: #ffffff !important;
+                font-size: 9.8pt !important;
+                line-height: 1.28 !important;
             }
 
             .annex-b-page {
@@ -192,7 +194,8 @@
                 flex-direction: column !important;
                 justify-content: space-between !important;
                 width: 100% !important;
-                min-height: 9.8in !important;
+                min-height: 9.9in !important;
+                max-height: 10.05in !important;
                 height: auto !important;
                 margin: 0 !important;
                 padding: 0 !important;
@@ -202,11 +205,53 @@
                 break-after: page !important;
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
+                overflow: hidden !important;
             }
 
             .annex-b-page:last-child {
                 page-break-after: auto !important;
                 break-after: auto !important;
+            }
+
+            .annex-b-page .annex-b-body {
+                font-size: 9.8pt !important;
+                line-height: 1.28 !important;
+            }
+
+            .annex-b-page .annex-b-body p {
+                margin-bottom: 6pt !important;
+            }
+
+            .annex-b-page .annex-b-list {
+                margin-top: 2pt !important;
+                margin-bottom: 7pt !important;
+                padding-left: 18pt !important;
+            }
+
+            .annex-b-page .annex-b-list > li {
+                margin-bottom: 4pt !important;
+            }
+
+            .annex-b-page .annex-b-sublist {
+                margin-top: 2pt !important;
+                margin-bottom: 2pt !important;
+            }
+
+            .annex-b-page .annex-b-sublist > li {
+                margin-bottom: 1.5pt !important;
+            }
+
+            .annex-b-page .annex-b-note {
+                margin-top: 2pt !important;
+                font-size: 8.8pt !important;
+                line-height: 1.22 !important;
+            }
+
+            .annex-b-page .annex-b-footer {
+                margin-top: 6pt !important;
+                padding-top: 4pt !important;
+                font-size: 7.5pt !important;
+                line-height: 1.2 !important;
             }
 
             body.printing-dashboard #app-header,
@@ -609,7 +654,7 @@
                                 </div>
 
                                 <!-- Date Block -->
-                                <p id="pv-letter-date" class="font-semibold" style="margin-bottom: 14pt;">December 11, 2026</p>
+                                <p id="pv-letter-date" class="font-semibold" style="margin-bottom: 8pt;">December 11, 2026</p>
 
                                 <!-- Inside Address Block -->
                                 <div style="margin-bottom: 14pt; line-height: 1.35;">
@@ -618,12 +663,12 @@
                                 </div>
 
                                 <!-- Salutation -->
-                                <p style="margin-bottom: 12pt;">
+                                <p style="margin-bottom: 7pt;">
                                     Dear <span id="pv-salutation" class="font-bold">Mr.</span> <span id="pv-surname" class="annex-fill-left">Dela Cruz</span>,
                                 </p>
 
                                 <!-- Opening -->
-                                <p class="font-bold" style="margin-bottom: 10pt;">Congratulations!</p>
+                                <p class="font-bold" style="margin-bottom: 6pt;">Congratulations!</p>
 
                                 <p class="text-justify">
                                     We are pleased to inform you that you have been selected for a position with the Department of Social Welfare and Development Caraga Region.
@@ -701,12 +746,12 @@
                                     If you agree with the aforementioned provisions/statements, please affix your signature in the space provided below and return the form to the HRPPMS Section.
                                 </p>
 
-                                <p class="text-justify" style="margin-bottom: 16pt;">
+                                <p class="text-justify" style="margin-bottom: 9pt;">
                                     Thank you and we are looking forward to working with you with utmost confidence that you can contribute significantly to the goal and objective of the Department.
                                 </p>
 
                                 <!-- Complimentary Close -->
-                                <p style="margin-bottom: 24pt;">Sincerely,</p>
+                                <p style="margin-bottom: 12pt;">Sincerely,</p>
 
                                 <!-- Signatory Block -->
                                 <div style="margin-bottom: 24pt; line-height: 1.35;">
@@ -717,7 +762,7 @@
 
                                 <!-- Conforme / Acceptance Block -->
                                 <div class="border-t border-slate-900" style="padding-top: 14pt;">
-                                    <p class="text-justify" style="margin-bottom: 28pt;">
+                                    <p class="text-justify" style="margin-bottom: 14pt;">
                                         I, the undersigned, hereby accept the position <strong id="pv-accept-position">Position</strong> with a monthly gross compensation of <strong>Php <span id="pv-accept-salary" class="annex-fill">______________</span></strong>, effective <span id="pv-accept-effective" class="annex-fill">____________________</span>.
                                     </p>
 
