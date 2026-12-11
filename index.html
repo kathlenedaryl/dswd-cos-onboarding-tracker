@@ -854,6 +854,23 @@ function doGet(e) {
             }
         }
 
+        function getCreatedTimestampFromId(id) {
+            const match = String(id || '').match(/^cos_(\d+)_/);
+            return match ? Number(match[1]) : 0;
+        }
+
+        function getOrderedPersonnelForSheet() {
+            const list = Array.isArray(personnelList) ? [...personnelList] : [];
+            return list.sort((a, b) => {
+                const tsA = getCreatedTimestampFromId(a && a.id);
+                const tsB = getCreatedTimestampFromId(b && b.id);
+                if (tsA && tsB && tsA !== tsB) {
+                    return tsA - tsB;
+                }
+                return 0;
+            });
+        }
+
         function handleCosSubmit(event) {
             event.preventDefault();
             try {
@@ -979,9 +996,9 @@ function doGet(e) {
                     'Peer Buddy', 'Assumption Date', 'Completed Steps', 'Updated At'
                 ];
                 const updatedAt = new Date().toISOString();
-                const list = Array.isArray(personnelList) ? personnelList : [];
+                const orderedList = getOrderedPersonnelForSheet();
                 const rows = [headers];
-                for (const p of list) {
+                for (const p of orderedList) {
                     rows.push([
                         p.id || '',
                         p.name || '',
