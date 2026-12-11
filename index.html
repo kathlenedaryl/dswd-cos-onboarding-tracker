@@ -1390,10 +1390,25 @@ function doGet(e) {
                 const pid = art.getAttribute('data-person-id');
                 if (!pid) return;
                 const detailsEls = art.querySelectorAll('details');
-                openMap[pid] = Array.from(detailsEls).map(d => d.hasAttribute('open'));
+                openMap[pid] = Array.from(detailsEls).map(d => d.open || d.hasAttribute('open'));
             });
             return openMap;
         }
+
+        document.addEventListener('toggle', (event) => {
+            const target = event.target;
+            if (target && target.tagName === 'DETAILS' && target.closest('#personnel-list')) {
+                const art = target.closest('article[data-person-id]');
+                if (art) {
+                    const pid = art.getAttribute('data-person-id');
+                    const idx = Array.from(art.querySelectorAll('details')).indexOf(target);
+                    if (pid && idx !== -1) {
+                        window.__userDetailsToggled = window.__userDetailsToggled || {};
+                        window.__userDetailsToggled[`${pid}_${idx}`] = target.open;
+                    }
+                }
+            }
+        }, true);
 
         function renderPersonnelList() {
             const openDetailsMap = getOpenDetailsState();
@@ -1490,7 +1505,7 @@ function doGet(e) {
                     const checked = !!(p.reqs && p.reqs[req.id]);
                     return `
                         <label class="flex items-start gap-2 p-1.5 rounded-lg border ${checked ? 'bg-sky-50 border-sky-200' : 'bg-white border-slate-200'} cursor-pointer text-[11px]">
-                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRequirement('${escapeHtml(p.id)}', '${req.id}')" class="mt-0.5 h-3.5 w-3.5 rounded border-slate-300 text-dswd-blue focus:ring-dswd-blue">
+                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRequirement('${escapeHtml(p.id)}', '${req.id}', this)" class="mt-0.5 h-3.5 w-3.5 rounded border-slate-300 text-dswd-blue focus:ring-dswd-blue">
                             <span class="${checked ? 'line-through text-slate-400' : 'text-slate-700'}">
                                 <span class="font-bold text-[10px] px-1 rounded ${req.set === 'A' ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800'}">Set ${req.set}</span>
                                 ${escapeHtml(req.label)}
@@ -1499,9 +1514,16 @@ function doGet(e) {
                     `;
                 }).join('');
 
+                const toggleCache = window.__userDetailsToggled || {};
                 const savedOpen = openDetailsMap[p.id];
-                const stepsOpenAttr = savedOpen ? (savedOpen[0] ? 'open' : '') : 'open';
-                const reqsOpenAttr = savedOpen ? (savedOpen[1] ? 'open' : '') : 'open';
+                const stepsOpenVal = Object.prototype.hasOwnProperty.call(toggleCache, `${p.id}_0`)
+                    ? toggleCache[`${p.id}_0`]
+                    : (savedOpen ? savedOpen[0] : true);
+                const reqsOpenVal = Object.prototype.hasOwnProperty.call(toggleCache, `${p.id}_1`)
+                    ? toggleCache[`${p.id}_1`]
+                    : (savedOpen ? savedOpen[1] : true);
+                const stepsOpenAttr = stepsOpenVal ? 'open' : '';
+                const reqsOpenAttr = reqsOpenVal ? 'open' : '';
 
                 return `
                     <article data-person-id="${escapeHtml(p.id)}" class="bg-white rounded-2xl p-5 shadow-sm border ${isDeclinedOrRescinded ? 'border-rose-300 bg-rose-50/20' : 'border-slate-200'} space-y-4">
@@ -1572,25 +1594,71 @@ function doGet(e) {
             }).join('');
         }
 
+        function updateProgressDomOnly(person) {
+            const card = document.querySelector(`#personnel-list article[data-person-id="${CSS.escape(person.id)}"]`);
+            if (!card) return;
+            const doneSteps = getCompletedCount(person);
+            const totalSteps = ONBOARDING_STEPS.length;
+            const pct = Math.round((doneSteps / totalSteps) * 100);
+            const doneReqs = getCompletedReqCount(person);
+            const totalReqs = COS_REQUIREMENTS_2026.length;
+
+            const labels = card.querySelectorAll('div.flex.justify-between.text-xs.font-bold span');
+            if (labels.length >= 2) {
+                labels[0].textContent = `RAO 00003 Onboarding Progress: ${doneSteps}/${totalSteps} Steps (${pct}%)`;
+                labels[1].textContent = `2026 Annex A Reqs: ${doneReqs}/${totalReqs}`;
+            }
+            const bar = card.querySelector('div.w-full.h-2\.5.bg-slate-100 > div');
+            if (bar) {
+                bar.style.width = `${pct}%`;
+            }
+            const reqSummary = card.querySelectorAll('details summary')[1];
+            if (reqSummary) {
+                reqSummary.textContent = `2026 COS Pre-Employment Requirements (Annex A • Set A & Set B — ${doneReqs}/${totalReqs})`;
+            }
+        }
+
         function toggleStep(personId, stepId) {
             const p = personnelList.find(item => item.id === personId);
             if (!p) return;
             p.tasks = p.tasks || {};
             p.tasks[stepId] = !p.tasks[stepId];
             persistConfigLocally();
-            renderPersonnelList();
+            updateSummaryStats();
+            updateProgressDomOnly(p);
+            renderDatabaseTable();
             if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
                 syncToGoogleDrive(true);
             }
         }
 
-        function toggleRequirement(personId, reqId) {
+        function toggleRequirement(personId, reqId, checkboxEl) {
             const p = personnelList.find(item => item.id === personId);
             if (!p) return;
             p.reqs = p.reqs || {};
-            p.reqs[reqId] = !p.reqs[reqId];
+            const checked = checkboxEl ? checkboxEl.checked : !p.reqs[reqId];
+            p.reqs[reqId] = checked;
+
+            if (checkboxEl) {
+                const label = checkboxEl.closest('label');
+                const textSpan = label ? label.querySelector('span:last-child') : null;
+                if (label) {
+                    label.classList.toggle('bg-sky-50', checked);
+                    label.classList.toggle('border-sky-200', checked);
+                    label.classList.toggle('bg-white', !checked);
+                    label.classList.toggle('border-slate-200', !checked);
+                }
+                if (textSpan) {
+                    textSpan.classList.toggle('line-through', checked);
+                    textSpan.classList.toggle('text-slate-400', checked);
+                    textSpan.classList.toggle('text-slate-700', !checked);
+                }
+            }
+
             persistConfigLocally();
-            renderPersonnelList();
+            updateSummaryStats();
+            updateProgressDomOnly(p);
+            renderDatabaseTable();
             if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
                 syncToGoogleDrive(true);
             }
