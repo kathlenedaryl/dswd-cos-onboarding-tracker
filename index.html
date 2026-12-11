@@ -316,8 +316,10 @@
                     </div>
                     <textarea id="apps-script-snippet" readonly rows="10" class="w-full p-2.5 font-mono text-[10px] bg-slate-900 text-emerald-200 rounded-lg border border-slate-700 custom-scrollbar">function extractSpreadsheetId(input) {
   if (!input) return '';
-  const match = String(input).match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-  return match ? match[1] : String(input).trim();
+  const str = String(input).trim();
+  if (/\/spreadsheets\/d\/e\//.test(str)) return '';
+  const match = str.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+  return match ? match[1] : str;
 }
 
 function writeRowsToSheet(spreadsheetId, tabName, rows) {
@@ -499,7 +501,7 @@ function doGet(e) {
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     const savedSheet = (parsed.spreadsheetUrlOrId || '').trim();
-                    const isLegacyPublishedCsv = savedSheet.includes('/pub?') || savedSheet.includes('output=csv');
+                    const isLegacyPublishedCsv = savedSheet.includes('/pub?') || savedSheet.includes('output=csv') || savedSheet.includes('/d/e/');
                     gdriveConfig = {
                         ...gdriveConfig,
                         ...parsed,
@@ -892,7 +894,7 @@ function doGet(e) {
                         ...recordData,
                         tasks: {}
                     };
-                    personnelList.unshift(newRecord);
+                    personnelList.push(newRecord);
                     showToast(`Added COS hire: ${name}`, 'success');
                 }
 
