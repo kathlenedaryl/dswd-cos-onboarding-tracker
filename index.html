@@ -1384,7 +1384,19 @@ function doGet(e) {
             }
         }
 
+        function getOpenDetailsState() {
+            const openMap = {};
+            document.querySelectorAll('#personnel-list article[data-person-id]').forEach(art => {
+                const pid = art.getAttribute('data-person-id');
+                if (!pid) return;
+                const detailsEls = art.querySelectorAll('details');
+                openMap[pid] = Array.from(detailsEls).map(d => d.hasAttribute('open'));
+            });
+            return openMap;
+        }
+
         function renderPersonnelList() {
+            const openDetailsMap = getOpenDetailsState();
             updateSummaryStats();
             const container = document.getElementById('personnel-list');
             const emptyState = document.getElementById('empty-state');
@@ -1487,8 +1499,12 @@ function doGet(e) {
                     `;
                 }).join('');
 
+                const savedOpen = openDetailsMap[p.id];
+                const stepsOpenAttr = savedOpen ? (savedOpen[0] ? 'open' : '') : 'open';
+                const reqsOpenAttr = savedOpen ? (savedOpen[1] ? 'open' : '') : 'open';
+
                 return `
-                    <article class="bg-white rounded-2xl p-5 shadow-sm border ${isDeclinedOrRescinded ? 'border-rose-300 bg-rose-50/20' : 'border-slate-200'} space-y-4">
+                    <article data-person-id="${escapeHtml(p.id)}" class="bg-white rounded-2xl p-5 shadow-sm border ${isDeclinedOrRescinded ? 'border-rose-300 bg-rose-50/20' : 'border-slate-200'} space-y-4">
                         <div class="flex flex-wrap items-start justify-between gap-3">
                             <div>
                                 <div class="flex items-center gap-2 flex-wrap">
@@ -1533,7 +1549,7 @@ function doGet(e) {
                         </div>
 
                         <!-- Onboarding Steps -->
-                        <details open class="border border-slate-200 rounded-xl p-3 bg-slate-50/50">
+                        <details ${stepsOpenAttr} class="border border-slate-200 rounded-xl p-3 bg-slate-50/50">
                             <summary class="text-xs font-extrabold text-slate-700 uppercase cursor-pointer select-none">
                                 Onboarding Steps Checklist (Phase 1, 2 &amp; 3)
                             </summary>
@@ -1543,7 +1559,7 @@ function doGet(e) {
                         </details>
 
                         <!-- 2026 Pre-Employment Requirements -->
-                        <details class="border border-slate-200 rounded-xl p-3 bg-slate-50/50">
+                        <details ${reqsOpenAttr} class="border border-slate-200 rounded-xl p-3 bg-slate-50/50">
                             <summary class="text-xs font-extrabold text-dswd-blue uppercase cursor-pointer select-none">
                                 2026 COS Pre-Employment Requirements (Annex A • Set A &amp; Set B — ${doneReqs}/${totalReqs})
                             </summary>
