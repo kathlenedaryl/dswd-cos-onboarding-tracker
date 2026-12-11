@@ -199,6 +199,7 @@
                 <button type="button" data-filter="prep" onclick="setFilter('prep')" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">Phase 1: Prep</button>
                 <button type="button" data-filter="active" onclick="setFilter('active')" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">Phase 2–3</button>
                 <button type="button" data-filter="done" onclick="setFilter('done')" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">Completed</button>
+                <button type="button" data-filter="declined" onclick="setFilter('declined')" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">Declined / Rescinded</button>
             </div>
             <div class="relative w-full sm:w-80">
                 <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -287,6 +288,10 @@
                             <option value="Field-based">Field-based</option>
                         </select>
                     </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Decline / Rescind Reason or Remarks (if applicable)</label>
+                    <input type="text" id="cos-decline-reason" placeholder="e.g. Accepted another offer / No response within 3 calendar days" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
@@ -544,7 +549,7 @@
                                         <strong>1.</strong> The newly hired staff reports to the DSWD Human Resource Planning and Performance Management Section (HRPPMS) on <span id="pv-hrppms-date" class="annex-fill">____________________</span> or earlier <em>(at least five (5) working days upon receipt of this job offer via email)</em> for the following activities:
                                     </div>
                                     <div class="pl-6 space-y-0.5">
-                                        <div>1. Submission of the Set A of the attached employment requirements (Annex A / B); and</div>
+                                        <div>1. Submission of the Set A of the attached employment requirements (Annex B); and</div>
                                         <div>2. Signing of contract and job offer.</div>
                                         <div class="pl-5">
                                             0. For field-based staff, make sure that you obtain your introductory letter and signed Certification of Assumption to Duty prior to your deployment from HRPPMS (% Onboarding Staff).
@@ -668,7 +673,7 @@
                         <tr class="bg-slate-100 text-slate-600 uppercase border-b border-slate-200">
                             <th class="p-2.5">Name</th>
                             <th class="p-2.5">Position</th>
-                            <th class="p-2.5">Status</th>
+                            <th class="p-2.5">Offer Status</th>
                             <th class="p-2.5">Assumption</th>
                             <th class="p-2.5">Steps</th>
                             <th class="p-2.5">2026 Reqs</th>
@@ -726,7 +731,7 @@
                     <input type="checkbox" id="gdrive-auto-sync" checked class="h-4 w-4 rounded border-slate-300 text-dswd-blue focus:ring-dswd-blue">
                     <div>
                         <div class="font-bold text-slate-700 text-xs">Auto-save to Google Drive &amp; Google Sheet whenever records change</div>
-                        <div class="text-[11px] text-slate-500">Automatically syncs updates after adding, editing, deleting, printing Annex B, or checking steps/requirements.</div>
+                        <div class="text-[11px] text-slate-500">Automatically syncs updates after adding, editing, deleting, printing Annex B, or updating offer status.</div>
                     </div>
                 </label>
 
@@ -848,16 +853,17 @@ function doGet(e) {
         const LOCAL_BACKUP_STORAGE_KEY = 'wifey_cos_records_backup_v1';
 
         const ONBOARDING_STEPS = [
-            { id: 'p1_1', phase: 1, label: 'Assign HRPPMS Onboarding Coordinator & update database (within 3 working days)' },
-            { id: 'p1_2', phase: 1, label: 'Send job offer (Annex B), Annex A checklist & HR orientation schedule; track acceptance/3-day follow-up' },
-            { id: 'p1_3', phase: 1, label: 'Post notice (MyPortal/IRIS/bulletin) & notify RICTMS, HRWS, LDS, Admin, ODSU & PMS focal' },
-            { id: 'p1_4', phase: 1, label: 'Prepare Onboarding Kit (Annexes B–F + eval link), conduct HR orientation & check Annex A (Annex H/I)' },
-            { id: 'p1_5', phase: 1, label: 'Route contract (complete signatures within 7 working days), PAS (MyPortal/IDs/biometric) & LDS (DIVA within 10 working days)' },
-            { id: 'p2_1', phase: 2, label: 'Report/endorse to ODSU, sign Certificate of Assumption to Duty (Annex E) & submit to HRPPMS' },
-            { id: 'p2_2', phase: 2, label: 'Set Office/Division/Individual performance targets (within 5 working days), coaching/mentoring & Peer Buddy support' },
-            { id: 'p3_1', phase: 3, label: 'Submit CCEF (Commitment Phase) + Rating Guide (within 5 working days of assumption) & Onboarding Evaluation (Annex G)' },
-            { id: 'p3_2', phase: 3, label: 'Endorse to PAS for payroll inclusion & 201 file transmittal (within 15 working days from complete reqs + signed/notarized contract)' },
-            { id: 'p3_3', phase: 3, label: 'HRWS Welcome Banner issued & posted (1st to 2nd month)' }
+            { id: 'p1_1', phase: 1, label: '1. Assign HRPPMS Onboarding Coordinator & update database (within 3 working days)', owner: 'HRPPMS / Coordinator' },
+            { id: 'p1_2', phase: 1, label: '2. Send job offer (Annex B), Annex A checklist & HR orientation schedule', owner: 'Onboarding Coordinator', badge: 'Annex B' },
+            { id: 'p1_3', phase: 1, label: '3. Track Job Offer Acceptance / Follow-up within 3 calendar days', owner: 'Onboarding Coordinator', badge: 'Annex B', hasOfferCondition: true },
+            { id: 'p1_4', phase: 1, label: '4. Post notice (MyPortal/IRIS/bulletin) & notify RICTMS, HRWS, LDS, Admin, ODSU & PMS focal', owner: 'Onboarding Coordinator' },
+            { id: 'p1_5', phase: 1, label: '5. Prepare Onboarding Kit (Annexes B–F + eval link), conduct HR orientation & check Annex A (Annex H/I)', owner: 'Onboarding Coordinator' },
+            { id: 'p1_6', phase: 1, label: '6. Route contract (complete signatures within 7 working days), PAS (MyPortal/IDs/biometric) & LDS (DIVA within 10 working days)', owner: 'HRPPMS / PAS / LDS' },
+            { id: 'p2_1', phase: 2, label: '7. Report/endorse to ODSU, sign Certificate of Assumption to Duty (Annex E) & submit to HRPPMS', owner: 'ODSU / HRPPMS', badge: 'Annex E' },
+            { id: 'p2_2', phase: 2, label: '8. Set Office/Division/Individual performance targets (within 5 working days), coaching/mentoring & Peer Buddy support', owner: 'Supervisor / Peer Buddy' },
+            { id: 'p3_1', phase: 3, label: '9. Submit CCEF (Commitment Phase) + Rating Guide (within 5 working days of assumption) & Onboarding Evaluation (Annex G)', owner: 'Newly Hired / HRPPMS', badge: 'Annex G' },
+            { id: 'p3_2', phase: 3, label: '10. Endorse to PAS for payroll inclusion & 201 file transmittal (within 15 working days from complete reqs + signed/notarized contract)', owner: 'HRPPMS / PAS' },
+            { id: 'p3_3', phase: 3, label: '11. HRWS Welcome Banner issued & posted (1st to 2nd month)', owner: 'HRWS' }
         ];
 
         const COS_REQUIREMENTS_2026 = [
@@ -896,6 +902,7 @@ function doGet(e) {
                 salary: '36,619.00',
                 category: 'Newly Hired',
                 status: 'Accepted',
+                declineReason: '',
                 assignmentType: 'FO-based',
                 hrppmsDate: '2026-02-24',
                 assumptionDate: '2026-03-02',
@@ -905,7 +912,7 @@ function doGet(e) {
                 supervisor: 'Archie D. Turtur',
                 supervisorPosition: 'Division Chief',
                 buddy: 'Emelyn L. Mintal',
-                tasks: { p1_1: true, p1_2: true, p2_1: true },
+                tasks: { p1_1: true, p1_2: true, p1_3: true, p2_1: true },
                 reqs: { req_a02: true, req_a07: true, req_a09: true }
             }
         ];
@@ -1049,6 +1056,8 @@ function doGet(e) {
         }
 
         function getPersonPhase(person) {
+            const status = (person && person.status) || 'Pending';
+            if (status === 'Declined' || status === 'Rescinded') return 'declined';
             const count = getCompletedCount(person);
             if (count >= ONBOARDING_STEPS.length) return 'done';
             const tasks = (person && person.tasks) || {};
@@ -1058,10 +1067,10 @@ function doGet(e) {
 
         function getStatusBadgeClass(status) {
             switch (status) {
-                case 'Accepted': return 'bg-emerald-100 text-emerald-800 border-emerald-200';
-                case 'Declined': return 'bg-rose-100 text-rose-800 border-rose-200';
+                case 'Accepted': return 'bg-emerald-100 text-emerald-800 border-emerald-300';
+                case 'Declined': return 'bg-rose-100 text-rose-800 border-rose-300';
                 case 'Rescinded': return 'bg-slate-200 text-slate-700 border-slate-300';
-                default: return 'bg-amber-100 text-amber-800 border-amber-200';
+                default: return 'bg-amber-100 text-amber-800 border-amber-300';
             }
         }
 
@@ -1072,7 +1081,7 @@ function doGet(e) {
                 const ph = getPersonPhase(p);
                 if (ph === 'done') done++;
                 else if (ph === 'active') p23++;
-                else p1++;
+                else if (ph === 'prep') p1++;
             }
             document.getElementById('stat-total').textContent = total;
             document.getElementById('stat-p1').textContent = p1;
@@ -1091,6 +1100,41 @@ function doGet(e) {
             renderPersonnelList();
         }
 
+        function setJobOfferDecision(personId, decision) {
+            const p = personnelList.find(item => item.id === personId);
+            if (!p) return;
+
+            p.status = decision || 'Pending';
+            p.tasks = p.tasks || {};
+
+            if (decision === 'Accepted' || decision === 'Declined' || decision === 'Rescinded') {
+                p.tasks.p1_3 = true;
+            } else {
+                p.tasks.p1_3 = false;
+            }
+
+            if (decision === 'Declined' || decision === 'Rescinded') {
+                const reason = prompt(`Reason / remarks for ${p.name} (${decision}) [Optional]:`, p.declineReason || '');
+                if (reason !== null) {
+                    p.declineReason = reason.trim();
+                }
+            } else {
+                p.declineReason = '';
+            }
+
+            persistConfigLocally();
+            renderPersonnelList();
+            renderDatabaseTable();
+            showToast(
+                `Job Offer for ${p.name}: ${p.status}`,
+                decision === 'Declined' || decision === 'Rescinded' ? 'error' : 'success'
+            );
+
+            if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
+                syncToGoogleDrive(true);
+            }
+        }
+
         function renderPersonnelList() {
             updateSummaryStats();
             const container = document.getElementById('personnel-list');
@@ -1102,7 +1146,7 @@ function doGet(e) {
                 if (!q) return true;
                 const hay = [
                     p.name, p.position, p.division, p.area, p.category,
-                    p.status, p.assignmentType, p.coordinator, p.supervisor, p.buddy
+                    p.status, p.declineReason, p.assignmentType, p.coordinator, p.supervisor, p.buddy
                 ].join(' ').toLowerCase();
                 return hay.includes(q);
             });
@@ -1121,16 +1165,63 @@ function doGet(e) {
                 const doneReqs = getCompletedReqCount(p);
                 const totalReqs = COS_REQUIREMENTS_2026.length;
                 const status = p.status || 'Pending';
+                const isDeclinedOrRescinded = status === 'Declined' || status === 'Rescinded';
 
                 const stepsHtml = ONBOARDING_STEPS.map(step => {
                     const checked = !!(p.tasks && p.tasks[step.id]);
+                    const isOfferStep = !!step.hasOfferCondition;
+
+                    const cardBg = isOfferStep
+                        ? (status === 'Accepted'
+                            ? 'bg-emerald-50/90 border-emerald-300'
+                            : isDeclinedOrRescinded
+                                ? 'bg-rose-50/90 border-rose-300'
+                                : 'bg-amber-50/70 border-amber-300')
+                        : (checked
+                            ? 'bg-emerald-50/70 border-emerald-200'
+                            : 'bg-slate-50 border-slate-200');
+
+                    const offerConditionHtml = isOfferStep ? `
+                        <div class="mt-2 pt-2 border-t border-slate-200/80 flex flex-wrap items-center gap-2" onclick="event.stopPropagation()">
+                            <span class="text-[11px] font-bold text-slate-700">Decision:</span>
+                            <div class="inline-flex rounded-lg overflow-hidden border border-slate-300 bg-white">
+                                <button type="button" onclick="setJobOfferDecision('${escapeHtml(p.id)}', 'Accepted')" class="px-2.5 py-1 text-[11px] font-bold cursor-pointer transition ${status === 'Accepted' ? 'bg-emerald-600 text-white' : 'text-slate-700 hover:bg-emerald-50'}">
+                                    <i class="fa-solid fa-check mr-1"></i>Accepted
+                                </button>
+                                <button type="button" onclick="setJobOfferDecision('${escapeHtml(p.id)}', 'Declined')" class="px-2.5 py-1 text-[11px] font-bold border-l border-slate-300 cursor-pointer transition ${status === 'Declined' ? 'bg-rose-600 text-white' : 'text-slate-700 hover:bg-rose-50'}">
+                                    <i class="fa-solid fa-xmark mr-1"></i>Declined
+                                </button>
+                                <button type="button" onclick="setJobOfferDecision('${escapeHtml(p.id)}', 'Pending')" class="px-2 py-1 text-[11px] font-bold border-l border-slate-300 cursor-pointer transition ${status === 'Pending' ? 'bg-amber-400 text-slate-900' : 'text-slate-600 hover:bg-amber-50'}">
+                                    Pending
+                                </button>
+                                <button type="button" onclick="setJobOfferDecision('${escapeHtml(p.id)}', 'Rescinded')" class="px-2 py-1 text-[11px] font-bold border-l border-slate-300 cursor-pointer transition ${status === 'Rescinded' ? 'bg-slate-700 text-white' : 'text-slate-600 hover:bg-slate-100'}">
+                                    Rescinded
+                                </button>
+                            </div>
+                            ${isDeclinedOrRescinded && p.declineReason ? `
+                                <span class="text-[11px] text-rose-700 font-semibold bg-rose-100 px-2 py-0.5 rounded-md">
+                                    Reason: ${escapeHtml(p.declineReason)}
+                                </span>
+                            ` : ''}
+                        </div>
+                    ` : '';
+
                     return `
-                        <label class="flex items-start gap-2 p-2 rounded-xl border ${checked ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'} hover:border-dswd-blue/40 cursor-pointer text-xs">
-                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleStep('${escapeHtml(p.id)}', '${step.id}')" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-dswd-blue focus:ring-dswd-blue">
-                            <span class="${checked ? 'line-through text-slate-500' : 'text-slate-700'}">
-                                <strong class="text-dswd-blue">P${step.phase}:</strong> ${escapeHtml(step.label)}
-                            </span>
-                        </label>
+                        <div class="p-2.5 rounded-xl border ${cardBg} hover:border-dswd-blue/40 text-xs">
+                            <label class="flex items-start gap-2 cursor-pointer">
+                                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleStep('${escapeHtml(p.id)}', '${step.id}')" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-dswd-blue focus:ring-dswd-blue">
+                                <div class="flex-1">
+                                    <div class="${checked ? 'line-through text-slate-500' : 'text-slate-800 font-medium'}">
+                                        <strong class="text-dswd-blue">P${step.phase}:</strong> ${escapeHtml(step.label)}
+                                    </div>
+                                    <div class="mt-1 flex flex-wrap items-center gap-1.5 text-[10px] text-slate-500">
+                                        <span><i class="fa-solid fa-user-check mr-1"></i>${escapeHtml(step.owner || 'HRPPMS')}</span>
+                                        ${step.badge ? `<span class="px-1.5 py-0.5 rounded bg-blue-100 text-dswd-blue font-bold">${escapeHtml(step.badge)}</span>` : ''}
+                                    </div>
+                                </div>
+                            </label>
+                            ${offerConditionHtml}
+                        </div>
                     `;
                 }).join('');
 
@@ -1148,7 +1239,7 @@ function doGet(e) {
                 }).join('');
 
                 return `
-                    <article class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                    <article class="bg-white rounded-2xl p-5 shadow-sm border ${isDeclinedOrRescinded ? 'border-rose-300 bg-rose-50/20' : 'border-slate-200'} space-y-4">
                         <div class="flex flex-wrap items-start justify-between gap-3">
                             <div>
                                 <div class="flex items-center gap-2 flex-wrap">
@@ -1158,6 +1249,7 @@ function doGet(e) {
                                     <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(p.assignmentType || 'FO-based')}</span>
                                 </div>
                                 <p class="text-sm font-semibold text-dswd-blue mt-0.5">${escapeHtml(p.position)} • <span class="text-slate-600 font-normal">${escapeHtml(p.division || 'ODSU')} (${escapeHtml(p.area || 'Caraga')})</span></p>
+                                ${isDeclinedOrRescinded && p.declineReason ? `<p class="text-xs text-rose-700 font-semibold mt-1">Remarks: ${escapeHtml(p.declineReason)}</p>` : ''}
                                 <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 mt-1.5">
                                     <span><strong>Assumption:</strong> ${escapeHtml(p.assumptionDate || 'TBD')}</span>
                                     <span><strong>Salary:</strong> ${p.salary ? 'Php ' + escapeHtml(p.salary) : 'Not set'}</span>
@@ -1187,7 +1279,7 @@ function doGet(e) {
                                 <span class="text-dswd-blue">2026 Annex A Reqs: ${doneReqs}/${totalReqs}</span>
                             </div>
                             <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                                <div class="h-full bg-dswd-blue transition-all duration-300" style="width: ${pct}%"></div>
+                                <div class="h-full ${isDeclinedOrRescinded ? 'bg-rose-500' : 'bg-dswd-blue'} transition-all duration-300" style="width: ${pct}%"></div>
                             </div>
                         </div>
 
@@ -1264,6 +1356,7 @@ function doGet(e) {
             document.getElementById('cos-salary').value = p.salary || '';
             document.getElementById('cos-category').value = p.category || 'Newly Hired';
             document.getElementById('cos-status').value = p.status || 'Pending';
+            document.getElementById('cos-decline-reason').value = p.declineReason || '';
             document.getElementById('cos-assignment').value = p.assignmentType || 'FO-based';
             document.getElementById('cos-hrppms-date').value = p.hrppmsDate || '';
             document.getElementById('cos-assumption').value = p.assumptionDate || '';
@@ -1292,6 +1385,7 @@ function doGet(e) {
                     return;
                 }
 
+                const statusVal = document.getElementById('cos-status').value || 'Pending';
                 const recordData = {
                     salutation: document.getElementById('cos-salutation').value || 'Mr.',
                     name,
@@ -1301,7 +1395,8 @@ function doGet(e) {
                     area: (document.getElementById('cos-area').value || '').trim(),
                     salary: (document.getElementById('cos-salary').value || '').trim(),
                     category: document.getElementById('cos-category').value || 'Newly Hired',
-                    status: document.getElementById('cos-status').value || 'Pending',
+                    status: statusVal,
+                    declineReason: (document.getElementById('cos-decline-reason').value || '').trim(),
                     assignmentType: document.getElementById('cos-assignment').value || 'FO-based',
                     hrppmsDate: document.getElementById('cos-hrppms-date').value || '',
                     assumptionDate: document.getElementById('cos-assumption').value || '',
@@ -1316,19 +1411,27 @@ function doGet(e) {
                 if (editId) {
                     const idx = personnelList.findIndex(p => p.id === editId);
                     if (idx !== -1) {
+                        const updatedTasks = { ...(personnelList[idx].tasks || {}) };
+                        if (statusVal === 'Accepted' || statusVal === 'Declined' || statusVal === 'Rescinded') {
+                            updatedTasks.p1_3 = true;
+                        }
                         personnelList[idx] = {
                             ...personnelList[idx],
                             ...recordData,
-                            tasks: personnelList[idx].tasks || {},
+                            tasks: updatedTasks,
                             reqs: personnelList[idx].reqs || {}
                         };
                         showToast(`Updated COS record: ${name}`, 'success');
                     }
                 } else {
+                    const initialTasks = {};
+                    if (statusVal === 'Accepted' || statusVal === 'Declined' || statusVal === 'Rescinded') {
+                        initialTasks.p1_3 = true;
+                    }
                     const newRecord = {
                         id: `cos_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
                         ...recordData,
-                        tasks: {},
+                        tasks: initialTasks,
                         reqs: {}
                     };
                     personnelList.push(newRecord);
@@ -1559,7 +1662,7 @@ function doGet(e) {
             try {
                 const headers = [
                     'Record ID', 'Full Name', 'Address', 'Position', 'Division', 'Area',
-                    'Monthly Gross (Php)', 'Category', 'Deployment Type', 'Status',
+                    'Monthly Gross (Php)', 'Category', 'Deployment Type', 'Offer Status', 'Decline/Rescind Reason',
                     'Coordinator', 'Coordinator Mobile', 'Supervisor', 'Supervisor Position',
                     'Peer Buddy', 'HRPPMS Report Date', 'Assumption Date', 'Contract Until',
                     'Completed Steps', '2026 Requirements', 'Updated At'
@@ -1579,6 +1682,7 @@ function doGet(e) {
                         p.category || '',
                         p.assignmentType || '',
                         p.status || 'Pending',
+                        p.declineReason || '',
                         p.coordinator || '',
                         p.coordinatorMobile || '',
                         p.supervisor || '',
