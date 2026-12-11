@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WIFEY TRACKER APP • DSWD FO Caraga COS Onboarding &amp; 2026 Requirements</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        dswd: {
+                            blue: '#0038A8',
+                            dark: '#002266',
+                            red: '#CE1126',
+                            yellow: '#FCD116'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .stage-wrap { position: relative; width: 100%; height: calc(100vh - 180px); min-height: 320px; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+        /* Annex B Standard Formal Letter Styling */
+        .annex-b-sheet {
+            font-family: "Times New Roman", Times, Georgia, serif;
+            color: #000000;
+            background: #ffffff;
+            line-height: 1.45;
+            font-size: 11pt;
+        }
+        .annex-b-page {
+            width: 8.5in;
+            min-height: 11in;
+            padding: 0.75in 0.85in 0.7in 0.85in;
+            margin: 0 auto 1.25rem auto;
+            background: #ffffff;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+            border: 1px solid #cbd5e1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+        .annex-b-body {
+            font-size: 11pt;
+            line-height: 1.45;
+        }
+        .annex-b-body p {
+            margin-top: 0;
+            margin-bottom: 11pt;
+        }
+        .annex-b-list {
+            margin-top: 4pt;
+            margin-bottom: 12pt;
+            padding-left: 22pt;
+        }
+        .annex-b-list > li {
+            margin-bottom: 7pt;
+            padding-left: 4pt;
+        }
+        .annex-b-list > li:last-child {
+            margin-bottom: 0;
+        }
+        .annex-b-sublist {
+            margin-top: 4pt;
+            margin-bottom: 4pt;
+            padding-left: 18pt;
+            list-style-type: lower-alpha;
+        }
+        .annex-b-sublist > li {
+            margin-bottom: 3pt;
+            padding-left: 3pt;
+        }
+        .annex-b-note {
+            margin-top: 4pt;
+            margin-bottom: 0;
+            padding-left: 16pt;
+            font-size: 10pt;
+            line-height: 1.38;
+        }
+        .annex-fill {
+            display: inline-block;
+            border-bottom: 1px solid #000000;
+            min-width: 135px;
+            padding: 0 5px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.2;
+        }
+        .annex-fill-left {
+            display: inline-block;
+            border-bottom: 1px solid #000000;
+            min-width: 150px;
+            padding: 0 5px;
+            font-weight: 700;
+            text-align: left;
+            line-height: 1.2;
+        }
+        .annex-b-footer {
+            padding-top: 8pt;
+            margin-top: 12pt;
+            border-top: 1px solid #334155;
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 8pt;
+            line-height: 1.35;
+            color: #334155;
+        }
+
+        @media print {
+            @page {
+                size: letter portrait;
+                margin: 0.65in 0.75in 0.6in 0.75in;
+            }
+
+            .no-print,
+            #app-header,
+            #app-main,
+            #cos-modal,
+            #db-modal,
+            #gdrive-modal,
+            #toast {
+                display: none !important;
+            }
+
+            html, body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+
+            #annex-b-modal {
+                position: static !important;
+                display: block !important;
+                inset: auto !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                background: transparent !important;
+                overflow: visible !important;
+            }
+
+            #annex-b-modal > div {
+                max-width: none !important;
+                width: 100% !important;
+                height: auto !important;
+                max-height: none !important;
+                box-shadow: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                overflow: visible !important;
+            }
+
+            #annex-b-modal .flex-1 {
+                display: block !important;
+                overflow: visible !important;
+                height: auto !important;
+            }
+
+            #annex-b-modal .lg\:col-span-8 {
+                display: block !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                background: #ffffff !important;
+                overflow: visible !important;
+            }
+
+            #annex-b-print-area {
+                display: block !important;
+                position: static !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+            }
+
+            .annex-b-page {
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+                width: 100% !important;
+                min-height: 9.8in !important;
+                height: auto !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .annex-b-page:last-child {
+                page-break-after: auto !important;
+                break-after: auto !important;
+            }
+
+            body.printing-dashboard #app-header,
+            body.printing-dashboard #app-main {
+                display: block !important;
+            }
+
+            body.printing-dashboard #annex-b-modal,
+            body.printing-dashboard #annex-b-print-area {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header id="app-header" class="bg-dswd-blue text-white shadow-md border-b-4 border-dswd-red sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-white text-dswd-blue w-10 h-10 rounded-xl flex items-center justify-center font-extrabold shadow">
+                    <i class="fa-solid fa-users-gear text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight">WIFEY TRACKER APP</h1>
+                        <span class="bg-dswd-red text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">COS RAO 00003 &amp; 2026 Annex A/B</span>
+                        <button type="button" onclick="openDriveSettingsModal()" id="gdrive-status-badge" class="no-print bg-blue-950/90 hover:bg-blue-900 text-amber-200 border border-amber-400/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer">
+                            <i class="fa-brands fa-google-drive text-dswd-yellow"></i>
+                            <span id="gdrive-status-text">GDrive / Sheet: Setup</span>
+                        </button>
+                    </div>
+                    <p class="text-xs text-blue-100">DSWD FO Caraga COS Onboarding • 2026 Requirements • Annex B Job Offer Auto-Print</p>
+                </div>
+            </div>
+
+            <div class="no-print flex items-center gap-2 flex-wrap">
+                <button type="button" onclick="openAnnexBModal()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition cursor-pointer">
+                    <i class="fa-solid fa-file-signature"></i>
+                    <span>Print Annex B</span>
+                </button>
+                <button type="button" onclick="openDatabaseModal()" class="bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl border border-blue-700 flex items-center gap-1.5 transition cursor-pointer">
+                    <i class="fa-solid fa-database"></i>
+                    <span>COS Database</span>
+                </button>
+                <button type="button" onclick="syncToGoogleDrive(false)" class="bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition cursor-pointer">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span>Sync Now</span>
+                </button>
+                <button type="button" onclick="printDashboard()" class="bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl border border-white/20 flex items-center gap-1.5 transition cursor-pointer">
+                    <i class="fa-solid fa-print"></i>
+                    <span class="hidden sm:inline">Print</span>
+                </button>
+                <button type="button" onclick="openAddModal()" class="bg-emerald-500 hover:bg-emerald-400 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow flex items-center gap-1.5 transition cursor-pointer">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Add COS Hire</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main id="app-main" class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+
+        <!-- Summary Cards -->
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                <p class="text-xs font-bold uppercase text-slate-500">Total COS Hires</p>
+                <p id="stat-total" class="text-2xl sm:text-3xl font-extrabold text-dswd-blue mt-1">0</p>
+                <p class="text-xs text-slate-400 mt-1">Active onboarding records</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                <p class="text-xs font-bold uppercase text-slate-500">Phase 1: Prep</p>
+                <p id="stat-p1" class="text-2xl sm:text-3xl font-extrabold text-sky-600 mt-1">0</p>
+                <p class="text-xs text-slate-400 mt-1">Pre-1st day &amp; requirements</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                <p class="text-xs font-bold uppercase text-slate-500">Phase 2 &amp; 3</p>
+                <p id="stat-p23" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</p>
+                <p class="text-xs text-slate-400 mt-1">Induction, CCEF, 201 &amp; payroll</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                <p class="text-xs font-bold uppercase text-slate-500">Completed</p>
+                <p id="stat-done" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0</p>
+                <p class="text-xs text-slate-400 mt-1">All onboarding steps done</p>
+            </div>
+        </section>
+
+        <!-- Search & Filter Bar -->
+        <section class="no-print bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+            <div class="flex flex-wrap gap-2" id="filter-buttons">
+                <button type="button" data-filter="all" onclick="setFilter('all')" class="filter-btn bg-dswd-blue text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">All COS</button>
+                <button type="button" data-filter="prep" onclick="setFilter('prep')" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">Phase 1: Prep</button>
+                <button type="button" data-filter="active" onclick="setFilter('active')" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">Phase 2–3</button>
+                <button type="button" data-filter="done" onclick="setFilter('done')" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">Completed</button>
+                <button type="button" data-filter="declined" onclick="setFilter('declined')" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">Declined / Rescinded</button>
+            </div>
+            <div class="relative w-full sm:w-80">
+                <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="search-input" oninput="renderPersonnelList()" placeholder="Search name, position, division, status..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+            </div>
+        </section>
+
+        <!-- COS Cards Container -->
+        <div class="stage-wrap overflow-y-auto custom-scrollbar pr-1">
+            <section id="personnel-list" class="space-y-4"></section>
+            <div id="empty-state" class="hidden bg-white rounded-2xl p-10 text-center border border-slate-200 shadow-sm">
+                <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
+                <h3 class="text-base font-bold text-slate-700">No COS onboarding records found</h3>
+                <p class="text-sm text-slate-500 mt-1">Click <strong>Add COS Hire</strong> to create a new record or adjust your filter/search.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add / Edit COS Modal -->
+    <div id="cos-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+            <div class="bg-dswd-blue text-white px-5 py-4 flex items-center justify-between">
+                <h2 id="cos-modal-title" class="font-bold text-base">Add COS Hire</h2>
+                <button type="button" onclick="closeCosModal()" class="text-blue-100 hover:text-white text-lg cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="cos-form" onsubmit="handleCosSubmit(event)" class="p-5 space-y-4 overflow-y-auto custom-scrollbar text-sm">
+                <input type="hidden" id="cos-edit-id">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Salutation</label>
+                        <select id="cos-salutation" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none bg-white">
+                            <option value="Mr.">Mr.</option>
+                            <option value="Ms.">Ms.</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block font-bold text-slate-700 mb-1">Full Name *</label>
+                        <input type="text" id="cos-name" required placeholder="e.g. Dela Cruz, Juan A." class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Residential / Mailing Address (for Annex B)</label>
+                    <input type="text" id="cos-address" placeholder="e.g. Purok 4, Brgy. Libertad, Butuan City" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Position / Designation *</label>
+                        <input type="text" id="cos-position" required placeholder="e.g. Social Welfare Officer II" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Division / Office (ODSU)</label>
+                        <input type="text" id="cos-division" placeholder="e.g. Promotive Services Division" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Assignment Area</label>
+                        <input type="text" id="cos-area" placeholder="e.g. Field Office Caraga / Agusan del Norte" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Monthly Gross Compensation (Php)</label>
+                        <input type="text" id="cos-salary" placeholder="e.g. 36,619.00" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Hiring Status Category</label>
+                        <select id="cos-category" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none bg-white">
+                            <option value="Newly Hired">Newly Hired</option>
+                            <option value="Returnee">Returnee</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Offer / Onboarding Status</label>
+                        <select id="cos-status" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none bg-white">
+                            <option value="Pending">Pending</option>
+                            <option value="Accepted">Accepted</option>
+                            <option value="Declined">Declined</option>
+                            <option value="Rescinded">Rescinded</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Deployment Type</label>
+                        <select id="cos-assignment" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none bg-white">
+                            <option value="FO-based">FO-based</option>
+                            <option value="Field-based">Field-based</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Decline / Rescind Reason or Remarks (if applicable)</label>
+                    <input type="text" id="cos-decline-reason" placeholder="e.g. Accepted another offer / No response within 3 calendar days" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">HRPPMS Report Deadline</label>
+                        <input type="date" id="cos-hrppms-date" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Assumption / Start Date</label>
+                        <input type="date" id="cos-assumption" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Contract Duration Until</label>
+                        <input type="date" id="cos-contract-until" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Division/Section Head / RPC Name</label>
+                        <input type="text" id="cos-supervisor" placeholder="e.g. Archie D. Turtur" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Head / RPC Position</label>
+                        <input type="text" id="cos-supervisor-pos" placeholder="e.g. Division Chief / SWO V" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Onboarding Coordinator</label>
+                        <input type="text" id="cos-coordinator" placeholder="e.g. Sheena-Mae V. Mate" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Coordinator Mobile</label>
+                        <input type="text" id="cos-coordinator-mobile" placeholder="e.g. 0917-123-4567" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Peer Buddy</label>
+                        <input type="text" id="cos-buddy" placeholder="e.g. Emelyn L. Mintal" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                </div>
+                <div class="pt-2 flex justify-end gap-2 border-t border-slate-100">
+                    <button type="button" onclick="closeCosModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 cursor-pointer">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-dswd-blue hover:bg-dswd-dark text-white font-bold cursor-pointer">Save Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Annex B Auto-Fill & 2-Page Print Modal -->
+    <div id="annex-b-modal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-white rounded-2xl max-w-6xl w-full shadow-2xl border border-slate-200 overflow-hidden h-[95vh] flex flex-col">
+            <div class="no-print bg-dswd-blue text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-file-signature text-dswd-yellow text-lg"></i>
+                    <div>
+                        <h2 class="font-bold text-sm sm:text-base">ANNEX B • Job Offer Letter (Auto-Fill &amp; Print)</h2>
+                        <p class="text-[11px] text-blue-100">DSWD-GF-010A | REV 01 | 04 FEB 2025 • Automatically populated from selected COS Hire</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="saveAndPrintAnnexB()" class="bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold px-4 py-2 rounded-xl shadow flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Save &amp; Print Annex B</span>
+                    </button>
+                    <button type="button" onclick="closeAnnexBModal()" class="text-blue-100 hover:text-white text-lg px-2 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <!-- Left Auto-Fill Controls -->
+                <div class="no-print lg:col-span-4 bg-slate-50 border-r border-slate-200 p-4 overflow-y-auto custom-scrollbar space-y-3 text-xs">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Select COS Hire Record</label>
+                        <select id="ab-record-select" onchange="onAnnexBRecordChange()" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white font-semibold focus:ring-2 focus:ring-dswd-blue focus:outline-none"></select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Letter Date</label>
+                            <input type="text" id="ab-letter-date" oninput="updateAnnexBPreview()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Salutation</label>
+                            <select id="ab-salutation" onchange="updateAnnexBPreview()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                                <option value="Mr.">Mr.</option>
+                                <option value="Ms.">Ms.</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Applicant Full Name</label>
+                        <input type="text" id="ab-name" oninput="updateAnnexBPreview()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Applicant Address</label>
+                        <input type="text" id="ab-address" oninput="updateAnnexBPreview()" placeholder="Brgy., Municipality/City, Province" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Position Offered</label>
+                            <input type="text" id="ab-position" oninput="updateAnnexBPreview()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Area of Assignment</label>
+                            <input type="text" id="ab-area" oninput="updateAnnexBPreview()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Assigned ODSU / Division</label>
+                        <input type="text" id="ab-odsu" oninput="updateAnnexBPreview()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Div/Sec Head / RPC</label>
+                            <input type="text" id="ab-head-name" oninput="updateAnnexBPreview()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Head / RPC Position</label>
+                            <input type="text" id="ab-head-pos" oninput="updateAnnexBPreview()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Monthly Gross (Php)</label>
+                            <input type="text" id="ab-salary" oninput="updateAnnexBPreview()" placeholder="e.g. 36,619.00" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Contract Until</label>
+                            <input type="text" id="ab-contract-until" oninput="updateAnnexBPreview()" placeholder="e.g. December 31, 2026" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Report to HRPPMS On</label>
+                            <input type="text" id="ab-hrppms-date" oninput="updateAnnexBPreview()" placeholder="e.g. December 18, 2026" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Assume Duty Starting On</label>
+                            <input type="text" id="ab-assume-date" oninput="updateAnnexBPreview()" placeholder="e.g. January 4, 2027" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Onboarding Coordinator Name</label>
+                        <input type="text" id="ab-coord-name" oninput="updateAnnexBPreview()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Coordinator Mobile</label>
+                            <input type="text" id="ab-coord-mobile" oninput="updateAnnexBPreview()" placeholder="09XX-XXX-XXXX" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Coordinator Email</label>
+                            <input type="text" id="ab-coord-email" oninput="updateAnnexBPreview()" value="onboarding.focrg@dswd.gov.ph" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Signatory Name</label>
+                            <input type="text" id="ab-signatory" oninput="updateAnnexBPreview()" value="GENELYN P. MARTURILLAS" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Signatory Title</label>
+                            <input type="text" id="ab-signatory-title" oninput="updateAnnexBPreview()" value="HRPPMS Head, AO V" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex gap-2">
+                        <button type="button" onclick="saveAnnexBFieldsOnly()" class="flex-1 bg-dswd-blue hover:bg-dswd-dark text-white font-bold py-2 rounded-xl cursor-pointer">Save Details</button>
+                        <button type="button" onclick="saveAndPrintAnnexB()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 rounded-xl cursor-pointer">Print 2 Pages</button>
+                    </div>
+                </div>
+
+                <!-- Right Live 2-Page Print Preview -->
+                <div class="lg:col-span-8 bg-slate-200/80 p-4 overflow-auto custom-scrollbar">
+                    <div id="annex-b-print-area" class="annex-b-sheet">
+                        <!-- PAGE 1 OF 2 -->
+                        <div class="annex-b-page">
+                            <div class="annex-b-body">
+                                <div class="text-center font-bold text-[12pt] tracking-widest uppercase mb-3">ANNEX B</div>
+
+                                <!-- Official Letterhead -->
+                                <div class="flex items-center justify-between border-b-2 border-dswd-blue pb-2.5 mb-5">
+                                    <div class="flex items-center gap-3">
+                                        <img
+                                            src="dswd-logo.png"
+                                            alt="DSWD Logo"
+                                            class="w-12 h-12 object-contain shrink-0"
+                                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                        >
+                                        <div class="hidden w-11 h-11 rounded-md bg-dswd-blue text-white items-center justify-center font-extrabold text-xs tracking-tighter border-2 border-dswd-red shrink-0">
+                                            DSWD
+                                        </div>
+                                        <div style="font-family: Arial, Helvetica, sans-serif;">
+                                            <div class="text-[15pt] font-extrabold text-dswd-blue leading-none tracking-tight">DSWD</div>
+                                            <div class="text-[8.5pt] font-semibold text-slate-800 leading-snug mt-0.5">Department of Social Welfare and Development</div>
+                                            <div class="bg-dswd-blue text-white text-[8pt] font-bold px-2 py-0.5 mt-1 inline-block">Field Office - Caraga Region</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right" style="font-family: Arial, Helvetica, sans-serif;">
+                                        <div class="text-[8.5pt] font-extrabold text-dswd-blue uppercase tracking-wide">BAGONG PILIPINAS</div>
+                                        <div class="text-[7.5pt] text-slate-600 mt-0.5">DSWD-GF-010A | REV 01 | 04 FEB 2025</div>
+                                    </div>
+                                </div>
+
+                                <!-- Date Block -->
+                                <p id="pv-letter-date" class="font-semibold" style="margin-bottom: 14pt;">December 11, 2026</p>
+
+                                <!-- Inside Address Block -->
+                                <div style="margin-bottom: 14pt; line-height: 1.35;">
+                                    <div id="pv-name" class="font-bold uppercase">DELA CRUZ, JUAN A.</div>
+                                    <div id="pv-address">Field Office Caraga</div>
+                                </div>
+
+                                <!-- Salutation -->
+                                <p style="margin-bottom: 12pt;">
+                                    Dear <span id="pv-salutation" class="font-bold">Mr.</span> <span id="pv-surname" class="annex-fill-left">Dela Cruz</span>,
+                                </p>
+
+                                <!-- Opening -->
+                                <p class="font-bold" style="margin-bottom: 10pt;">Congratulations!</p>
+
+                                <p class="text-justify">
+                                    We are pleased to inform you that you have been selected for a position with the Department of Social Welfare and Development Caraga Region.
+                                </p>
+
+                                <p class="text-justify">
+                                    The position we are offering of which you <strong>applied/recommended</strong> for is <strong id="pv-position">[POSITION]</strong> which is based within <strong id="pv-area">Field Office Caraga or Area of Assignment</strong>. Hence, the terms of reference of the position are as follows:
+                                </p>
+
+                                <!-- Terms of Reference -->
+                                <ol class="annex-b-list text-justify">
+                                    <li>
+                                        This position is assigned or shall report to the <strong id="pv-odsu">ODSU</strong> under the supervision of the <strong>Division/Section Head/RPC</strong>, <span id="pv-head-name" class="annex-fill">________________</span>, <span id="pv-head-pos" class="annex-fill">________________</span>.
+                                    </li>
+                                    <li>
+                                        The Department currently adopts a Full Flexitime schedule, in which all employees must complete <strong>forty (40) hours per week</strong>. On Monday, all employees should time in before 8:00 AM to avoid being tagged as late. For the rest of the days of the week (Tuesday&ndash;Friday), full flexitime will be applicable but employees may only time-in before 8:30 AM for field-based employees and 9:00 AM for field-office employees to avoid being tagged as late (please refer to the HR orientation guide for an example).
+                                    </li>
+                                    <li>
+                                        This position is not a regular/permanent status. You will be under a Contract of Service employment status. Hence, engagement will be on a Memorandum of Agreement (MOA) basis.
+                                    </li>
+                                    <li>
+                                        The monthly gross compensation is <strong>Php <span id="pv-salary" class="annex-fill">______________</span></strong> and having NO extra or other benefits as inherent for a Contract of Service employment basis.
+                                    </li>
+                                    <li>
+                                        The contract duration is until <span id="pv-contract-until" class="annex-fill">____________________</span> and may be renewed or terminated subject to the conditions stipulated in the contract. We therefore advise you to carefully read the contract before signing the document.
+                                    </li>
+                                </ol>
+
+                                <p class="text-justify" style="margin-bottom: 6pt;">
+                                    Prior to your deployment at your assigned area or duty, you are required to undergo the onboarding process, which are as follows:
+                                </p>
+
+                                <ol class="annex-b-list text-justify" style="margin-bottom: 0;">
+                                    <li>
+                                        The newly hired staff reports to the DSWD Human Resource Planning and Performance Management Section (HRPPMS) on <span id="pv-hrppms-date" class="annex-fill">____________________</span> or earlier <em>(at least five (5) working days upon receipt of this job offer via email)</em> for the following activities:
+                                        <ol class="annex-b-sublist">
+                                            <li>Submission of the Set A of the attached employment requirements (Annex B); and</li>
+                                            <li>Signing of contract and job offer.</li>
+                                        </ol>
+                                        <p class="annex-b-note">
+                                            <em>Note:</em> For field-based staff, make sure that you obtain your introductory letter and signed Certification of Assumption to Duty prior to your deployment from HRPPMS (% Onboarding Staff).
+                                        </p>
+                                    </li>
+                                </ol>
+                            </div>
+
+                            <!-- Page 1 Footer -->
+                            <div class="annex-b-footer">
+                                <div class="font-bold text-slate-900">PAGE 1 of 2</div>
+                                <div>DSWD Field Office Caraga R. Palma St., Butuan City, Philippines 8600</div>
+                                <div>Website: https://www.caraga.dswd.gov.ph &nbsp;|&nbsp; Tel Nos.: (085) 303 8620</div>
+                            </div>
+                        </div>
+
+                        <!-- PAGE 2 OF 2 -->
+                        <div class="annex-b-page">
+                            <div class="annex-b-body">
+                                <div class="text-right italic font-bold text-slate-700" style="font-family: Arial, Helvetica, sans-serif; font-size: 8pt; margin-bottom: 14pt;">
+                                    DSWD-GF-010A | REV 01 | 04 FEB 2025
+                                </div>
+
+                                <p class="text-justify">
+                                    Lastly, upon arrival to the area of assignment, the newly hired staff shall inform the HRPPMS of their arrival thru email along with the copy of assumption to duty duly countersigned by the immediate supervisor.
+                                </p>
+
+                                <p class="text-justify">
+                                    Please be informed that you are required to assume/report for duty starting on <span id="pv-assume-date" class="annex-fill">____________________</span> or upon the completion of all your requirements. If you encounter any issues with the given schedule, please do not hesitate to contact your assigned Onboarding Coordinator, <strong id="pv-coord-name">[Name of Onboarding Coordinator]</strong> through his/her <strong id="pv-coord-mobile">[mobile number]</strong> or email <strong id="pv-coord-email">[onboarding.focrg@dswd.gov.ph]</strong>.
+                                </p>
+
+                                <p class="text-justify">
+                                    In cases wherein you can't comply with the requirements prior to your effective date, please be informed that the release of your initial salary will depend on your prompt compliance with the pre-employment requirements; and the availability of personnel to sign the contract of service and payroll. Thus, you may begin your assumption to duty and request for an extension of the deadline for the submission of your requirements (stipulated in the Annex A); but please be aware that this will result in a delay in the release of your salary.
+                                </p>
+
+                                <p class="text-justify">
+                                    If you agree with the aforementioned provisions/statements, please affix your signature in the space provided below and return the form to the HRPPMS Section.
+                                </p>
+
+                                <p class="text-justify" style="margin-bottom: 16pt;">
+                                    Thank you and we are looking forward to working with you with utmost confidence that you can contribute significantly to the goal and objective of the Department.
+                                </p>
+
+                                <!-- Complimentary Close -->
+                                <p style="margin-bottom: 24pt;">Sincerely,</p>
+
+                                <!-- Signatory Block -->
+                                <div style="margin-bottom: 24pt; line-height: 1.35;">
+                                    <div id="pv-signatory" class="font-bold uppercase">GENELYN P. MARTURILLAS</div>
+                                    <div id="pv-signatory-title">HRPPMS Head, AO V</div>
+                                    <div>DSWD Caraga</div>
+                                </div>
+
+                                <!-- Conforme / Acceptance Block -->
+                                <div class="border-t border-slate-900" style="padding-top: 14pt;">
+                                    <p class="text-justify" style="margin-bottom: 28pt;">
+                                        I, the undersigned, hereby accept the position <strong id="pv-accept-position">Position</strong> with a monthly gross compensation of <strong>Php <span id="pv-accept-salary" class="annex-fill">______________</span></strong>, effective <span id="pv-accept-effective" class="annex-fill">____________________</span>.
+                                    </p>
+
+                                    <div class="flex justify-between items-end gap-8" style="padding-top: 8pt;">
+                                        <div class="w-64 text-center">
+                                            <div class="font-bold uppercase text-[10pt] pb-0.5" id="pv-sign-name"></div>
+                                            <div class="border-t border-slate-900 pt-1 text-[9.5pt]">Signature over Printed Name</div>
+                                        </div>
+                                        <div class="w-48 text-center">
+                                            <div class="pb-0.5 text-[10pt]">&nbsp;</div>
+                                            <div class="border-t border-slate-900 pt-1 text-[9.5pt]">Date</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Page 2 Footer -->
+                            <div class="annex-b-footer">
+                                <div class="font-bold text-slate-900">PAGE 2 of 2</div>
+                                <div>DSWD Field Office Caraga R. Palma St., Butuan City, Philippines 8600</div>
+                                <div>Website: https://www.caraga.dswd.gov.ph &nbsp;|&nbsp; Tel Nos.: (085) 303 8620</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Master COS Database Modal -->
+    <div id="db-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-6xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="bg-dswd-blue text-white px-5 py-4 flex items-center justify-between">
+                <div>
+                    <h2 class="font-bold text-base">COS Onboarding Master Database</h2>
+                    <p class="text-xs text-blue-100">Synced with Google Drive &amp; Google Sheets (Last-In at Bottom Row)</p>
+                </div>
+                <button type="button" onclick="closeDatabaseModal()" class="text-blue-100 hover:text-white text-lg cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="exportCsv()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-file-csv"></i><span>Export CSV</span>
+                    </button>
+                    <button type="button" onclick="exportJsonBackup()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-download"></i><span>Backup JSON</span>
+                    </button>
+                    <label class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-upload"></i><span>Restore JSON</span>
+                        <input type="file" accept=".json" onchange="importJsonBackup(event)" class="hidden">
+                    </label>
+                    <button type="button" onclick="downloadAppsScriptCode()" class="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-code"></i><span>Export Code.gs</span>
+                    </button>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="loadFromGoogleDrive(false)" class="bg-sky-600 hover:bg-sky-500 text-white font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-cloud-arrow-down"></i><span>Load from Drive</span>
+                    </button>
+                    <button type="button" onclick="syncToGoogleDrive(false)" class="bg-dswd-blue hover:bg-dswd-dark text-white font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-cloud-arrow-up"></i><span>Save to Drive &amp; Sheet</span>
+                    </button>
+                </div>
+            </div>
+            <div class="p-4 overflow-auto custom-scrollbar flex-1">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-600 uppercase border-b border-slate-200">
+                            <th class="p-2.5">Name</th>
+                            <th class="p-2.5">Position</th>
+                            <th class="p-2.5">Offer Status</th>
+                            <th class="p-2.5">Assumption</th>
+                            <th class="p-2.5">Steps</th>
+                            <th class="p-2.5">2026 Reqs</th>
+                            <th class="p-2.5 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="db-table-body" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Google Drive & Google Sheets Configuration Modal -->
+    <div id="gdrive-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+            <div class="bg-dswd-blue text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-brands fa-google-drive text-dswd-yellow text-xl"></i>
+                    <div>
+                        <h2 class="font-bold text-base">Google Drive &amp; Google Sheets Configuration</h2>
+                        <p class="text-xs text-blue-100">Save COS records automatically to your Google Drive &amp; existing Google Sheet</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeDriveSettingsModal()" class="text-blue-100 hover:text-white text-lg cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-5 space-y-4 overflow-y-auto custom-scrollbar text-sm">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Google Apps Script Web App URL</label>
+                    <input type="url" id="gdrive-webhook-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none font-mono text-xs">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Google Drive File Name</label>
+                        <input type="text" id="gdrive-file-name" value="DSWD_COS_Tracker_DB.json" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Google Drive Folder Name (Optional)</label>
+                        <input type="text" id="gdrive-folder-name" value="DSWD COS Onboarding" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Existing Google Sheet URL or ID (Optional)</label>
+                        <input type="text" id="gsheet-id-or-url" placeholder="https://docs.google.com/spreadsheets/d/..." class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Google Sheet Tab Name</label>
+                        <input type="text" id="gsheet-tab-name" value="COS_Onboarding_DB" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-dswd-blue focus:outline-none">
+                    </div>
+                </div>
+
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                    <input type="checkbox" id="gdrive-auto-sync" checked class="h-4 w-4 rounded border-slate-300 text-dswd-blue focus:ring-dswd-blue">
+                    <div>
+                        <div class="font-bold text-slate-700 text-xs">Auto-save to Google Drive &amp; Google Sheet whenever records change</div>
+                        <div class="text-[11px] text-slate-500">Automatically syncs updates after adding, editing, deleting, printing Annex B, or updating offer status.</div>
+                    </div>
+                </label>
+
+                <details class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                    <summary class="font-bold text-xs text-dswd-blue cursor-pointer">View Google Apps Script Code (Paste in script.google.com &amp; Deploy as Web App)</summary>
+                    <div class="mt-2 mb-2 flex flex-wrap items-center justify-between gap-2">
+                        <p class="text-[11px] text-slate-600">
+                            In Google Apps Script: <strong>Deploy &gt; New deployment &gt; Web app</strong>, set <strong>Execute as: Me</strong> and <strong>Who has access: Anyone</strong>, then paste the Web App URL above.
+                        </p>
+                        <button type="button" onclick="downloadAppsScriptCode()" class="bg-amber-500 hover:bg-amber-400 text-slate-900 text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1 cursor-pointer">
+                            <i class="fa-solid fa-download"></i><span>Download Code.gs</span>
+                        </button>
+                    </div>
+                    <textarea id="apps-script-snippet" readonly rows="10" class="w-full p-2.5 font-mono text-[10px] bg-slate-900 text-emerald-200 rounded-lg border border-slate-700 custom-scrollbar">function extractSpreadsheetId(input) {
+  if (!input) return '';
+  const str = String(input).trim();
+  if (/\/spreadsheets\/d\/e\//.test(str)) return '';
+  const match = str.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+  return match ? match[1] : str;
+}
+
+function writeRowsToSheet(spreadsheetId, tabName, rows) {
+  if (!spreadsheetId || !Array.isArray(rows)) return;
+  const ss = SpreadsheetApp.openById(spreadsheetId);
+  const sheetTitle = (tabName || 'COS_Onboarding_DB').trim();
+  let sheet = ss.getSheetByName(sheetTitle);
+  if (!sheet) {
+    sheet = ss.insertSheet(sheetTitle);
+  }
+  sheet.clearContents();
+  if (rows.length > 0) {
+    sheet.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
+  }
+}
+
+function doPost(e) {
+  try {
+    const payload = JSON.parse(e.postData.contents);
+    const fileName = payload.fileName || 'DSWD_COS_Tracker_DB.json';
+    const folderName = (payload.folderName || '').trim();
+    const contentStr = JSON.stringify(payload.data || {}, null, 2);
+
+    let folder = DriveApp.getRootFolder();
+    if (folderName) {
+      const folders = DriveApp.getFoldersByName(folderName);
+      folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
+    }
+
+    const existing = folder.getFilesByName(fileName);
+    let file;
+    if (existing.hasNext()) {
+      file = existing.next();
+      file.setContent(contentStr);
+    } else {
+      file = folder.createFile(fileName, contentStr, MimeType.PLAIN_TEXT);
+    }
+
+    const sheetId = extractSpreadsheetId(payload.spreadsheetId || payload.spreadsheetUrl || '');
+    if (sheetId && Array.isArray(payload.sheetRows)) {
+      writeRowsToSheet(sheetId, payload.sheetTabName, payload.sheetRows);
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true, updatedAt: new Date().toISOString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet(e) {
+  try {
+    const fileName = (e.parameter && e.parameter.fileName) || 'DSWD_COS_Tracker_DB.json';
+    const folderName = ((e.parameter && e.parameter.folderName) || '').trim();
+    let folder = DriveApp.getRootFolder();
+    if (folderName) {
+      const folders = DriveApp.getFoldersByName(folderName);
+      if (folders.hasNext()) folder = folders.next();
+    }
+    const files = folder.getFilesByName(fileName);
+    if (!files.hasNext()) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ ok: true, found: false, data: null }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    const parsed = JSON.parse(files.next().getBlob().getDataAsString('UTF-8'));
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true, found: true, data: parsed }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</textarea>
+                </details>
+            </div>
+            <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap justify-between gap-2">
+                <button type="button" onclick="loadFromGoogleDrive(false)" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">Load from Drive</button>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeDriveSettingsModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100 cursor-pointer">Close</button>
+                    <button type="button" onclick="saveDriveSettingsAndSync()" class="px-5 py-2 rounded-xl bg-dswd-blue hover:bg-dswd-dark text-white text-xs font-bold cursor-pointer">Save &amp; Sync Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-[60] bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-700 max-w-sm"></div>
+
+    <script>
+        const DEFAULT_GDRIVE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwZ3FI7HMtlKlTqfxJLDu5Jmt2vPbwikQHFf5Rn0JfC3L6r6GlrE8lcZ1dW-UwUZ17O/exec';
+        const DEFAULT_GSHEET_URL_OR_ID = 'https://docs.google.com/spreadsheets/d/1KxvNHz9vSdkt2gE2uDtUh5glNd5KdeYVaojFpEtrKPA/edit';
+        const DEFAULT_GSHEET_TAB_NAME = 'COS_Onboarding_DB';
+        const DEFAULT_PUBLISHED_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTu3sNNA1qLy4AYdS-xj2U9st5hoBlqSdYUHtKftK7pwM5s8ANmB6q-PlyksGpv-Q/pub?output=csv';
+        const CONFIG_STORAGE_KEY = 'wifey_cos_gdrive_config_v1';
+        const LOCAL_BACKUP_STORAGE_KEY = 'wifey_cos_records_backup_v1';
+
+        const ONBOARDING_STEPS = [
+            {
+                        "id": "p1_1",
+                        "phase": 1,
+                        "label": "1. Assign HRPPMS Onboarding Coordinator & update database (within 3 working days)",
+                        "owner": "HRPPMS / Coordinator"
+            },
+            {
+                        "id": "p1_2",
+                        "phase": 1,
+                        "label": "2. Send job offer (Annex B), Annex A checklist & HR orientation schedule",
+                        "owner": "Onboarding Coordinator",
+                        "badge": "Annex B"
+            },
+            {
+                        "id": "p1_3",
+                        "phase": 1,
+                        "label": "3. Track Job Offer Acceptance / Follow-up within 3 calendar days",
+                        "owner": "Onboarding Coordinator",
+                        "badge": "Annex B",
+                        "hasOfferCondition": true
+            },
+            {
+                        "id": "p1_4",
+                        "phase": 1,
+                        "label": "4. Post notice (MyPortal/IRIS/bulletin) & notify RICTMS, HRWS, LDS, Admin, ODSU & PMS focal",
+                        "owner": "Onboarding Coordinator"
+            },
+            {
+                        "id": "p1_5",
+                        "phase": 1,
+                        "label": "5. Prepare Onboarding Kit (Annexes B\u2013F + eval link), conduct HR orientation & check Annex A (Annex H/I)",
+                        "owner": "Onboarding Coordinator"
+            },
+            {
+                        "id": "p1_6",
+                        "phase": 1,
+                        "label": "6. Route contract (complete signatures within 7 working days), PAS (MyPortal/IDs/biometric) & LDS (DIVA within 10 working days)",
+                        "owner": "HRPPMS / PAS / LDS"
+            },
+            {
+                        "id": "p2_1",
+                        "phase": 2,
+                        "label": "7. Report/endorse to ODSU, sign Certificate of Assumption to Duty (Annex E) & submit to HRPPMS",
+                        "owner": "ODSU / HRPPMS",
+                        "badge": "Annex E"
+            },
+            {
+                        "id": "p2_2",
+                        "phase": 2,
+                        "label": "8. Set Office/Division/Individual performance targets (within 5 working days), coaching/mentoring & Peer Buddy support",
+                        "owner": "Supervisor / Peer Buddy"
+            },
+            {
+                        "id": "p3_1",
+                        "phase": 3,
+                        "label": "9. Submit CCEF (Commitment Phase) + Rating Guide (within 5 working days of assumption) & Onboarding Evaluation (Annex G)",
+                        "owner": "Newly Hired / HRPPMS",
+                        "badge": "Annex G"
+            },
+            {
+                        "id": "p3_2",
+                        "phase": 3,
+                        "label": "10. Endorse to PAS for payroll inclusion & 201 file transmittal (within 15 working days from complete reqs + signed/notarized contract)",
+                        "owner": "HRPPMS / PAS"
+            },
+            {
+                        "id": "p3_3",
+                        "phase": 3,
+                        "label": "11. HRWS Welcome Banner issued & posted (1st to 2nd month)",
+                        "owner": "HRWS"
+            }
+];
+
+        const COS_REQUIREMENTS_2026 = [
+            {
+                        "id": "req_a01",
+                        "set": "A",
+                        "label": "1. Contract of Employment (2 original copies; facilitated at office upon complete requirements)"
+            },
+            {
+                        "id": "req_a02",
+                        "set": "A",
+                        "label": "2. Form 212 PDS (revised 2026, notarized + WES + passport-size photo, 1 original copy; check before notarizing & print back-to-back)"
+            },
+            {
+                        "id": "req_a03",
+                        "set": "A",
+                        "label": "3. Work Experience Sheet (1 original copy)"
+            },
+            {
+                        "id": "req_a04",
+                        "set": "A",
+                        "label": "4. Authenticated/Original Transcript of Records & Original Diploma (if applicable)"
+            },
+            {
+                        "id": "req_a05",
+                        "set": "A",
+                        "label": "5. CSC / RA 1080 valid license photocopy (if applicable)"
+            },
+            {
+                        "id": "req_a06",
+                        "set": "A",
+                        "label": "6. Medical Certificate (CSC Form 211, 1 original) + Chest X-Ray, Drug Test, Blood Type & Hepa B original lab results"
+            },
+            {
+                        "id": "req_a07",
+                        "set": "A",
+                        "label": "7. PSA Birth Certificate (1 colored photocopy)"
+            },
+            {
+                        "id": "req_a08",
+                        "set": "A",
+                        "label": "8. PSA Marriage Certificate (1 colored photocopy, if applicable)"
+            },
+            {
+                        "id": "req_a09",
+                        "set": "A",
+                        "label": "9. NBI Clearance (1 original copy + OR photocopy if HIT)"
+            },
+            {
+                        "id": "req_a10",
+                        "set": "A",
+                        "label": "10. Police Clearance (1 original copy)"
+            },
+            {
+                        "id": "req_a11",
+                        "set": "A",
+                        "label": "11. PhilHealth MDR or current quarter OR photocopy"
+            },
+            {
+                        "id": "req_a12",
+                        "set": "A",
+                        "label": "12. Pag-IBIG ID or MDF photocopy"
+            },
+            {
+                        "id": "req_a13",
+                        "set": "A",
+                        "label": "13. SSS ID or Form E-1 photocopy"
+            },
+            {
+                        "id": "req_a14",
+                        "set": "A",
+                        "label": "14. Previous employer clearance (original for verification, if applicable)"
+            },
+            {
+                        "id": "req_a15",
+                        "set": "A",
+                        "label": "15. Registered Social Worker ID / Certificate of Renewal (authenticated, if applicable)"
+            },
+            {
+                        "id": "req_a16",
+                        "set": "A",
+                        "label": "16. 1 Blue Clearbook (Long) + Long Expanded Green Folder (SURNAME, FIRST NAME, M.I.)"
+            },
+            {
+                        "id": "req_b17",
+                        "set": "B",
+                        "label": "17. BIR Certification (BIR Form 1901 photocopy + Annex A1 original; Butuan RDO with signed Job Offer)"
+            },
+            {
+                        "id": "req_b18",
+                        "set": "B",
+                        "label": "18. LBP Certification / Payroll or Savings ATM Card photocopy (Landbank Butuan / HRPPMS endorsement)"
+            },
+            {
+                        "id": "req_b19",
+                        "set": "B",
+                        "label": "19. SWEAP Membership Form (HR Welfare / HR Orientation)"
+            }
+];
+
+        let personnelList = [
+            {
+                id: 'cos_sample_1',
+                salutation: 'Mr.',
+                name: 'Dela Cruz, Juan A.',
+                address: 'Brgy. Libertad, Butuan City, Agusan del Norte',
+                position: 'Social Welfare Officer II',
+                division: 'Promotive Services Division',
+                area: 'Field Office Caraga',
+                salary: '36,619.00',
+                category: 'Newly Hired',
+                status: 'Accepted',
+                declineReason: '',
+                assignmentType: 'FO-based',
+                hrppmsDate: '2026-02-24',
+                assumptionDate: '2026-03-02',
+                contractUntil: '2026-12-31',
+                coordinator: 'Sheena-Mae V. Mate',
+                coordinatorMobile: '0917-000-0000',
+                supervisor: 'Archie D. Turtur',
+                supervisorPosition: 'Division Chief',
+                buddy: 'Emelyn L. Mintal',
+                tasks: { p1_1: true, p1_2: true, p1_3: true, p2_1: true },
+                reqs: { req_a02: true, req_a07: true, req_a09: true }
+            }
+        ];
+
+        let currentFilter = 'all';
+        let isSyncing = false;
+        let currentAnnexBId = null;
+
+        let gdriveConfig = {
+            webhookUrl: DEFAULT_GDRIVE_WEBHOOK_URL,
+            fileName: 'DSWD_COS_Tracker_DB.json',
+            folderName: 'DSWD COS Onboarding',
+            spreadsheetUrlOrId: DEFAULT_GSHEET_URL_OR_ID,
+            sheetTabName: DEFAULT_GSHEET_TAB_NAME,
+            publishedCsvUrl: DEFAULT_PUBLISHED_CSV_URL,
+            autoSync: true,
+            lastSyncedAt: ''
+        };
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatHumanDate(dateStr) {
+            if (!dateStr) return '';
+            const trimmed = String(dateStr).trim();
+            if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+                const [y, m, d] = trimmed.split('-').map(Number);
+                const dt = new Date(y, m - 1, d);
+                return dt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+            }
+            return trimmed;
+        }
+
+        function extractSurname(fullName) {
+            const clean = String(fullName || '').trim();
+            if (!clean) return '';
+            if (clean.includes(',')) {
+                return clean.split(',')[0].trim();
+            }
+            const parts = clean.split(/\s+/);
+            return parts[parts.length - 1];
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.className = 'no-print fixed bottom-5 right-5 z-[60] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border max-w-sm ' + (
+                type === 'error' ? 'bg-rose-700 border-rose-500' :
+                type === 'success' ? 'bg-emerald-700 border-emerald-500' :
+                'bg-slate-900 border-slate-700'
+            );
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        function updateDriveStatusUI() {
+            const badge = document.getElementById('gdrive-status-badge');
+            const label = document.getElementById('gdrive-status-text');
+            if (!badge || !label) return;
+            if (isSyncing) {
+                badge.className = 'no-print bg-amber-900/90 text-amber-200 border border-amber-400/50 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer';
+                label.textContent = 'Syncing...';
+                return;
+            }
+            if (gdriveConfig.webhookUrl) {
+                badge.className = 'no-print bg-emerald-900/90 hover:bg-emerald-800 text-emerald-200 border border-emerald-400/50 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer';
+                label.textContent = gdriveConfig.spreadsheetUrlOrId ? 'GDrive + Sheet: Connected' : 'GDrive: Connected';
+            } else {
+                badge.className = 'no-print bg-blue-950/90 hover:bg-blue-900 text-amber-200 border border-amber-400/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 transition cursor-pointer';
+                label.textContent = 'GDrive / Sheet: Setup';
+            }
+        }
+
+        function loadSavedConfig() {
+            try {
+                const rawCfg = localStorage.getItem(CONFIG_STORAGE_KEY);
+                if (rawCfg) {
+                    const parsedCfg = JSON.parse(rawCfg);
+                    gdriveConfig = { ...gdriveConfig, ...parsedCfg };
+                }
+                if (!gdriveConfig.spreadsheetUrlOrId || /\/spreadsheets\/d\/e\//.test(gdriveConfig.spreadsheetUrlOrId)) {
+                    gdriveConfig.spreadsheetUrlOrId = DEFAULT_GSHEET_URL_OR_ID;
+                }
+                const rawRecords = localStorage.getItem(LOCAL_BACKUP_STORAGE_KEY);
+                if (rawRecords) {
+                    const parsedRecords = JSON.parse(rawRecords);
+                    if (Array.isArray(parsedRecords) && parsedRecords.length > 0) {
+                        personnelList = parsedRecords;
+                    }
+                }
+            } catch (err) {
+                console.warn('Could not load saved config:', err);
+            }
+            updateDriveStatusUI();
+        }
+
+        function persistConfigLocally() {
+            try {
+                localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(gdriveConfig));
+                localStorage.setItem(LOCAL_BACKUP_STORAGE_KEY, JSON.stringify(personnelList));
+            } catch (err) {
+                console.warn('Could not persist locally:', err);
+            }
+        }
+
+        function getCreatedTimestampFromId(id) {
+            const match = String(id || '').match(/^cos_(\d+)_/);
+            return match ? Number(match[1]) : 0;
+        }
+
+        function getOrderedPersonnelForSheet() {
+            const list = Array.isArray(personnelList) ? [...personnelList] : [];
+            return list.sort((a, b) => {
+                const tsA = getCreatedTimestampFromId(a && a.id);
+                const tsB = getCreatedTimestampFromId(b && b.id);
+                if (tsA && tsB && tsA !== tsB) {
+                    return tsA - tsB;
+                }
+                return 0;
+            });
+        }
+
+        function getCompletedCount(person) {
+            const tasks = (person && person.tasks) || {};
+            return ONBOARDING_STEPS.filter(s => !!tasks[s.id]).length;
+        }
+
+        function getCompletedReqCount(person) {
+            const reqs = (person && person.reqs) || {};
+            return COS_REQUIREMENTS_2026.filter(r => !!reqs[r.id]).length;
+        }
+
+        function getPersonPhase(person) {
+            const status = (person && person.status) || 'Pending';
+            if (status === 'Declined' || status === 'Rescinded') return 'declined';
+            const count = getCompletedCount(person);
+            if (count >= ONBOARDING_STEPS.length) return 'done';
+            const tasks = (person && person.tasks) || {};
+            const p1Done = ONBOARDING_STEPS.filter(s => s.phase === 1).every(s => !!tasks[s.id]);
+            return p1Done ? 'active' : 'prep';
+        }
+
+        function getStatusBadgeClass(status) {
+            switch (status) {
+                case 'Accepted': return 'bg-emerald-100 text-emerald-800 border-emerald-300';
+                case 'Declined': return 'bg-rose-100 text-rose-800 border-rose-300';
+                case 'Rescinded': return 'bg-slate-200 text-slate-700 border-slate-300';
+                default: return 'bg-amber-100 text-amber-800 border-amber-300';
+            }
+        }
+
+        function updateSummaryStats() {
+            const total = personnelList.length;
+            let p1 = 0, p23 = 0, done = 0;
+            for (const p of personnelList) {
+                const ph = getPersonPhase(p);
+                if (ph === 'done') done++;
+                else if (ph === 'active') p23++;
+                else if (ph === 'prep') p1++;
+            }
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-p1').textContent = p1;
+            document.getElementById('stat-p23').textContent = p23;
+            document.getElementById('stat-done').textContent = done;
+        }
+
+        function setFilter(filterKey) {
+            currentFilter = filterKey;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const active = btn.getAttribute('data-filter') === filterKey;
+                btn.className = active
+                    ? 'filter-btn bg-dswd-blue text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer'
+                    : 'filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer';
+            });
+            renderPersonnelList();
+        }
+
+        function setJobOfferDecision(personId, decision) {
+            const p = personnelList.find(item => item.id === personId);
+            if (!p) return;
+
+            p.status = decision || 'Pending';
+            p.tasks = p.tasks || {};
+
+            if (decision === 'Accepted' || decision === 'Declined' || decision === 'Rescinded') {
+                p.tasks.p1_3 = true;
+            } else {
+                p.tasks.p1_3 = false;
+            }
+
+            if (decision === 'Declined' || decision === 'Rescinded') {
+                const reason = prompt(`Reason / remarks for ${p.name} (${decision}) [Optional]:`, p.declineReason || '');
+                if (reason !== null) {
+                    p.declineReason = reason.trim();
+                }
+            } else {
+                p.declineReason = '';
+            }
+
+            persistConfigLocally();
+            renderPersonnelList();
+            renderDatabaseTable();
+            showToast(
+                `Job Offer for ${p.name}: ${p.status}`,
+                decision === 'Declined' || decision === 'Rescinded' ? 'error' : 'success'
+            );
+
+            if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
+                syncToGoogleDrive(true);
+            }
+        }
+
+        function renderPersonnelList() {
+            updateSummaryStats();
+            const container = document.getElementById('personnel-list');
+            const emptyState = document.getElementById('empty-state');
+            const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+
+            const filtered = personnelList.filter(p => {
+                if (currentFilter !== 'all' && getPersonPhase(p) !== currentFilter) return false;
+                if (!q) return true;
+                const hay = [
+                    p.name, p.position, p.division, p.area, p.category,
+                    p.status, p.declineReason, p.assignmentType, p.coordinator, p.supervisor, p.buddy
+                ].join(' ').toLowerCase();
+                return hay.includes(q);
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            container.innerHTML = filtered.map(p => {
+                const doneSteps = getCompletedCount(p);
+                const totalSteps = ONBOARDING_STEPS.length;
+                const pct = Math.round((doneSteps / totalSteps) * 100);
+                const doneReqs = getCompletedReqCount(p);
+                const totalReqs = COS_REQUIREMENTS_2026.length;
+                const status = p.status || 'Pending';
+                const isDeclinedOrRescinded = status === 'Declined' || status === 'Rescinded';
+
+                const stepsHtml = ONBOARDING_STEPS.map(step => {
+                    const checked = !!(p.tasks && p.tasks[step.id]);
+                    const isOfferStep = !!step.hasOfferCondition;
+
+                    const cardBg = isOfferStep
+                        ? (status === 'Accepted'
+                            ? 'bg-emerald-50/90 border-emerald-300'
+                            : isDeclinedOrRescinded
+                                ? 'bg-rose-50/90 border-rose-300'
+                                : 'bg-amber-50/70 border-amber-300')
+                        : (checked
+                            ? 'bg-emerald-50/70 border-emerald-200'
+                            : 'bg-slate-50 border-slate-200');
+
+                    const offerConditionHtml = isOfferStep ? `
+                        <div class="mt-2 pt-2 border-t border-slate-200/80 flex flex-wrap items-center gap-2" onclick="event.stopPropagation()">
+                            <span class="text-[11px] font-bold text-slate-700">Decision:</span>
+                            <div class="inline-flex rounded-lg overflow-hidden border border-slate-300 bg-white">
+                                <button type="button" onclick="setJobOfferDecision('${escapeHtml(p.id)}', 'Accepted')" class="px-2.5 py-1 text-[11px] font-bold cursor-pointer transition ${status === 'Accepted' ? 'bg-emerald-600 text-white' : 'text-slate-700 hover:bg-emerald-50'}">
+                                    <i class="fa-solid fa-check mr-1"></i>Accepted
+                                </button>
+                                <button type="button" onclick="setJobOfferDecision('${escapeHtml(p.id)}', 'Declined')" class="px-2.5 py-1 text-[11px] font-bold border-l border-slate-300 cursor-pointer transition ${status === 'Declined' ? 'bg-rose-600 text-white' : 'text-slate-700 hover:bg-rose-50'}">
+                                    <i class="fa-solid fa-xmark mr-1"></i>Declined
+                                </button>
+                                <button type="button" onclick="setJobOfferDecision('${escapeHtml(p.id)}', 'Pending')" class="px-2.5 py-1 text-[11px] font-bold border-l border-slate-300 cursor-pointer transition ${status === 'Pending' ? 'bg-amber-400 text-slate-900' : 'text-slate-600 hover:bg-amber-50'}">
+                                    Pending
+                                </button>
+                                <button type="button" onclick="setJobOfferDecision('${escapeHtml(p.id)}', 'Rescinded')" class="px-2.5 py-1 text-[11px] font-bold border-l border-slate-300 cursor-pointer transition ${status === 'Rescinded' ? 'bg-slate-700 text-white' : 'text-slate-600 hover:bg-slate-100'}">
+                                    Rescinded
+                                </button>
+                            </div>
+                            ${isDeclinedOrRescinded && p.declineReason ? `
+                                <span class="text-[11px] text-rose-700 font-semibold bg-rose-100 px-2 py-0.5 rounded-md">
+                                    Reason: ${escapeHtml(p.declineReason)}
+                                </span>
+                            ` : ''}
+                        </div>
+                    ` : '';
+
+                    return `
+                        <div class="p-2.5 rounded-xl border ${cardBg} hover:border-dswd-blue/40 text-xs">
+                            <label class="flex items-start gap-2 cursor-pointer">
+                                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleStep('${escapeHtml(p.id)}', '${step.id}')" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-dswd-blue focus:ring-dswd-blue">
+                                <div class="flex-1">
+                                    <div class="${checked ? 'line-through text-slate-500' : 'text-slate-800 font-medium'}">
+                                        <strong class="text-dswd-blue">P${step.phase}:</strong> ${escapeHtml(step.label)}
+                                    </div>
+                                    <div class="mt-1 flex flex-wrap items-center gap-1.5 text-[10px] text-slate-500">
+                                        <span><i class="fa-solid fa-user-check mr-1"></i>${escapeHtml(step.owner || 'HRPPMS')}</span>
+                                        ${step.badge ? `<span class="px-1.5 py-0.5 rounded bg-blue-100 text-dswd-blue font-bold">${escapeHtml(step.badge)}</span>` : ''}
+                                    </div>
+                                </div>
+                            </label>
+                            ${offerConditionHtml}
+                        </div>
+                    `;
+                }).join('');
+
+                const reqsHtml = COS_REQUIREMENTS_2026.map(req => {
+                    const checked = !!(p.reqs && p.reqs[req.id]);
+                    return `
+                        <label class="flex items-start gap-2 p-1.5 rounded-lg border ${checked ? 'bg-sky-50 border-sky-200' : 'bg-white border-slate-200'} cursor-pointer text-[11px]">
+                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRequirement('${escapeHtml(p.id)}', '${req.id}')" class="mt-0.5 h-3.5 w-3.5 rounded border-slate-300 text-dswd-blue focus:ring-dswd-blue">
+                            <span class="${checked ? 'line-through text-slate-400' : 'text-slate-700'}">
+                                <span class="font-bold text-[10px] px-1 rounded ${req.set === 'A' ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800'}">Set ${req.set}</span>
+                                ${escapeHtml(req.label)}
+                            </span>
+                        </label>
+                    `;
+                }).join('');
+
+                return `
+                    <article class="bg-white rounded-2xl p-5 shadow-sm border ${isDeclinedOrRescinded ? 'border-rose-300 bg-rose-50/20' : 'border-slate-200'} space-y-4">
+                        <div class="flex flex-wrap items-start justify-between gap-3">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(p.name)}</h3>
+                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${getStatusBadgeClass(status)}">${escapeHtml(status)}</span>
+                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-dswd-blue border border-blue-200">${escapeHtml(p.category || 'Newly Hired')}</span>
+                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(p.assignmentType || 'FO-based')}</span>
+                                </div>
+                                <p class="text-sm font-semibold text-dswd-blue mt-0.5">${escapeHtml(p.position)} • <span class="text-slate-600 font-normal">${escapeHtml(p.division || 'ODSU')} (${escapeHtml(p.area || 'Caraga')})</span></p>
+                                ${isDeclinedOrRescinded && p.declineReason ? `<p class="text-xs text-rose-700 font-semibold mt-1">Remarks: ${escapeHtml(p.declineReason)}</p>` : ''}
+                                <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 mt-1.5">
+                                    <span><strong>Assumption:</strong> ${escapeHtml(p.assumptionDate || 'TBD')}</span>
+                                    <span><strong>Salary:</strong> ${p.salary ? 'Php ' + escapeHtml(p.salary) : 'Not set'}</span>
+                                    <span><strong>Coordinator:</strong> ${escapeHtml(p.coordinator || '—')}</span>
+                                    <span><strong>Supervisor:</strong> ${escapeHtml(p.supervisor || '—')}</span>
+                                    <span><strong>Peer Buddy:</strong> ${escapeHtml(p.buddy || '—')}</span>
+                                </div>
+                            </div>
+
+                            <div class="no-print flex items-center gap-2 flex-wrap">
+                                <button type="button" onclick="openAnnexBModal('${escapeHtml(p.id)}')" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs cursor-pointer">
+                                    <i class="fa-solid fa-file-signature"></i><span>Print Annex B</span>
+                                </button>
+                                <button type="button" onclick="openEditModal('${escapeHtml(p.id)}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1 cursor-pointer">
+                                    <i class="fa-solid fa-pen"></i><span>Edit</span>
+                                </button>
+                                <button type="button" onclick="deleteRecord('${escapeHtml(p.id)}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold px-2.5 py-1.5 rounded-xl cursor-pointer" title="Delete">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span class="text-slate-600">RAO 00003 Onboarding Progress: ${doneSteps}/${totalSteps} Steps (${pct}%)</span>
+                                <span class="text-dswd-blue">2026 Annex A Reqs: ${doneReqs}/${totalReqs}</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full ${isDeclinedOrRescinded ? 'bg-rose-500' : 'bg-dswd-blue'} transition-all duration-300" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Onboarding Steps -->
+                        <details open class="border border-slate-200 rounded-xl p-3 bg-slate-50/50">
+                            <summary class="text-xs font-extrabold text-slate-700 uppercase cursor-pointer select-none">
+                                Onboarding Steps Checklist (Phase 1, 2 &amp; 3)
+                            </summary>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2.5">
+                                ${stepsHtml}
+                            </div>
+                        </details>
+
+                        <!-- 2026 Pre-Employment Requirements -->
+                        <details class="border border-slate-200 rounded-xl p-3 bg-slate-50/50">
+                            <summary class="text-xs font-extrabold text-dswd-blue uppercase cursor-pointer select-none">
+                                2026 COS Pre-Employment Requirements (Annex A • Set A &amp; Set B — ${doneReqs}/${totalReqs})
+                            </summary>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 mt-2.5">
+                                ${reqsHtml}
+                            </div>
+                        </details>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function toggleStep(personId, stepId) {
+            const p = personnelList.find(item => item.id === personId);
+            if (!p) return;
+            p.tasks = p.tasks || {};
+            p.tasks[stepId] = !p.tasks[stepId];
+            persistConfigLocally();
+            renderPersonnelList();
+            if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
+                syncToGoogleDrive(true);
+            }
+        }
+
+        function toggleRequirement(personId, reqId) {
+            const p = personnelList.find(item => item.id === personId);
+            if (!p) return;
+            p.reqs = p.reqs || {};
+            p.reqs[reqId] = !p.reqs[reqId];
+            persistConfigLocally();
+            renderPersonnelList();
+            if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
+                syncToGoogleDrive(true);
+            }
+        }
+
+        function openAddModal() {
+            document.getElementById('cos-modal-title').textContent = 'Add COS Hire';
+            document.getElementById('cos-form').reset();
+            document.getElementById('cos-edit-id').value = '';
+            document.getElementById('cos-salutation').value = 'Mr.';
+            document.getElementById('cos-category').value = 'Newly Hired';
+            document.getElementById('cos-status').value = 'Pending';
+            document.getElementById('cos-assignment').value = 'FO-based';
+            document.getElementById('cos-modal').classList.remove('hidden');
+        }
+
+        function openEditModal(personId) {
+            const p = personnelList.find(item => item.id === personId);
+            if (!p) return;
+            document.getElementById('cos-modal-title').textContent = 'Edit COS Hire';
+            document.getElementById('cos-edit-id').value = p.id;
+            document.getElementById('cos-salutation').value = p.salutation || 'Mr.';
+            document.getElementById('cos-name').value = p.name || '';
+            document.getElementById('cos-address').value = p.address || '';
+            document.getElementById('cos-position').value = p.position || '';
+            document.getElementById('cos-division').value = p.division || '';
+            document.getElementById('cos-area').value = p.area || '';
+            document.getElementById('cos-salary').value = p.salary || '';
+            document.getElementById('cos-category').value = p.category || 'Newly Hired';
+            document.getElementById('cos-status').value = p.status || 'Pending';
+            document.getElementById('cos-decline-reason').value = p.declineReason || '';
+            document.getElementById('cos-assignment').value = p.assignmentType || 'FO-based';
+            document.getElementById('cos-hrppms-date').value = p.hrppmsDate || '';
+            document.getElementById('cos-assumption').value = p.assumptionDate || '';
+            document.getElementById('cos-contract-until').value = p.contractUntil || '';
+            document.getElementById('cos-supervisor').value = p.supervisor || '';
+            document.getElementById('cos-supervisor-pos').value = p.supervisorPosition || '';
+            document.getElementById('cos-coordinator').value = p.coordinator || '';
+            document.getElementById('cos-coordinator-mobile').value = p.coordinatorMobile || '';
+            document.getElementById('cos-buddy').value = p.buddy || '';
+            document.getElementById('cos-modal').classList.remove('hidden');
+        }
+
+        function closeCosModal() {
+            document.getElementById('cos-modal').classList.add('hidden');
+        }
+
+        function handleCosSubmit(event) {
+            event.preventDefault();
+            try {
+                const editId = (document.getElementById('cos-edit-id').value || '').trim();
+                const name = (document.getElementById('cos-name').value || '').trim();
+                const position = (document.getElementById('cos-position').value || '').trim();
+
+                if (!name || !position) {
+                    showToast('Please enter Full Name and Position.', 'error');
+                    return;
+                }
+
+                const statusVal = document.getElementById('cos-status').value || 'Pending';
+                const recordData = {
+                    salutation: document.getElementById('cos-salutation').value || 'Mr.',
+                    name,
+                    address: (document.getElementById('cos-address').value || '').trim(),
+                    position,
+                    division: (document.getElementById('cos-division').value || '').trim(),
+                    area: (document.getElementById('cos-area').value || '').trim(),
+                    salary: (document.getElementById('cos-salary').value || '').trim(),
+                    category: document.getElementById('cos-category').value || 'Newly Hired',
+                    status: statusVal,
+                    declineReason: (document.getElementById('cos-decline-reason').value || '').trim(),
+                    assignmentType: document.getElementById('cos-assignment').value || 'FO-based',
+                    hrppmsDate: document.getElementById('cos-hrppms-date').value || '',
+                    assumptionDate: document.getElementById('cos-assumption').value || '',
+                    contractUntil: document.getElementById('cos-contract-until').value || '',
+                    supervisor: (document.getElementById('cos-supervisor').value || '').trim(),
+                    supervisorPosition: (document.getElementById('cos-supervisor-pos').value || '').trim(),
+                    coordinator: (document.getElementById('cos-coordinator').value || '').trim(),
+                    coordinatorMobile: (document.getElementById('cos-coordinator-mobile').value || '').trim(),
+                    buddy: (document.getElementById('cos-buddy').value || '').trim()
+                };
+
+                if (editId) {
+                    const idx = personnelList.findIndex(p => p.id === editId);
+                    if (idx !== -1) {
+                        const updatedTasks = { ...(personnelList[idx].tasks || {}) };
+                        if (statusVal === 'Accepted' || statusVal === 'Declined' || statusVal === 'Rescinded') {
+                            updatedTasks.p1_3 = true;
+                        }
+                        personnelList[idx] = {
+                            ...personnelList[idx],
+                            ...recordData,
+                            tasks: updatedTasks,
+                            reqs: personnelList[idx].reqs || {}
+                        };
+                        showToast(`Updated COS record: ${name}`, 'success');
+                    }
+                } else {
+                    const initialTasks = {};
+                    if (statusVal === 'Accepted' || statusVal === 'Declined' || statusVal === 'Rescinded') {
+                        initialTasks.p1_3 = true;
+                    }
+                    const newRecord = {
+                        id: `cos_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                        ...recordData,
+                        tasks: initialTasks,
+                        reqs: {}
+                    };
+                    personnelList.push(newRecord);
+                    showToast(`Added COS hire: ${name}`, 'success');
+                }
+
+                persistConfigLocally();
+                closeCosModal();
+                renderPersonnelList();
+                renderDatabaseTable();
+
+                if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
+                    syncToGoogleDrive(true);
+                }
+            } catch (err) {
+                console.error('Error saving COS record:', err);
+                showToast('Error saving COS record.', 'error');
+            }
+        }
+
+        function deleteRecord(personId) {
+            const p = personnelList.find(item => item.id === personId);
+            if (!p) return;
+            if (!confirm(`Delete COS record for ${p.name}?`)) return;
+            personnelList = personnelList.filter(item => item.id !== personId);
+            persistConfigLocally();
+            renderPersonnelList();
+            renderDatabaseTable();
+            showToast(`Deleted record: ${p.name}`, 'info');
+            if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
+                syncToGoogleDrive(true);
+            }
+        }
+
+        function openAnnexBModal(personId) {
+            const select = document.getElementById('ab-record-select');
+            if (!personnelList.length) {
+                showToast('Please add a COS Hire record first.', 'error');
+                return;
+            }
+            select.innerHTML = personnelList.map(p =>
+                `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} — ${escapeHtml(p.position)}</option>`
+            ).join('');
+
+            const targetId = personId && personnelList.some(p => p.id === personId)
+                ? personId
+                : personnelList[personnelList.length - 1].id;
+
+            select.value = targetId;
+            loadAnnexBFromRecord(targetId);
+            document.getElementById('annex-b-modal').classList.remove('hidden');
+        }
+
+        function closeAnnexBModal() {
+            document.getElementById('annex-b-modal').classList.add('hidden');
+        }
+
+        function onAnnexBRecordChange() {
+            const id = document.getElementById('ab-record-select').value;
+            loadAnnexBFromRecord(id);
+        }
+
+        function loadAnnexBFromRecord(personId) {
+            const p = personnelList.find(item => item.id === personId);
+            if (!p) return;
+            currentAnnexBId = p.id;
+
+            const todayFormatted = new Date().toLocaleDateString('en-US', {
+                month: 'long', day: 'numeric', year: 'numeric'
+            });
+
+            document.getElementById('ab-letter-date').value = p.annexBLetterDate || todayFormatted;
+            document.getElementById('ab-salutation').value = p.salutation || 'Mr.';
+            document.getElementById('ab-name').value = p.name || '';
+            document.getElementById('ab-address').value = p.address || '';
+            document.getElementById('ab-position').value = p.position || '';
+            document.getElementById('ab-area').value = p.area || 'Field Office Caraga';
+            document.getElementById('ab-odsu').value = p.division || 'ODSU';
+            document.getElementById('ab-head-name').value = p.supervisor || '';
+            document.getElementById('ab-head-pos').value = p.supervisorPosition || '';
+            document.getElementById('ab-salary').value = p.salary || '';
+            document.getElementById('ab-contract-until').value = formatHumanDate(p.contractUntil) || '';
+            document.getElementById('ab-hrppms-date').value = formatHumanDate(p.hrppmsDate) || '';
+            document.getElementById('ab-assume-date').value = formatHumanDate(p.assumptionDate) || '';
+            document.getElementById('ab-coord-name').value = p.coordinator || '';
+            document.getElementById('ab-coord-mobile').value = p.coordinatorMobile || '';
+            document.getElementById('ab-coord-email').value = p.coordinatorEmail || 'onboarding.focrg@dswd.gov.ph';
+
+            updateAnnexBPreview();
+        }
+
+        function updateAnnexBPreview() {
+            const letterDate = document.getElementById('ab-letter-date').value.trim();
+            const salutation = document.getElementById('ab-salutation').value;
+            const fullName = document.getElementById('ab-name').value.trim();
+            const address = document.getElementById('ab-address').value.trim();
+            const position = document.getElementById('ab-position').value.trim();
+            const area = document.getElementById('ab-area').value.trim();
+            const odsu = document.getElementById('ab-odsu').value.trim();
+            const headName = document.getElementById('ab-head-name').value.trim();
+            const headPos = document.getElementById('ab-head-pos').value.trim();
+            const salary = document.getElementById('ab-salary').value.trim();
+            const contractUntil = document.getElementById('ab-contract-until').value.trim();
+            const hrppmsDate = document.getElementById('ab-hrppms-date').value.trim();
+            const assumeDate = document.getElementById('ab-assume-date').value.trim();
+            const coordName = document.getElementById('ab-coord-name').value.trim();
+            const coordMobile = document.getElementById('ab-coord-mobile').value.trim();
+            const coordEmail = document.getElementById('ab-coord-email').value.trim();
+            const signatory = document.getElementById('ab-signatory').value.trim();
+            const signatoryTitle = document.getElementById('ab-signatory-title').value.trim();
+
+            document.getElementById('pv-letter-date').textContent = letterDate || 'Date';
+            document.getElementById('pv-salutation').textContent = salutation;
+            document.getElementById('pv-surname').textContent = extractSurname(fullName) || '____________________';
+            document.getElementById('pv-name').textContent = fullName || 'NAME';
+            document.getElementById('pv-address').textContent = address || 'ADDRESS';
+            document.getElementById('pv-position').textContent = position || '[POSITION]';
+            document.getElementById('pv-area').textContent = area || 'Field Office Caraga or Area of Assignment';
+            document.getElementById('pv-odsu').textContent = odsu || 'ODSU';
+            document.getElementById('pv-head-name').textContent = headName || '____________________';
+            document.getElementById('pv-head-pos').textContent = headPos || '____________________';
+            document.getElementById('pv-salary').textContent = salary || '______________';
+            document.getElementById('pv-contract-until').textContent = contractUntil || '____________________';
+            document.getElementById('pv-hrppms-date').textContent = hrppmsDate || '____________________';
+            document.getElementById('pv-assume-date').textContent = assumeDate || '____________________';
+            document.getElementById('pv-coord-name').textContent = coordName || '[Name of Onboarding Coordinator]';
+            document.getElementById('pv-coord-mobile').textContent = coordMobile || '[mobile number]';
+            document.getElementById('pv-coord-email').textContent = coordEmail || '[onboarding.focrg@dswd.gov.ph]';
+            document.getElementById('pv-signatory').textContent = signatory || 'GENELYN P. MARTURILLAS';
+            document.getElementById('pv-signatory-title').textContent = signatoryTitle || 'HRPPMS Head, AO V';
+
+            document.getElementById('pv-accept-position').textContent = position || 'Position';
+            document.getElementById('pv-accept-salary').textContent = salary || '______________';
+            document.getElementById('pv-accept-effective').textContent = assumeDate || '____________________';
+            document.getElementById('pv-sign-name').textContent = fullName;
+        }
+
+        function saveAnnexBFieldsOnly(silent = false) {
+            const p = personnelList.find(item => item.id === currentAnnexBId);
+            if (!p) return;
+
+            p.annexBLetterDate = document.getElementById('ab-letter-date').value.trim();
+            p.salutation = document.getElementById('ab-salutation').value;
+            p.name = document.getElementById('ab-name').value.trim() || p.name;
+            p.address = document.getElementById('ab-address').value.trim();
+            p.position = document.getElementById('ab-position').value.trim() || p.position;
+            p.area = document.getElementById('ab-area').value.trim();
+            p.division = document.getElementById('ab-odsu').value.trim();
+            p.supervisor = document.getElementById('ab-head-name').value.trim();
+            p.supervisorPosition = document.getElementById('ab-head-pos').value.trim();
+            p.salary = document.getElementById('ab-salary').value.trim();
+            p.coordinator = document.getElementById('ab-coord-name').value.trim();
+            p.coordinatorMobile = document.getElementById('ab-coord-mobile').value.trim();
+            p.coordinatorEmail = document.getElementById('ab-coord-email').value.trim();
+            p.annexBPrintedAt = new Date().toISOString();
+
+            p.tasks = p.tasks || {};
+            p.tasks.p1_2 = true;
+
+            persistConfigLocally();
+            renderPersonnelList();
+            renderDatabaseTable();
+
+            if (!silent) {
+                showToast(`Saved Annex B details for ${p.name}`, 'success');
+            }
+            if (gdriveConfig.autoSync && gdriveConfig.webhookUrl) {
+                syncToGoogleDrive(true);
+            }
+        }
+
+        function saveAndPrintAnnexB() {
+            saveAnnexBFieldsOnly(true);
+            document.body.classList.remove('printing-dashboard');
+            setTimeout(() => {
+                window.print();
+            }, 120);
+        }
+
+        function printDashboard() {
+            document.body.classList.add('printing-dashboard');
+            window.print();
+            setTimeout(() => {
+                document.body.classList.remove('printing-dashboard');
+            }, 300);
+        }
+
+        function openDatabaseModal() {
+            renderDatabaseTable();
+            document.getElementById('db-modal').classList.remove('hidden');
+        }
+
+        function closeDatabaseModal() {
+            document.getElementById('db-modal').classList.add('hidden');
+        }
+
+        function renderDatabaseTable() {
+            const tbody = document.getElementById('db-table-body');
+            if (!tbody) return;
+            const ordered = getOrderedPersonnelForSheet();
+            tbody.innerHTML = ordered.map(p => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-2.5 font-bold text-slate-900">${escapeHtml(p.name)}</td>
+                    <td class="p-2.5 text-slate-700">${escapeHtml(p.position)}</td>
+                    <td class="p-2.5">
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${getStatusBadgeClass(p.status || 'Pending')}">
+                            ${escapeHtml(p.status || 'Pending')}
+                        </span>
+                    </td>
+                    <td class="p-2.5 text-slate-600">${escapeHtml(p.assumptionDate || '—')}</td>
+                    <td class="p-2.5 font-semibold text-dswd-blue">${getCompletedCount(p)}/${ONBOARDING_STEPS.length}</td>
+                    <td class="p-2.5 font-semibold text-sky-700">${getCompletedReqCount(p)}/${COS_REQUIREMENTS_2026.length}</td>
+                    <td class="p-2.5 text-right space-x-1">
+                        <button type="button" onclick="closeDatabaseModal(); openAnnexBModal('${escapeHtml(p.id)}')" class="px-2 py-1 rounded-lg bg-rose-600 text-white font-bold cursor-pointer">Annex B</button>
+                        <button type="button" onclick="closeDatabaseModal(); openEditModal('${escapeHtml(p.id)}')" class="px-2 py-1 rounded-lg bg-slate-200 text-slate-800 font-bold cursor-pointer">Edit</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function buildSheetRowsFromPersonnel() {
+            try {
+                const headers = [
+                    'Record ID', 'Full Name', 'Address', 'Position', 'Division', 'Area',
+                    'Monthly Gross (Php)', 'Category', 'Deployment Type', 'Offer Status', 'Decline/Rescind Reason',
+                    'Coordinator', 'Coordinator Mobile', 'Supervisor', 'Supervisor Position',
+                    'Peer Buddy', 'HRPPMS Report Date', 'Assumption Date', 'Contract Until',
+                    'Completed Steps', '2026 Requirements', 'Updated At'
+                ];
+                const updatedAt = new Date().toISOString();
+                const orderedList = getOrderedPersonnelForSheet();
+                const rows = [headers];
+                for (const p of orderedList) {
+                    rows.push([
+                        p.id || '',
+                        p.name || '',
+                        p.address || '',
+                        p.position || '',
+                        p.division || '',
+                        p.area || '',
+                        p.salary || '',
+                        p.category || '',
+                        p.assignmentType || '',
+                        p.status || 'Pending',
+                        p.declineReason || '',
+                        p.coordinator || '',
+                        p.coordinatorMobile || '',
+                        p.supervisor || '',
+                        p.supervisorPosition || '',
+                        p.buddy || '',
+                        p.hrppmsDate || '',
+                        p.assumptionDate || '',
+                        p.contractUntil || '',
+                        `${getCompletedCount(p)}/${ONBOARDING_STEPS.length}`,
+                        `${getCompletedReqCount(p)}/${COS_REQUIREMENTS_2026.length}`,
+                        updatedAt
+                    ]);
+                }
+                return rows;
+            } catch (err) {
+                console.error('Error building sheet rows:', err);
+                return [];
+            }
+        }
+
+        function exportCsv() {
+            const rows = buildSheetRowsFromPersonnel();
+            const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `DSWD_Caraga_COS_Tracker_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportJsonBackup() {
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                personnel: personnelList
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = gdriveConfig.fileName || 'DSWD_COS_Tracker_DB.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importJsonBackup(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const list = Array.isArray(parsed) ? parsed : (parsed.personnel || []);
+                    if (!Array.isArray(list)) throw new Error('Invalid JSON structure');
+                    personnelList = list;
+                    persistConfigLocally();
+                    renderPersonnelList();
+                    renderDatabaseTable();
+                    showToast(`Restored ${personnelList.length} records from JSON backup.`, 'success');
+                } catch (err) {
+                    showToast('Failed to restore JSON backup: ' + err.message, 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function downloadAppsScriptCode() {
+            const code = document.getElementById('apps-script-snippet').value;
+            const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Code.gs';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function openDriveSettingsModal() {
+            document.getElementById('gdrive-webhook-url').value = gdriveConfig.webhookUrl || '';
+            document.getElementById('gdrive-file-name').value = gdriveConfig.fileName || 'DSWD_COS_Tracker_DB.json';
+            document.getElementById('gdrive-folder-name').value = gdriveConfig.folderName || 'DSWD COS Onboarding';
+            document.getElementById('gsheet-id-or-url').value = gdriveConfig.spreadsheetUrlOrId || '';
+            document.getElementById('gsheet-tab-name').value = gdriveConfig.sheetTabName || 'COS_Onboarding_DB';
+            document.getElementById('gdrive-auto-sync').checked = !!gdriveConfig.autoSync;
+            document.getElementById('gdrive-modal').classList.remove('hidden');
+        }
+
+        function closeDriveSettingsModal() {
+            document.getElementById('gdrive-modal').classList.add('hidden');
+        }
+
+        function saveDriveSettingsAndSync() {
+            gdriveConfig.webhookUrl = (document.getElementById('gdrive-webhook-url').value || '').trim();
+            gdriveConfig.fileName = (document.getElementById('gdrive-file-name').value || 'DSWD_COS_Tracker_DB.json').trim();
+            gdriveConfig.folderName = (document.getElementById('gdrive-folder-name').value || '').trim();
+            gdriveConfig.spreadsheetUrlOrId = (document.getElementById('gsheet-id-or-url').value || '').trim();
+            gdriveConfig.sheetTabName = (document.getElementById('gsheet-tab-name').value || 'COS_Onboarding_DB').trim();
+            gdriveConfig.autoSync = document.getElementById('gdrive-auto-sync').checked;
+            persistConfigLocally();
+            updateDriveStatusUI();
+            closeDriveSettingsModal();
+            syncToGoogleDrive(false);
+        }
+
+        async function syncToGoogleDrive(silent = false) {
+            if (!gdriveConfig.webhookUrl) {
+                if (!silent) openDriveSettingsModal();
+                return;
+            }
+            isSyncing = true;
+            updateDriveStatusUI();
+            try {
+                const payload = {
+                    fileName: gdriveConfig.fileName || 'DSWD_COS_Tracker_DB.json',
+                    folderName: gdriveConfig.folderName || 'DSWD COS Onboarding',
+                    spreadsheetUrl: gdriveConfig.spreadsheetUrlOrId || '',
+                    sheetTabName: gdriveConfig.sheetTabName || 'COS_Onboarding_DB',
+                    data: {
+                        updatedAt: new Date().toISOString(),
+                        personnel: personnelList
+                    },
+                    sheetRows: buildSheetRowsFromPersonnel()
+                };
+
+                const res = await fetch(gdriveConfig.webhookUrl, {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+                const json = await res.json();
+                if (!json.ok) throw new Error(json.error || 'Sync failed');
+
+                gdriveConfig.lastSyncedAt = json.updatedAt || new Date().toISOString();
+                persistConfigLocally();
+                if (!silent) showToast('Saved to Google Drive & Google Sheet!', 'success');
+            } catch (err) {
+                console.error('Sync error:', err);
+                if (!silent) showToast('Sync error: ' + err.message, 'error');
+            } finally {
+                isSyncing = false;
+                updateDriveStatusUI();
+            }
+        }
+
+        async function loadFromGoogleDrive(silent = false) {
+            if (!gdriveConfig.webhookUrl) {
+                if (!silent) openDriveSettingsModal();
+                return;
+            }
+            isSyncing = true;
+            updateDriveStatusUI();
+            try {
+                const url = new URL(gdriveConfig.webhookUrl);
+                url.searchParams.set('fileName', gdriveConfig.fileName || 'DSWD_COS_Tracker_DB.json');
+                if (gdriveConfig.folderName) {
+                    url.searchParams.set('folderName', gdriveConfig.folderName);
+                }
+                const res = await fetch(url.toString());
+                const json = await res.json();
+                if (!json.ok) throw new Error(json.error || 'Failed to load');
+
+                if (json.found && json.data && Array.isArray(json.data.personnel)) {
+                    personnelList = json.data.personnel;
+                    persistConfigLocally();
+                    renderPersonnelList();
+                    renderDatabaseTable();
+                    if (!silent) showToast(`Loaded ${personnelList.length} records from Google Drive.`, 'success');
+                } else if (!silent) {
+                    showToast('No existing database file found on Google Drive yet.', 'info');
+                }
+            } catch (err) {
+                console.error('Load error:', err);
+                if (!silent) showToast('Load error: ' + err.message, 'error');
+            } finally {
+                isSyncing = false;
+                updateDriveStatusUI();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedConfig();
+            renderPersonnelList();
+            if (gdriveConfig.webhookUrl) {
+                loadFromGoogleDrive(true);
+            }
+        });
+    </script>
+</body>
+</html>
